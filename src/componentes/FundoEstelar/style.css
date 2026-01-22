@@ -1,0 +1,4 @@
+/* Canvas fixo que cobre toda a tela */
+.container-canvas-estelar {
+    @apply w-full h-auto fixed inset-0 z-[20];
+}

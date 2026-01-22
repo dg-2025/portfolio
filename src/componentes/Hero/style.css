@@ -1,0 +1,14 @@
+/* Container ocupa a tela toda para garantir que o fundo preto continue */
+.container-hero {
+    @apply relative flex flex-col h-screen w-full overflow-hidden;
+}
+
+/* Vídeo jogado para cima (top negativo) igual estava antes */
+.video-fundo {
+    @apply rotate-180 absolute top-[-287px] left-0 z-[1] w-full h-full object-cover;
+}
+
+/* Mantido apenas por segurança */
+.conteudo-hero {
+    @apply z-20;
+}
