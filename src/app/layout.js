@@ -9,11 +9,11 @@ const inter = Inter({ subsets: ["latin"] });
 export const metadata = {
     title: "Daniel Gomes | Full Stack Developer",
     description: "Portfólio profissional de Daniel Gomes",
-    // --- CONFIGURAÇÃO BLINDADA DO ÍCONE ---
+    
     icons: {
-        icon: '/icons/portfolio.png',      // Caminho: public/icons/portfolio.png
-        shortcut: '/icons/portfolio.png',  // Força em alguns navegadores
-        apple: '/icons/portfolio.png',     // Força em dispositivos Apple
+        icon: '/icons/portfolio.png',      
+        shortcut: '/icons/portfolio.png',  
+        apple: '/icons/portfolio.png',     
     },
 };
 

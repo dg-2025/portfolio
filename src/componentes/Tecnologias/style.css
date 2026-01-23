@@ -1,5 +1,5 @@
 .container-tech {
-    /* MUDANÇA: Reduzido de py-24 para py-16 md:py-20 */
+    
     @apply w-full flex flex-col items-center justify-center py-16 md:py-20 z-20 relative;
     background: radial-gradient(ellipse at center, rgba(10,10,30,0.5) 0%, rgba(0,0,0,0) 80%);
     margin-top: -10px;
@@ -21,7 +21,7 @@
     -webkit-text-fill-color: transparent;
 }
 
-/* --- ESTANTE --- */
+
 .estante-container {
     @apply flex flex-col gap-20;
 }
@@ -34,7 +34,7 @@
     @apply absolute -left-4 top-1/2 -translate-y-1/2 -rotate-90 text-gray-500 text-xs tracking-[0.2em] uppercase opacity-40 hidden md:block;
 }
 
-/* --- ÍCONES --- */
+
 .icons-row {
     @apply flex flex-wrap justify-center gap-8 md:gap-14 px-4 pb-4 z-10;
 }
@@ -59,20 +59,20 @@
    EFEITO AUTOMÁTICO (ACTIVE) + HOVER
    ================================================================= */
 
-/* 1. Ícone Sobe e Cresce */
+
 .tech-icon-wrapper:hover .icon-box,
 .tech-icon-wrapper.active-effect .icon-box {
     transform: translateY(-12px) scale(1.15);
 }
 
-/* 2. Ícone Ganha Cor e Brilho Neon */
+
 .tech-icon-wrapper:hover .tech-svg,
 .tech-icon-wrapper.active-effect .tech-svg {
     color: var(--tech-color);
     filter: drop-shadow(0 0 15px var(--tech-color));
 }
 
-/* 3. Reflexo Aparece */
+
 .icon-reflection {
     @apply absolute top-full left-0 w-full h-full opacity-0 transition-opacity duration-500 pointer-events-none flex items-center justify-center;
     transform: scaleY(-1) translateY(-10px);
@@ -89,15 +89,15 @@
     @apply opacity-40;
 }
 
-/* Reflexo também ganha cor */
+
 .tech-icon-wrapper:hover .tech-svg-blur,
 .tech-icon-wrapper.active-effect .tech-svg-blur {
     color: var(--tech-color);
 }
 
-/* ================================================================= */
 
-/* --- TOOLTIP (Só no hover para não poluir) --- */
+
+
 .tech-tooltip {
     @apply absolute -top-10 text-xs font-bold bg-black/90 px-3 py-1.5 rounded opacity-0 transition-all duration-300 whitespace-nowrap border border-white/10 translate-y-2 pointer-events-none;
     color: var(--tech-color);
@@ -109,7 +109,7 @@
     @apply opacity-100 translate-y-0;
 }
 
-/* --- PRATELEIRA --- */
+
 .shelf-line {
     @apply w-0 h-[3px] rounded-full mt-2 relative;
     background: linear-gradient(90deg, 

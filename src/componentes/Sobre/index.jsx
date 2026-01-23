@@ -66,10 +66,10 @@ const Sobre = () => {
                     <div className="barra-decorativa"></div>
                 </div>
 
-                {/* --- FOTO DE PERFIL --- */}
+                {}
                 <div className="container-foto-perfil sobre-anim-item">
                     <div className="wrapper-foto">
-                        {/* Certifique-se de que a imagem 'eu.png' está em public/imagens/ */}
+                        {}
                         <Image
                             src="/imagens/eu.png"
                             alt="Daniel Gomes"
@@ -82,7 +82,7 @@ const Sobre = () => {
                         <div className="bordas-neon"></div>
                     </div>
                 </div>
-                {/* ----------------------------- */}
+                {}
 
                 <div className="grid-sobre">
                     <div className="area-bio-mista sobre-anim-item">

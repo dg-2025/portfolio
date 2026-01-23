@@ -14,7 +14,7 @@ const Hero = () => {
     const iconsHeroRef = useRef(null);
 
     useEffect(() => {
-        // --- 1. CONFIGURAÇÃO INICIAL ---
+        
         anime.set('.titulo-principal, .subtitulo, .badge-container', { 
             translateY: 50, opacity: 0, filter: 'blur(15px)'
         });
@@ -22,10 +22,10 @@ const Hero = () => {
             translateY: 40, opacity: 0, scale: 0.8 
         });
         
-        // Inicializa ícones mobile
+        
         anime.set('.icone-mobile', { scale: 0, opacity: 0 });
 
-        // --- 2. TIMELINE DO TEXTO ---
+        
         const tl = anime.timeline({
             easing: 'easeOutCubic',
             duration: 1600,
@@ -38,7 +38,7 @@ const Hero = () => {
         .add({ targets: '.subtitulo', translateY: 0, opacity: 1, filter: 'blur(0px)', duration: 1400 }, '-=1200')
         .add({ targets: '.botao-animado', translateY: 0, opacity: 1, scale: 1, duration: 1200, delay: anime.stagger(100), easing: 'spring(1, 90, 12, 0)' }, '-=800');
 
-        // --- 3. ANIMAÇÃO ÍCONES MOBILE ---
+        
         anime({
             targets: '.icone-mobile',
             scale: [0, 1],
@@ -65,7 +65,7 @@ const Hero = () => {
             });
         }
 
-        // --- 4. EFEITOS GERAIS ---
+        
         anime({
             targets: '.gradiente-metalico',
             filter: [
@@ -85,7 +85,7 @@ const Hero = () => {
             loop: true, direction: 'alternate'
         });
 
-        // --- 5. PARALLAX OTIMIZADO (rAF) ---
+        
         let ticking = false;
         
         const handleMouseMove = (e) => {
@@ -149,7 +149,7 @@ const Hero = () => {
             <div className="conteudo-hero-body">
                 <div className="badge-container hero-anim-item will-change-transform">
                     <div className="badge-glass">
-                        {/* ÍCONE mulearn.svg REMOVIDO AQUI */}
+                        {}
                         <span className="badge-text text-indigo-100">DANIEL GOMES</span>
                     </div>
                 </div>
@@ -182,7 +182,7 @@ const Hero = () => {
             </div>
 
             <div className="container-visual-direito">
-                {/* DESKTOP */}
+                {}
                 <div className="wrapper-fibonacci relative hidden lg:block">
                     <Image 
                         src="/imagens/Fibonacci.png" 
@@ -204,7 +204,7 @@ const Hero = () => {
                     ref={iconsHeroRef}
                 />
 
-                {/* MOBILE */}
+                {}
                 <div className="area-icones-mobile lg:hidden">
                     <div className="icone-mobile ic-react neon-blue"><FaReact /></div>
                     <div className="icone-mobile ic-js neon-yellow"><FaJs /></div>

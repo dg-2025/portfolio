@@ -2,7 +2,7 @@
 
 import React, { useEffect, useRef } from "react";
 import anime from "animejs";
-// Importando ícones da biblioteca react-icons
+
 import { 
   SiReact, SiNextdotjs, SiJavascript, SiTypescript, SiHtml5, SiCss3, SiTailwindcss,
   SiSpring, SiPostgresql, SiMysql, SiNodedotjs, 
@@ -23,7 +23,7 @@ const Tecnologias = () => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             
-            // 1. Anima a linha (Prateleira)
+            
             anime({
               targets: ".shelf-line",
               width: ["0%", "100%"],
@@ -33,7 +33,7 @@ const Tecnologias = () => {
               delay: anime.stagger(200)
             });
 
-            // 2. Anima a entrada dos ícones (Descendo para a posição)
+            
             anime({
               targets: ".tech-icon-wrapper",
               translateY: [-50, 0],
@@ -42,12 +42,12 @@ const Tecnologias = () => {
               delay: anime.stagger(50, { start: 500 }),
               easing: "easeOutBounce",
               complete: () => {
-                // 3. APÓS ENTRAR: Ativa o efeito "Glow" um por um
+                
                 const icons = document.querySelectorAll(".tech-icon-wrapper");
                 icons.forEach((icon, i) => {
                   setTimeout(() => {
                     icon.classList.add("active-effect");
-                  }, i * 100); // 100ms de intervalo entre cada um acendendo
+                  }, i * 100); 
                 });
               }
             });

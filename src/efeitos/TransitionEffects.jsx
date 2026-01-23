@@ -1,4 +1,4 @@
-// ARQUIVO: src/efeitos/TransitionEffects.jsx
+
 "use client";
 
 import { useEffect } from 'react';
@@ -6,15 +6,15 @@ import anime from 'animejs';
 
 const TransitionEffects = () => {
   useEffect(() => {
-    // 1. ANIMAÇÃO DE ENTRADA DAS SEÇÕES
+    
     const animateSectionEntrance = () => {
       const observer = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
           if (entry.isIntersecting) {
-            // Adiciona classe de entrada
+            
             entry.target.classList.add('section-visible');
             
-            // Efeito de onda de entrada
+            
             const wave = document.createElement('div');
             wave.className = 'section-entrance-wave';
             wave.style.cssText = `
@@ -43,13 +43,13 @@ const TransitionEffects = () => {
         });
       }, { threshold: 0.1 });
       
-      // Observa todas as seções com snap
+      
       document.querySelectorAll('.secao-snap').forEach(section => {
         observer.observe(section);
       });
     };
 
-    // 2. INDICADOR DE SEÇÃO ATIVA
+    
     const setupActiveSectionIndicator = () => {
       const sections = document.querySelectorAll('.secao-snap');
       const indicator = document.createElement('div');
@@ -67,7 +67,7 @@ const TransitionEffects = () => {
         pointer-events: none;
       `;
       
-      // Cria pontos para cada seção
+      
       sections.forEach((_, index) => {
         const dot = document.createElement('div');
         dot.className = 'section-dot';
@@ -87,7 +87,7 @@ const TransitionEffects = () => {
       
       document.body.appendChild(indicator);
       
-      // Atualiza indicador baseado no scroll
+      
       const updateIndicator = () => {
         const scrollPos = window.scrollY + window.innerHeight / 2;
         
@@ -99,7 +99,7 @@ const TransitionEffects = () => {
           const dot = indicator.querySelector(`.section-dot[data-section-index="${index}"]`);
           
           if (scrollPos >= sectionTop && scrollPos <= sectionBottom) {
-            // Seção ativa
+            
             anime({
               targets: dot,
               background: 'rgba(112, 66, 248, 1)',
@@ -110,7 +110,7 @@ const TransitionEffects = () => {
               easing: 'easeOutCubic'
             });
           } else {
-            // Seção inativa
+            
             anime({
               targets: dot,
               background: 'rgba(255, 255, 255, 0.2)',
@@ -125,7 +125,7 @@ const TransitionEffects = () => {
       };
       
       window.addEventListener('scroll', updateIndicator);
-      updateIndicator(); // Inicializa
+      updateIndicator(); 
       
       return () => {
         window.removeEventListener('scroll', updateIndicator);
@@ -133,7 +133,7 @@ const TransitionEffects = () => {
       };
     };
 
-    // Inicializa efeitos
+    
     animateSectionEntrance();
     const cleanupIndicator = setupActiveSectionIndicator();
 

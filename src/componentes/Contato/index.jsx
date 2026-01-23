@@ -69,12 +69,12 @@ const Contato = () => {
     }
   ];
 
-  // --- ALTERAÇÃO AQUI: Removida a classe 'secao-snap' ---
+  
   return (
     <footer id="contato" className="container-contato" ref={sectionRef}>
       <div className="conteudo-contato">
         
-        {/* Cabeçalho do Contato */}
+        {}
         <div className="header-contato contato-item">
           <h2 className="titulo-contato">
             Vamos <span className="destaque-contato">Conversar?</span>
@@ -84,7 +84,7 @@ const Contato = () => {
           </p>
         </div>
 
-        {/* Grid de Cards */}
+        {}
         <div className="grid-contato">
           {contatos.map((item, index) => (
             <a 
@@ -106,7 +106,7 @@ const Contato = () => {
           ))}
         </div>
 
-        {/* Localização e Copyright */}
+        {}
         <div className="footer-bottom contato-item">
           <div className="location-badge">
             <FaMapMarkerAlt className="mr-2" />

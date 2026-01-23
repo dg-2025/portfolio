@@ -9,10 +9,10 @@ import "./style.css";
 const Estrelas = (props) => {
     const referencia = useRef();
     
-    // CORREÇÃO: Inicializamos como null para não gerar nada no servidor
+    
     const [esfera, setEsfera] = useState(null);
 
-    // Geramos as estrelas APENAS quando o componente carrega no navegador
+    
     useEffect(() => {
         const dados = random.inSphere(new Float32Array(5000), { radius: 1.2 });
         setEsfera(dados);
@@ -25,7 +25,7 @@ const Estrelas = (props) => {
         }
     });
 
-    // Se a esfera ainda não foi gerada (está no servidor ou carregando), não renderiza nada
+    
     if (!esfera) return null;
 
     return (

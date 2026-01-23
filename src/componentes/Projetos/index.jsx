@@ -7,7 +7,7 @@ import "./style.css";
 const Projetos = () => {
   const sectionRef = useRef(null);
 
-  // Animação de entrada (Anime.js)
+  
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
@@ -40,9 +40,9 @@ const Projetos = () => {
       titulo: "Corrente do Agasalho",
       descricao: "Sistema Desktop ERP para gestão social. Gamificação, controle de estoque na AWS (RDS) e integração com APIs de Clima.",
       tags: ["VB.NET", "WPF", "AWS RDS", "PostgreSQL"],
-      linkDemo: null, // Desktop App
+      linkDemo: null, 
       linkRepo: "https://github.com/dg-2025/Corrente-Agasalho", 
-      // DICA: Salve o print em public/imagens e mude aqui para: "/imagens/nome-do-arquivo.png"
+      
       imagem: "/imagens/corrente-do-agasalho.png", 
     },
     {
@@ -58,7 +58,7 @@ const Projetos = () => {
       descricao: "E-commerce de alta performance. Otimizado para conversão, com design fluido, carrinho dinâmico e SEO avançado.",
       tags: ["Next.js 14", "Tailwind", "Vercel", "Stripe"],
       linkDemo: "https://dg-drop.vercel.app/",
-      linkRepo: null, // Código privado
+      linkRepo: null, 
       imagem: "/imagens/dg-drop-store.png",
     },
     {
@@ -66,7 +66,7 @@ const Projetos = () => {
       descricao: "Portal institucional para empresa de caldeiraria. Foco em credibilidade, apresentação de catálogo e história da marca.",
       tags: ["React", "UI Design", "Vercel", "Institucional"],
       linkDemo: "https://hesperides-three.vercel.app/",
-      linkRepo: null, // Código privado
+      linkRepo: null, 
       imagem: "/imagens/hesperides.png",
     },
     {
@@ -81,7 +81,7 @@ const Projetos = () => {
 
   return (
     <section id="projetos" className="container-projetos secao-snap" ref={sectionRef}>      
-      {/* SVG GLOBAL DO FILTRO - MANTIDO INTACTO */}
+      {}
       <svg className="filtro-svg-escondido" aria-hidden="true">
         <defs>
           <filter id="distorcao-eletrica" colorInterpolationFilters="sRGB" x="-20%" y="-20%" width="140%" height="140%">
@@ -110,7 +110,7 @@ const Projetos = () => {
 
         <div className="grid-projetos">
           {listaProjetos.map((projeto, index) => {
-            // Lógica para detectar se é imagem (caminho) ou classe CSS (gradiente)
+            
             const isImage = projeto.imagem.includes('/') || projeto.imagem.includes('.');
             
             return (
@@ -118,17 +118,17 @@ const Projetos = () => {
               
               <div className="card-eletrico relative group">
                 
-                {/* 1. EFEITO ELÉTRICO (RAIO) - MANTIDO */}
+                {}
                 <div className="camadas-internas">
                   <div className="borda-principal"></div> 
                   <div className="borda-base"></div>      
                   <div className="glow-externo"></div>    
                 </div>
 
-                {/* 2. CONTEÚDO INTERNO */}
+                {}
                 <div className="conteudo-card relative z-10 flex flex-col h-full">
                   
-                  {/* Imagem (Agora suporta URL de arquivo ou classe de gradiente) */}
+                  {}
                   <div 
                     className={`card-imagem ${!isImage ? projeto.imagem : ''}`}
                     style={isImage ? { 
@@ -142,7 +142,7 @@ const Projetos = () => {
                     </div>
                   </div>
 
-                  {/* Infos */}
+                  {}
                   <div className="card-info flex-1 bg-[#0c0c1d]">
                     <h3 className="card-titulo">{projeto.titulo}</h3>
                     
@@ -161,7 +161,7 @@ const Projetos = () => {
                         </a>
                       )}
                       
-                      {/* Renderização Condicional do Botão CODE */}
+                      {}
                       {projeto.linkRepo && (
                         <a href={projeto.linkRepo} target="_blank" rel="noopener noreferrer" className="btn-acao btn-code">
                           Code

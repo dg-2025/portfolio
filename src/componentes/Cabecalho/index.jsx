@@ -78,17 +78,17 @@ const Cabecalho = () => {
         >
             <div className="conteudo-cabecalho">
                 
-                {/* 1. Lado Esquerdo (Logo - ÍCONE REMOVIDO) */}
+                {}
                 <div className="area-lateral area-esquerda">
                     <a href="#inicio" className="container-logo" onClick={fecharMenu}>
-                        {/* IMAGEM REMOVIDA CONFORME SOLICITADO */}
+                        {}
                         <span className="logo-texto" style={{ marginLeft: 0 }}>
                             Daniel Gomes
                         </span>
                     </a>
                 </div>
 
-                {/* 2. Centro: NAVEGAÇÃO DESKTOP */}
+                {}
                 <div className="container-navegacao hidden md:flex">
                     <div className="nav-vidro">
                         {LINKS_NAV.map((item) => (
@@ -103,7 +103,7 @@ const Cabecalho = () => {
                     </div>
                 </div>
 
-                {/* 3. Lado Direito: REDES DESKTOP */}
+                {}
                 <div className="area-lateral area-direita hidden md:flex">
                     <div className="container-sociais">
                         {REDES_SOCIAIS.map((redeSocial) => (
@@ -125,7 +125,7 @@ const Cabecalho = () => {
                     </div>
                 </div>
 
-                {/* 4. BOTÃO MOBILE */}
+                {}
                 <div className="md:hidden flex items-center justify-end flex-1">
                     <button 
                         className="botao-menu-mobile"
@@ -146,7 +146,7 @@ const Cabecalho = () => {
 
             </div>
 
-            {/* === 5. MENU MOBILE OVERLAY === */}
+            {}
             <div className={`menu-mobile-painel ${menuAberto ? "aberto" : ""}`}>
                 <div className="menu-mobile-links">
                     {LINKS_NAV.map((item) => (

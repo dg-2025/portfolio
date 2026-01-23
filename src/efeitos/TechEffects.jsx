@@ -1,4 +1,4 @@
-// ARQUIVO: src/efeitos/TechEffects.jsx
+
 "use client";
 
 import { useEffect } from 'react';
@@ -6,17 +6,17 @@ import anime from 'animejs';
 
 const TechEffects = () => {
   useEffect(() => {
-    // 1. SISTEMA DE CONEXÕES ENTRE ÍCONES
+    
     const createConnections = () => {
       const iconWrappers = document.querySelectorAll('.tech-icon-wrapper');
       const container = document.querySelector('.icons-row');
       
       if (!container || iconWrappers.length < 2) return;
       
-      // Remove conexões antigas
+      
       document.querySelectorAll('.tech-connection').forEach(el => el.remove());
       
-      // Cria conexões entre ícones adjacentes
+      
       for (let i = 0; i < iconWrappers.length - 1; i++) {
         const icon1 = iconWrappers[i];
         const icon2 = iconWrappers[i + 1];
@@ -29,11 +29,11 @@ const TechEffects = () => {
         const x2 = rect2.left + rect2.width / 2;
         const y2 = rect2.top + rect2.height / 2;
         
-        // Cria elemento de conexão
+        
         const connection = document.createElement('div');
         connection.className = 'tech-connection';
         
-        // Posiciona e dimensiona
+        
         const length = Math.sqrt(Math.pow(x2 - x1, 2) + Math.pow(y2 - y1, 2));
         const angle = Math.atan2(y2 - y1, x2 - x1) * 180 / Math.PI;
         
@@ -53,7 +53,7 @@ const TechEffects = () => {
         
         document.body.appendChild(connection);
         
-        // Anima entrada
+        
         anime({
           targets: connection,
           opacity: [0, 0.3],
@@ -62,7 +62,7 @@ const TechEffects = () => {
           easing: 'easeOutQuad'
         });
         
-        // Anima energia fluindo
+        
         const energy = document.createElement('div');
         energy.className = 'energy-particle';
         energy.style.cssText = `
@@ -90,7 +90,7 @@ const TechEffects = () => {
       }
     };
 
-    // 2. EFEITO DE ENERGIA FLUINDO NAS PRATELEIRAS
+    
     const animateShelfEnergy = () => {
       const shelves = document.querySelectorAll('.shelf-line');
       
@@ -121,7 +121,7 @@ const TechEffects = () => {
       });
     };
 
-    // 3. HOVER 3D NOS ÍCONES
+    
     const setup3DHover = () => {
       const icons = document.querySelectorAll('.tech-icon-wrapper');
       
@@ -155,14 +155,14 @@ const TechEffects = () => {
       });
     };
 
-    // Aguarda a renderização completa
+    
     setTimeout(() => {
       createConnections();
       animateShelfEnergy();
       setup3DHover();
     }, 1000);
 
-    // Atualiza conexões ao redimensionar
+    
     window.addEventListener('resize', createConnections);
 
     return () => {

@@ -1,25 +1,25 @@
-/* ARQUIVO: src/componentes/Hero/style.css */
 
-/* --- Container Principal --- */
+
+
 .container-hero {
     @apply relative flex flex-col;
     min-height: 100vh;
     overflow: hidden;
 }
 
-/* --- TEXTO & LAYOUT --- */
+
 .conteudo-hero-body {
     @apply relative flex flex-col h-full justify-center w-full text-left items-start;
     
-    /* Padding ajustado */
+    
     padding-top: 100px;
     padding-bottom: 80px;
     padding-left: 1.5rem; 
     
-    /* Aumentei a proteção da direita para o texto não bater nos ícones */
+    
     padding-right: 80px; 
     
-    /* Z-INDEX 30: Garante que texto e botões fiquem ACIMA dos ícones */
+    
     z-index: 30; 
 }
 
@@ -32,7 +32,7 @@
     }
 }
 
-/* --- VÍDEO --- */
+
 .video-fundo {
     @apply absolute top-[100px] md:top-[-285px] left-0 w-full h-full object-cover rotate-180;
     z-index: -10;
@@ -40,11 +40,11 @@
     mix-blend-mode: screen;
 }
 
-/* --- CONTAINER VISUAL DIREITO --- */
+
 .container-visual-direito {
     @apply flex;
     position: absolute;
-    /* Z-INDEX MENOR: Fica atrás do conteúdo principal */
+    
     z-index: 10; 
     pointer-events: none;
     
@@ -66,7 +66,7 @@
     }
 }
 
-/* --- DESKTOP ASSETS --- */
+
 .imagem-fibonacci {
     display: none;
     @apply md:block w-[400px] h-[400px] xl:w-[520px] xl:h-[520px];
@@ -87,16 +87,16 @@
     filter: drop-shadow(0 0 15px rgba(255, 255, 255, 0.15)) saturate(1.4) brightness(1.1);
 }
 
-/* --- ÁREA DE ÍCONES MOBILE --- */
+
 .area-icones-mobile {
     position: relative;
-    width: 100%; /* Ocupa menos espaço horizontal */
+    width: 100%; 
     max-width: 120px;
     height: 520px;
     margin-right: 0px;
 }
 
-/* ÍCONE BASE */
+
 .icone-mobile {
     position: absolute;
     display: flex;
@@ -104,12 +104,12 @@
     justify-content: center;
     border-radius: 50%;
     
-    background: rgba(10, 10, 25, 0.4); /* Mais transparente para não brigar com texto */
+    background: rgba(10, 10, 25, 0.4); 
     backdrop-filter: blur(4px);
     -webkit-backdrop-filter: blur(4px);
     border: 1px solid rgba(255, 255, 255, 0.1);
     
-    /* CORREÇÃO CRÍTICA: Z-Index baixo para ficar ATRÁS do botão */
+    
     z-index: 5; 
     
     animation: hyperNeon 3s infinite ease-in-out alternate;
@@ -123,14 +123,14 @@
         filter: hue-rotate(0deg);
     }
     100% {
-        box-shadow: 0 0 15px var(--glow-color), inset 0 0 5px var(--glow-color); /* Brilho reduzido no mobile */
+        box-shadow: 0 0 15px var(--glow-color), inset 0 0 5px var(--glow-color); 
         border-color: var(--glow-color);
         transform: scale(1.05); 
         filter: hue-rotate(15deg) brightness(1.1); 
     }
 }
 
-/* CORES */
+
 .neon-blue      { --glow-color: #00d2ff; color: #00d2ff; }
 .neon-yellow    { --glow-color: #f9e324; color: #f9e324; }
 .neon-white     { --glow-color: #ffffff; color: #ffffff; }
@@ -145,16 +145,16 @@
    para livrar o meio da tela onde ficam os botões.
 */
 .ic-node { width: 38px; height: 38px; font-size: 20px; top: 2%; right: 5px; }
-.ic-js { width: 48px; height: 48px; font-size: 26px; top: 12%; right: 40px; } /* Empurrado pra direita */
+.ic-js { width: 48px; height: 48px; font-size: 26px; top: 12%; right: 40px; } 
 .ic-next { width: 42px; height: 42px; font-size: 24px; top: 25%; right: 5px; }
-.ic-react { width: 65px; height: 65px; font-size: 38px; top: 40%; right: 10px; transform: translateY(-50%); z-index: 6; } /* Mais p/ direita */
-.ic-java { width: 40px; height: 40px; font-size: 22px; top: 58%; right: 45px; } /* Empurrado pra direita */
+.ic-react { width: 65px; height: 65px; font-size: 38px; top: 40%; right: 10px; transform: translateY(-50%); z-index: 6; } 
+.ic-java { width: 40px; height: 40px; font-size: 22px; top: 58%; right: 45px; } 
 .ic-ts { width: 44px; height: 44px; font-size: 24px; top: 70%; right: 5px; }
-.ic-aws { width: 50px; height: 50px; font-size: 28px; top: 82%; right: 20px; } /* Empurrado pra direita */
+.ic-aws { width: 50px; height: 50px; font-size: 28px; top: 82%; right: 20px; } 
 .ic-tailwind { width: 36px; height: 36px; font-size: 18px; top: 95%; right: 10px; }
 
 
-/* --- ESTILOS PADRÃO --- */
+
 .titulo-principal {
     @apply text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-white tracking-tight leading-tight mb-4;
     @apply max-w-full;
@@ -204,7 +204,7 @@
     @apply md:w-auto md:min-w-[180px]; 
 }
 
-/* BOTÃO ROXO NEON */
+
 .botao-glow {
     background: linear-gradient(92deg, #4A1D96 0%, #7042f8 50%, #b084ff 100%);
     background-size: 200% auto;
