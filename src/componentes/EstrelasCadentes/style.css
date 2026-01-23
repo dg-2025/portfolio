@@ -1,0 +1,135 @@
+.container-estrelas-cadentes {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+/* --- O PONTO DE SUCÇÃO (Singularidade) --- */
+.centro-gravitacional {
+  position: absolute;
+  width: 0;
+  height: 0;
+  left: 50%;
+  
+  /* DESKTOP: Mantemos onde estava +- bom */
+  top: 15%; 
+}
+
+/* --- O TRILHO (Gira a estrela) --- */
+.trilho-estrela {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  /* Rotação controlada pelo React */
+}
+
+/* --- O MOVIMENTO (Viaja para o centro) --- */
+.estrela-corpo {
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  animation: sukuna ease-in infinite;
+}
+
+/* --- VISUAL DA ESTRELA (DESKTOP) --- */
+.rastro {
+  position: absolute;
+  top: -1px;
+  right: 0; 
+  width: 200px; /* Um pouco menor que antes */
+  height: 2px;
+  
+  /* Gradiente mais suave para não parecer laser sólido */
+  background: linear-gradient(
+    to left,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(128, 0, 255, 0.2) 40%, /* Roxo mais transparente */
+    rgba(255, 174, 0, 0.6) 80%, /* Laranja menos agressivo */
+    rgba(255, 255, 255, 0.9) 100%
+  );
+  
+  border-radius: 100%;
+  filter: drop-shadow(0 0 5px rgba(255, 174, 0, 0.4));
+}
+
+.nucleo {
+  position: absolute;
+  top: -2px;
+  right: -1px;
+  width: 4px;
+  height: 4px;
+  background: #fff;
+  border-radius: 50%;
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+}
+
+/* --- AJUSTES CRÍTICOS PARA MOBILE --- */
+@media (max-width: 640px) {
+  .centro-gravitacional {
+    /* 1. SOBE O PONTO DE SUCÇÃO:
+       Antes estava 25-30%, o que jogava em cima do texto.
+       12% deve colocar bem na boca do buraco negro lá no topo. */
+    top: 12%; 
+  }
+
+  .rastro {
+    /* 2. ENCURTA O RASTRO:
+       No celular, 250px é a tela toda. Vamos reduzir. */
+    width: 100px; 
+    height: 1.5px; /* Mais fino */
+    opacity: 0.7; /* Menos intrusivo */
+  }
+  
+  /* Ajuste da animação pro mobile pra não nascer do nada */
+  .estrela-corpo {
+    /* Sukuna Mobile: começa mais perto pra não cortar texto */
+    animation-name: sukunaMobile;
+  }
+}
+
+/* --- ANIMAÇÃO DESKTOP --- */
+@keyframes sukuna {
+  0% {
+    transform: translateX(60vw) scale(1); /* Começa longe */
+    opacity: 0;
+  }
+  20% { opacity: 1; }
+  80% { opacity: 1; }
+  100% {
+    transform: translateX(0px) scale(0.1); /* Morre no centro */
+    opacity: 0;
+  }
+}
+
+/* --- ANIMAÇÃO MOBILE (Mais curta e sutil) --- */
+@keyframes sukunaMobile {
+  0% {
+    /* Começa mais perto do centro (40vw) pra não atravessar a tela toda */
+    transform: translateX(45vw) scale(0.8); 
+    opacity: 0;
+  }
+  20% { opacity: 1; }
+  100% {
+    transform: translateX(0px) scale(0.1);
+    opacity: 0;
+  }
+}
+
+/* Debugger (se precisar de novo) */
+.debug-ponto {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background: red;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 9999;
+}

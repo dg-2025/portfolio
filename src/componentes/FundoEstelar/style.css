@@ -1,4 +1,5 @@
 /* Canvas fixo que cobre toda a tela */
 .container-canvas-estelar {
-    @apply w-full h-auto fixed inset-0 z-[20];
+    @apply w-full h-full fixed inset-0 z-[-1]; /* z-index negativo para ficar atrás */
+    pointer-events: none; /* Permite interação com elementos abaixo */
 }
