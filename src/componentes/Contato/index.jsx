@@ -48,8 +48,8 @@ const Contato = () => {
     },
     {
       nome: "GitHub",
-      valor: "github.com/dq-2025",
-      link: "https://github.com/dq-2025",
+      valor: "github.com/dg-2025",
+      link: "https://github.com/dg-2025",
       icon: <FaGithub size={24} />,
       cor: "#ffffff"
     },
@@ -69,8 +69,9 @@ const Contato = () => {
     }
   ];
 
+  // --- ALTERAÇÃO AQUI: Removida a classe 'secao-snap' ---
   return (
-    <footer id="contato" className="container-contato secao-snap" ref={sectionRef}>
+    <footer id="contato" className="container-contato" ref={sectionRef}>
       <div className="conteudo-contato">
         
         {/* Cabeçalho do Contato */}

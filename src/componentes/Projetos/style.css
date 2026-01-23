@@ -1,21 +1,33 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
 .container-projetos {
-    /* MUDANÇA: Reduzido de py-20 para py-12 md:py-16 */
-    @apply w-full flex flex-col items-center justify-center py-12 md:py-16 z-20 relative;
-    /* Reduzimos o padding-bottom extra também */
-    padding-bottom: 60px; 
+    @apply w-full flex flex-col items-center justify-center py-10 md:py-20 z-20 relative;
+    padding-bottom: 80px;
+    overflow-x: hidden; /* Garante que nada vaze da tela */
 }
 
 .conteudo-projetos {
-    @apply w-full max-w-[1250px] px-6 flex flex-col gap-12;
+    /* MOBILE: Padding lateral bem pequeno (px-2) para sobrar espaço pros cards */
+    @apply w-full max-w-[1250px] px-2 md:px-6 flex flex-col gap-6 md:gap-12;
 }
 
-/* --- Títulos --- */
+/* SVG Oculto */
+.filtro-svg-escondido {
+    position: absolute;
+    width: 0;
+    height: 0;
+    pointer-events: none;
+}
+
+/* Títulos */
 .header-projetos {
-    @apply flex flex-col items-center text-center mb-4;
+    @apply flex flex-col items-center text-center mb-2 md:mb-4;
 }
 
 .titulo-secao-proj {
-    @apply text-4xl md:text-5xl font-bold text-white mb-2;
+    @apply text-3xl md:text-5xl font-bold text-white mb-1 md:mb-2;
     text-shadow: 0 0 15px rgba(112, 66, 248, 0.4);
 }
 
@@ -27,94 +39,167 @@
 }
 
 .subtitulo-proj {
-    @apply text-gray-400 text-lg font-light;
+    @apply text-gray-400 text-xs md:text-lg font-light;
 }
 
-/* --- Grid --- */
+/* --- GRID PRINCIPAL (O SEGREDO ESTÁ AQUI) --- */
 .grid-projetos {
-    @apply grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8;
+    display: grid;
+    
+    /* MOBILE: FORÇA 2 COLUNAS */
+    grid-template-columns: repeat(2, 1fr);
+    
+    /* MOBILE: Gap (espaço entre eles) bem pequeno (8px) para não estourar a largura */
+    gap: 8px; 
+    
+    /* DESKTOP (acima de 1024px): 4 Colunas */
+    @apply md:grid-cols-2 lg:grid-cols-4 md:gap-8;
 }
 
-/* --- Card Design (Glassmorphism) --- */
-.projeto-card {
-    @apply relative overflow-hidden rounded-2xl border border-[#2A0E61] bg-[#0c0c1d] opacity-0;
-    @apply transition-all duration-300;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+/* --- CARD --- */
+.projeto-card-wrapper {
+    width: 100%;
 }
 
-.projeto-card:hover {
-    transform: translateY(-10px);
-    box-shadow: 0 0 25px rgba(42, 14, 97, 0.6);
-    border-color: #7042f8;
+.card-eletrico {
+    @apply w-full h-full rounded-xl bg-[#0c0c1d];
+    
+    /* MOBILE: Altura fixa menor para ficar compacto */
+    min-height: 280px; 
+    
+    /* DESKTOP */
+    @apply md:min-h-[450px];
+    
+    transition: transform 0.5s ease;
 }
 
-/* --- Imagem Placeholder (Gradientes Estelares) --- */
+.card-eletrico:hover {
+    @apply md:translate-y-[-5px];
+}
+
+/* --- EFEITO RAIO / BORDAS --- */
+.camadas-internas {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 20;
+}
+
+.borda-principal {
+    position: absolute;
+    /* MOBILE: Borda Fina e sem efeito de distorção pesado */
+    inset: 0; 
+    border: 1px solid rgba(0, 210, 255, 0.5); 
+    border-radius: 12px;
+    
+    /* DESKTOP: Efeito Raio Completo */
+    @media (min-width: 768px) {
+        inset: -3px;
+        border: 2px solid #00d2ff;
+        border-radius: 14px;
+        filter: url(#distorcao-eletrica); 
+        box-shadow: 0 0 5px #00d2ff, inset 0 0 10px rgba(0, 210, 255, 0.4);
+    }
+}
+
+.borda-base {
+    position: absolute;
+    inset: 0;
+    border: 1px solid rgba(0, 210, 255, 0.2);
+    border-radius: 12px;
+}
+
+.glow-externo {
+    position: absolute;
+    inset: 0;
+    /* Sem glow externo no mobile para economizar pixels laterais */
+    @apply md:shadow-[0_0_30px_rgba(0,210,255,0.1)];
+}
+
+/* --- CONTEÚDO INTERNO --- */
+.conteudo-card {
+    @apply rounded-xl overflow-hidden flex flex-col h-full;
+}
+
 .card-imagem {
-    @apply w-full h-48 relative overflow-hidden;
+    /* Mobile: Imagem menor */
+    @apply w-full h-24 relative overflow-hidden flex-shrink-0;
+    /* Desktop */
+    @apply md:h-48;
 }
 
-/* Variações de fundo para quando não tiver print da tela */
 .gradient-1 { background: linear-gradient(135deg, #2b0c44 0%, #522d75 100%); }
 .gradient-2 { background: linear-gradient(135deg, #0f1c3f 0%, #224275 100%); }
-.gradient-3 { background: linear-gradient(135deg, #000000 0%, #2c2c2c 100%); }
+.gradient-3 { background: linear-gradient(135deg, #1a1a1a 0%, #333 100%); }
 
 .overlay-imagem {
     @apply absolute inset-0 bg-black/60 flex items-center justify-center opacity-0 transition-opacity duration-300;
 }
-
-.projeto-card:hover .overlay-imagem {
+.card-eletrico:hover .overlay-imagem {
     @apply opacity-100;
 }
 
 .ver-detalhes {
-    @apply text-white border border-white/50 px-4 py-1 rounded-full text-sm backdrop-blur-sm;
+    @apply text-white border border-white/50 px-3 py-0.5 rounded-full text-[10px] backdrop-blur-sm pointer-events-auto cursor-pointer;
+    @apply md:text-sm md:px-4 md:py-1;
 }
 
-/* --- Informações do Card --- */
 .card-info {
-    @apply p-6 flex flex-col gap-3;
+    /* MOBILE: Padding interno bem pequeno (8px) */
+    @apply p-2 flex flex-col gap-2 h-full;
+    @apply md:p-6 md:gap-3;
+    background-color: #0c0c1d;
 }
 
 .card-titulo {
-    @apply text-xl font-bold text-white;
+    /* MOBILE: Fonte pequena (12px) e truncada para não quebrar linha */
+    @apply text-xs font-bold text-white leading-tight line-clamp-2;
+    @apply md:text-xl md:line-clamp-none;
 }
 
 .card-desc {
-    @apply text-gray-400 text-sm leading-relaxed h-[60px] overflow-hidden;
-    /* Limita a 3 linhas */
-    display: -webkit-box;
-    -webkit-line-clamp: 3;
-    -webkit-box-orient: vertical;
+    @apply text-gray-400 leading-snug;
+    /* MOBILE: Fonte minúscula (10px) e max 3 linhas */
+    @apply text-[10px] line-clamp-3;
+    @apply md:text-sm md:line-clamp-3;
 }
 
-/* --- Tags --- */
 .card-tags {
-    @apply flex flex-wrap gap-2 my-2;
+    @apply flex flex-wrap gap-1 my-1;
+    @apply md:gap-2 md:my-2;
 }
 
 .tag-tech {
-    @apply text-[10px] uppercase font-bold px-2 py-1 rounded text-cyan-200 bg-cyan-900/30 border border-cyan-800/50;
+    @apply uppercase font-bold rounded text-cyan-200 bg-cyan-900/30 border border-cyan-800/50 flex-grow text-center justify-center;
+    /* MOBILE: Tags minusculas para caber */
+    @apply text-[8px] px-1 py-0.5;
+    @apply md:text-[10px] md:px-2 md:py-1;
 }
 
-/* --- Botões --- */
 .card-actions {
-    @apply flex gap-3 mt-2;
+    @apply flex gap-1.5 mt-auto;
+    @apply md:gap-3;
+    z-index: 50;
 }
 
 .btn-acao {
-    @apply flex-1 text-center py-2 rounded-lg text-sm font-semibold transition-all duration-200;
+    @apply flex-1 text-center rounded font-semibold transition-all duration-200 cursor-pointer flex items-center justify-center;
+    /* MOBILE: Botão pequeno */
+    @apply py-1.5 text-[10px];
+    @apply md:py-2 md:text-sm md:rounded-lg;
 }
 
 .btn-live {
-    @apply bg-[#7042f8] text-white shadow-lg shadow-[#7042f8]/30;
+    @apply bg-[#7042f8] text-white shadow-md shadow-[#7042f8]/30;
+    @apply md:shadow-lg;
 }
 .btn-live:hover {
-    @apply bg-[#5c2be2] shadow-[#7042f8]/60;
+    @apply md:bg-[#5c2be2] md:shadow-[#7042f8]/60;
 }
 
 .btn-code {
     @apply bg-transparent border border-gray-600 text-gray-300;
 }
 .btn-code:hover {
-    @apply border-white text-white bg-white/5;
+    @apply md:border-white md:text-white md:bg-white/5;
 }

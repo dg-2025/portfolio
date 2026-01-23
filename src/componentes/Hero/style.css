@@ -3,95 +3,161 @@
 /* --- Container Principal --- */
 .container-hero {
     @apply relative flex flex-col;
-    min-height: 100vh; /* Garante que Hero também tenha altura completa */
+    min-height: 100vh;
     overflow: hidden;
 }
 
-/* --- LAYOUT & POSICIONAMENTO --- */
+/* --- TEXTO & LAYOUT --- */
 .conteudo-hero-body {
     @apply relative flex flex-col h-full justify-center w-full text-left items-start;
-    @apply px-6 md:pl-16 md:pr-0;
     
-    /* AUMENTO DO ESPAÇO (ÁREA AZUL) */
-    padding-top: 120px;
-    padding-bottom: 100px; 
-
-    /* Z-INDEX CORRIGIDO: Garante que texto/botões fiquem NO TOPO de tudo */
-    z-index: 50; 
+    /* Padding ajustado */
+    padding-top: 100px;
+    padding-bottom: 80px;
+    padding-left: 1.5rem; 
+    
+    /* Aumentei a proteção da direita para o texto não bater nos ícones */
+    padding-right: 80px; 
+    
+    /* Z-INDEX 30: Garante que texto e botões fiquem ACIMA dos ícones */
+    z-index: 30; 
 }
 
-/* --- VÍDEO FUNDO --- */
+@media (min-width: 768px) {
+    .conteudo-hero-body {
+        @apply px-6 md:pl-16 md:pr-0;
+        padding-top: 120px;
+        padding-bottom: 100px;
+        padding-right: 0; 
+    }
+}
+
+/* --- VÍDEO --- */
 .video-fundo {
     @apply absolute top-[100px] md:top-[-285px] left-0 w-full h-full object-cover rotate-180;
-    
-    /* Z-INDEX CORRIGIDO: Garante que fique bem no fundo */
-    z-index: -10; 
-    
+    z-index: -10;
     opacity: 0.8;
     mix-blend-mode: screen;
 }
 
-/* =================================================================
-   CORREÇÃO DEFINITIVA DO FIBONACCI
-================================================================= */
+/* --- CONTAINER VISUAL DIREITO --- */
 .container-visual-direito {
-    /* Só aparece no Desktop */
-    @apply hidden md:flex;
-    
+    @apply flex;
     position: absolute;
-    top: 60%;
-    right: 60px; /* Mantido conforme seu ajuste */
-    transform: translateY(-50%);
-    
-    /* Z-INDEX CORRIGIDO: Fica acima do vídeo (-10) mas abaixo do texto (50) */
+    /* Z-INDEX MENOR: Fica atrás do conteúdo principal */
     z-index: 10; 
-    
-    /* Importante: permite clicar nos botões se a imagem passar por baixo */
     pointer-events: none;
-}
-
-.imagem-fibonacci {
-    /* TAMANHO REDUZIDO PARA NÃO FICAR "MUITO GRANDE" */
-    @apply w-[400px] h-[400px] xl:w-[520px] xl:h-[520px];
     
+    top: 50%;
+    right: 0; 
+    transform: translateY(-50%);
+    width: auto;
+    height: 100%;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+@media (min-width: 768px) {
+    .container-visual-direito {
+        top: 60%;
+        right: 60px;
+        height: auto;
+        z-index: 10;
+    }
+}
+
+/* --- DESKTOP ASSETS --- */
+.imagem-fibonacci {
+    display: none;
+    @apply md:block w-[400px] h-[400px] xl:w-[520px] xl:h-[520px];
     object-fit: contain;
-    /* Rotação muito lenta */
     animation: spin-fibonacci 120s linear infinite;
-
-    /* APLICAMOS A TRANSPARÊNCIA SÓ AQUI NO FUNDO */
-    mix-blend-mode: screen; 
-    opacity: 0.6; 
+    mix-blend-mode: screen;
+    opacity: 0.6;
 }
 
-@keyframes spin-fibonacci {
-    from { transform: rotate(0deg); }
-    to { transform: rotate(360deg); }
-}
+@keyframes spin-fibonacci { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
 
 .imagem-icons-hero {
-    /* Tamanho um pouco menor que o Fibonacci para encaixar visualmente */
-    @apply w-[300px] h-[300px] xl:w-[550px] xl:h-[550px];
-    
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%); /* Centraliza no meio do pai */
-    
-    /* Fica na frente da espiral dentro do container direito */
-    z-index: 2; 
+    @apply md:absolute md:top-1/2 md:left-1/2 md:w-[300px] md:h-[300px] xl:w-[550px] xl:h-[550px];
+    @media (min-width: 768px) { transform: translate(-50%, -50%); }
+    z-index: 2;
     object-fit: contain;
-    
-    /* CORES FORTES AQUI */
-    opacity: 1; /* Totalmente visível */
-    
-    /* Filtro para explodir as cores e dar brilho */
+    opacity: 1;
     filter: drop-shadow(0 0 15px rgba(255, 255, 255, 0.15)) saturate(1.4) brightness(1.1);
 }
 
-/* --- TEXTOS E GRADIENTES (MANTIDO IGUAL) --- */
+/* --- ÁREA DE ÍCONES MOBILE --- */
+.area-icones-mobile {
+    position: relative;
+    width: 100%; /* Ocupa menos espaço horizontal */
+    max-width: 120px;
+    height: 520px;
+    margin-right: 0px;
+}
+
+/* ÍCONE BASE */
+.icone-mobile {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    
+    background: rgba(10, 10, 25, 0.4); /* Mais transparente para não brigar com texto */
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    
+    /* CORREÇÃO CRÍTICA: Z-Index baixo para ficar ATRÁS do botão */
+    z-index: 5; 
+    
+    animation: hyperNeon 3s infinite ease-in-out alternate;
+}
+
+@keyframes hyperNeon {
+    0% {
+        box-shadow: 0 0 8px var(--glow-color), inset 0 0 2px var(--glow-color);
+        border-color: rgba(255, 255, 255, 0.2);
+        transform: scale(1);
+        filter: hue-rotate(0deg);
+    }
+    100% {
+        box-shadow: 0 0 15px var(--glow-color), inset 0 0 5px var(--glow-color); /* Brilho reduzido no mobile */
+        border-color: var(--glow-color);
+        transform: scale(1.05); 
+        filter: hue-rotate(15deg) brightness(1.1); 
+    }
+}
+
+/* CORES */
+.neon-blue      { --glow-color: #00d2ff; color: #00d2ff; }
+.neon-yellow    { --glow-color: #f9e324; color: #f9e324; }
+.neon-white     { --glow-color: #ffffff; color: #ffffff; }
+.neon-blue-dark { --glow-color: #3178C6; color: #3178C6; }
+.neon-orange    { --glow-color: #ff9100; color: #ff9100; }
+.neon-gold      { --glow-color: #FF9900; color: #FF9900; }
+.neon-green     { --glow-color: #25d366; color: #25d366; }
+.neon-cyan      { --glow-color: #06B6D4; color: #06B6D4; }
+
+/* POSIÇÕES REAJUSTADAS 
+   Empurrei os ícones mais para a direita (right: 5px/10px) 
+   para livrar o meio da tela onde ficam os botões.
+*/
+.ic-node { width: 38px; height: 38px; font-size: 20px; top: 2%; right: 5px; }
+.ic-js { width: 48px; height: 48px; font-size: 26px; top: 12%; right: 40px; } /* Empurrado pra direita */
+.ic-next { width: 42px; height: 42px; font-size: 24px; top: 25%; right: 5px; }
+.ic-react { width: 65px; height: 65px; font-size: 38px; top: 40%; right: 10px; transform: translateY(-50%); z-index: 6; } /* Mais p/ direita */
+.ic-java { width: 40px; height: 40px; font-size: 22px; top: 58%; right: 45px; } /* Empurrado pra direita */
+.ic-ts { width: 44px; height: 44px; font-size: 24px; top: 70%; right: 5px; }
+.ic-aws { width: 50px; height: 50px; font-size: 28px; top: 82%; right: 20px; } /* Empurrado pra direita */
+.ic-tailwind { width: 36px; height: 36px; font-size: 18px; top: 95%; right: 10px; }
+
+
+/* --- ESTILOS PADRÃO --- */
 .titulo-principal {
-    @apply text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-white tracking-tight leading-tight mb-4;
-    @apply max-w-[95%] md:max-w-full;
+    @apply text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-white tracking-tight leading-tight mb-4;
+    @apply max-w-full;
     text-shadow: 0 0 25px rgba(0, 73, 146, 0.73), 0 0 50px rgba(211, 14, 185, 0.336);
 }
 
@@ -105,13 +171,11 @@
     filter: drop-shadow(0 0 20px rgba(0, 128, 255, 0.5));
 }
 
-@keyframes liquidShine {
-    to { background-position: 300% center; }
-}
+@keyframes liquidShine { to { background-position: 300% center; } }
 
 .subtitulo {
-    @apply text-base sm:text-lg md:text-xl text-gray-200 my-6 md:my-8 font-light leading-relaxed;
-    @apply max-w-[90%] md:max-w-[600px];
+    @apply text-sm sm:text-lg md:text-xl text-gray-200 my-4 md:my-8 font-light leading-relaxed;
+    @apply max-w-full md:max-w-[600px];
     text-shadow: 0 2px 4px rgba(0,0,0,0.9);
 }
 
@@ -128,26 +192,38 @@
     box-shadow: 0 0 20px rgba(142, 197, 252, 0.4);
 }
 
-/* --- BOTÕES --- */
 .container-botoes {
-    @apply flex flex-col items-center w-full mt-6 gap-3;
+    @apply flex flex-col items-start w-full mt-4 gap-3; 
     @apply md:flex-row md:items-center md:justify-start md:mt-8 md:gap-6;
-    @apply max-w-[95%] md:max-w-full;
+    @apply max-w-full;
 }
 
 .botao-animado {
     @apply flex items-center justify-center gap-2 py-3 px-6 rounded-full font-semibold text-sm tracking-wide cursor-pointer transition-all duration-300;
-    @apply w-full max-w-[280px] md:w-auto md:min-w-[180px];
+    @apply w-fit min-w-[160px];
+    @apply md:w-auto md:min-w-[180px]; 
 }
 
+/* BOTÃO ROXO NEON */
 .botao-glow {
-    @apply bg-white text-black;
-    box-shadow: 0 0 20px rgba(255, 255, 255, 0.3), 0 4px 6px rgba(0, 0, 0, 0.1);
+    background: linear-gradient(92deg, #4A1D96 0%, #7042f8 50%, #b084ff 100%);
+    background-size: 200% auto;
+    @apply text-white border border-[#7042f8];
+    box-shadow: 0 0 15px rgba(112, 66, 248, 0.5), inset 0 0 10px rgba(112, 66, 248, 0.2);
+    animation: gradientShift 5s ease infinite;
 }
 
 .botao-glow:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 0 30px rgba(255, 255, 255, 0.6), 0 6px 15px rgba(0, 0, 0, 0.2);
+    background-position: right center;
+    box-shadow: 0 0 30px rgba(112, 66, 248, 0.8), 0 0 60px rgba(112, 66, 248, 0.4);
+    transform: translateY(-3px);
+    border-color: #c4a3ff;
+}
+
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
 }
 
 .botao-glass {
@@ -156,11 +232,16 @@
     backdrop-filter: blur(8px);
     border: 1px solid rgba(255, 255, 255, 0.2);
 }
+.botao-glass:hover {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: rgba(255, 255, 255, 0.5);
+    transform: translateY(-3px);
+}
 
-/* --- SCROLL INDICATOR --- */
 .scroll-indicator {
     @apply absolute bottom-6 md:bottom-8 left-1/2 -translate-x-1/2 opacity-0;
     animation: fadeInScroll 1s ease-out 2.5s forwards;
+    z-index: 30;
 }
 
 @keyframes fadeInScroll { to { opacity: 0.5; } }
@@ -175,7 +256,6 @@
     50% { transform: translateY(10px); height: 50px; opacity: 0.8; }
 }
 
-/* --- BADGE GLASS --- */
 .badge-glass {
     @apply inline-flex items-center gap-2 py-1.5 px-3 md:py-2 md:px-4 rounded-full border border-[rgba(255,255,255,0.1)];
     background: rgba(255, 255, 255, 0.05);
@@ -189,21 +269,22 @@
     50% { filter: drop-shadow(0 0 15px rgba(142, 197, 252, 0.6)); }
 }
 
-.icon-spin {
-    animation: spin-slow 25s linear infinite;
-}
-
-@keyframes spin-slow {
-    from { transform: rotate(0deg); }
-    to { transform: rotate(360deg); }
-}
-
-/* --- RESPONSIVIDADE ESPECÍFICA --- */
 @media (max-width: 640px) {
     .video-fundo {
         transform: scale(1.6) translateY(-50%) rotate(180deg);
         height: auto;
-        margin-top: 25px;
+        margin-top: 30px;
         max-width: 100%;
     }
+    .titulo-principal { font-size: 2rem; line-height: 1.2; }
+}
+
+@media (min-width: 641px) and (max-width: 770px) {
+    .video-fundo {
+        transform: scale(1.6) translateY(-50%) rotate(180deg);
+        height: auto;
+        margin-top: 85px;
+        max-width: 100%;
+    }
+    .titulo-principal { font-size: 2rem; line-height: 1.2; }
 }

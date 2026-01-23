@@ -1,22 +1,21 @@
-/* Container da Seção - Mantém o espaçamento e centralização */
+/* Container da Seção */
 .container-sobre {
-    /* MUDANÇA: Reduzido de py-20 para py-12 md:py-16 */
-    @apply relative w-full flex flex-col items-center justify-center py-12 md:py-16 z-20;
+    @apply relative w-full flex flex-col items-center justify-center py-10 md:py-16 z-20;
     background: radial-gradient(circle at center, rgba(3, 0, 20, 0.4) 0%, rgba(0,0,0,0) 70%);
-    margin-top: -70px; /* Ajuste para sobrepor a seção anterior */
+    margin-top: -30px; 
 }
 
 .conteudo-sobre {
-    @apply w-full max-w-[1200px] px-6 flex flex-col gap-10;
+    @apply w-full max-w-[1200px] px-5 flex flex-col gap-6 md:gap-10;
 }
 
 /* --- Tipografia e Títulos --- */
 .header-sobre {
-    @apply flex flex-col items-center justify-center mb-8 opacity-0;
+    @apply flex flex-col items-center justify-center mb-2 md:mb-4 opacity-0; /* Reduzi mb-8 para 4 para aproximar a foto */
 }
 
 .titulo-secao {
-    @apply text-4xl md:text-5xl font-bold text-white mb-4 tracking-wider text-center;
+    @apply text-3xl md:text-5xl font-bold text-white mb-2 md:mb-4 tracking-wider text-center;
     text-shadow: 0 0 10px rgba(112, 66, 248, 0.5);
 }
 
@@ -28,77 +27,162 @@
 }
 
 .barra-decorativa {
-    @apply w-[100px] h-[4px] rounded-full;
+    @apply w-[80px] h-[3px] rounded-full;
     background: linear-gradient(90deg, transparent, #7042f8, transparent);
     box-shadow: 0 0 10px #7042f8;
 }
 
-/* --- Layout Grid --- */
+/* =========================================
+   ESTILO DA FOTO DE PERFIL (NOVO)
+   ========================================= */
+.container-foto-perfil {
+    @apply w-full flex justify-center mb-6 opacity-0;
+}
+
+.wrapper-foto {
+    @apply relative w-48 h-48 md:w-56 md:h-56 rounded-2xl overflow-hidden;
+    /* Borda sutil */
+    border: 1px solid rgba(112, 66, 248, 0.3);
+    /* Sombra Neon */
+    box-shadow: 0 0 30px rgba(112, 66, 248, 0.15);
+    transition: all 0.5s ease;
+}
+
+.wrapper-foto:hover {
+    box-shadow: 0 0 50px rgba(112, 66, 248, 0.4);
+    transform: scale(1.02);
+    border-color: rgba(112, 66, 248, 0.8);
+}
+
+.foto-eu {
+    @apply object-cover w-full h-full;
+    /* Filtro leve para integrar com o fundo escuro (opcional) */
+    filter: contrast(1.1) brightness(1.05); 
+}
+
+/* Efeito de brilho interno nas bordas */
+.bordas-neon {
+    @apply absolute inset-0 rounded-2xl pointer-events-none;
+    box-shadow: inset 0 0 20px rgba(112, 66, 248, 0.2);
+    z-index: 10;
+}
+
+/* ========================================= */
+
+
+/* --- Layout Grid Principal --- */
 .grid-sobre {
-    @apply grid grid-cols-1 lg:grid-cols-2 gap-12 items-center;
+    @apply grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-12 items-start;
 }
 
-/* --- Texto Bio --- */
-.texto-bio {
-    @apply text-gray-300 text-lg leading-relaxed opacity-0;
-    text-align: justify;
+/* === NOVA ESTRUTURA HÍBRIDA (MOBILE vs DESKTOP) === 
+   No Mobile: Flex Row (Lado a Lado)
+   No Desktop: Flex Column (Texto em cima, badges embaixo)
+*/
+.area-bio-mista {
+    @apply flex opacity-0 w-full;
+    
+    /* MOBILE: Row (Texto Esq | Badges Dir) */
+    flex-direction: row; 
+    align-items: center; 
+    gap: 15px;
+
+    /* DESKTOP: Volta ao normal */
+    @apply md:flex-col md:items-start md:gap-8;
 }
 
-.texto-bio strong {
+/* --- Coluna de Texto --- */
+.coluna-texto {
+    /* Ocupa o espaço restante */
+    flex: 1; 
+}
+
+.texto-mobile {
+    @apply text-gray-300 text-sm leading-relaxed text-left;
+}
+
+.texto-mobile strong {
     @apply text-white font-semibold;
 }
 
-/* --- Stats Box --- */
-.stats-container {
-    @apply flex flex-row gap-4 mt-8 flex-wrap;
+.texto-desktop {
+    @apply text-gray-300 text-lg leading-relaxed text-justify;
+}
+
+.texto-desktop strong {
+    @apply text-white font-semibold;
+}
+
+/* --- Coluna de Badges (Stats) --- */
+.coluna-badges {
+    @apply flex;
+    
+    /* MOBILE: Coluna Vertical (Empilhados na direita) */
+    flex-direction: column;
+    gap: 8px;
+    width: 85px; /* Largura fixa para os badges no mobile */
+    flex-shrink: 0; /* Não deixa encolher */
+
+    /* DESKTOP: Linha Horizontal (Embaixo do texto) */
+    @apply md:flex-row md:w-full md:gap-4 md:flex-wrap md:justify-start;
 }
 
 .stat-box {
-    @apply flex flex-col items-center justify-center px-6 py-3 rounded-lg border border-[#7042f861] bg-[#0300145e];
+    @apply flex flex-col items-center justify-center rounded-lg border border-[#7042f861] bg-[#0300145e];
     @apply transition-all duration-300 hover:border-[#7042f8] hover:shadow-[0_0_15px_rgba(112,66,248,0.5)];
     backdrop-filter: blur(5px);
+    
+    /* MOBILE: Pequeno e compacto */
+    @apply py-2 px-1 w-full;
+
+    /* DESKTOP: Maior */
+    @apply md:px-6 md:py-3 md:w-auto;
 }
 
 .stat-numero {
-    @apply text-xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-cyan-400;
+    /* Mobile: Texto menor */
+    @apply text-xs font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-cyan-400;
+    
+    /* Desktop */
+    @apply md:text-xl;
 }
 
 .stat-label {
-    @apply text-xs text-gray-400 uppercase tracking-widest mt-1;
+    /* Mobile: Mini texto */
+    @apply text-[8px] text-gray-400 uppercase tracking-widest mt-0.5 text-center;
+    
+    /* Desktop */
+    @apply md:text-xs md:mt-1;
 }
 
-/* --- Cards Skills --- */
+/* --- Cards Skills (Lado Direito do Desktop / Baixo do Mobile) --- */
 .cards-container {
-    @apply flex flex-col gap-5;
+    @apply flex flex-col gap-4;
+    @apply md:gap-5;
 }
 
 .card-skill {
-    @apply p-6 rounded-2xl border border-[#2A0E61] bg-[rgba(10,10,30,0.4)] opacity-0;
+    @apply p-4 md:p-6 rounded-2xl border border-[#2A0E61] bg-[rgba(10,10,30,0.4)] opacity-0;
     @apply hover:bg-[rgba(20,20,50,0.6)] transition-all duration-300 transform hover:-translate-y-1;
     box-shadow: inset 0 0 20px rgba(42, 14, 97, 0.2);
 }
 
 .card-header {
-    @apply flex items-center gap-4 mb-2;
+    @apply flex items-center gap-4 mb-1 md:mb-2;
 }
 
 .card-titulo {
-    @apply text-xl font-bold text-white;
+    @apply text-lg md:text-xl font-bold text-white;
 }
 
 .card-desc {
-    @apply text-gray-400 text-sm leading-relaxed;
+    @apply text-gray-400 text-xs md:text-sm leading-relaxed;
 }
 
-/* Responsividade */
+/* Responsividade Geral */
 @media (max-width: 768px) {
-    .titulo-secao {
-        @apply text-3xl;
-    }
     .grid-sobre {
-        @apply flex flex-col gap-8;
-    }
-    .stat-box {
-        @apply w-full;
+        /* No mobile, a grid principal vira coluna única (Bio em cima, Skills embaixo) */
+        @apply flex flex-col gap-6;
     }
 }

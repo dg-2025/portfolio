@@ -1,251 +1,223 @@
 "use client";
 
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useRef, memo } from "react";
 import Image from "next/image";
 import anime from "animejs";
+import { FaReact, FaJs, FaHtml5, FaCss3, FaNodeJs, FaAws, FaJava } from "react-icons/fa";
+import { SiNextdotjs, SiTailwindcss, SiTypescript } from "react-icons/si";
 import "./style.css";
+import HeroEffects from '@/efeitos/HeroEffects';
 
 const Hero = () => {
-    // Refs para controle de escopo e parallax
     const containerRef = useRef(null);
+    const fibonacciRef = useRef(null);
+    const iconsHeroRef = useRef(null);
 
-useEffect(() => {
-        // --- 1. PREPARAÇÃO (Palco) ---
+    useEffect(() => {
+        // --- 1. CONFIGURAÇÃO INICIAL ---
         anime.set('.titulo-principal, .subtitulo, .badge-container', { 
-            translateY: 50, // Um pouco mais abaixo para subir com mais elegância
-            opacity: 0, 
-            filter: 'blur(15px)' // Blur inicial mais forte para "focar" lentamente
+            translateY: 50, opacity: 0, filter: 'blur(15px)'
         });
-
         anime.set('.botao-animado', { 
-            translateY: 40, 
-            opacity: 0, 
-            scale: 0.8 // Começa um pouco maior que antes para não variar tanto
+            translateY: 40, opacity: 0, scale: 0.8 
         });
+        
+        // Inicializa ícones mobile
+        anime.set('.icone-mobile', { scale: 0, opacity: 0 });
 
-        // Garante margens zeradas para o cálculo de física funcionar
-        anime.set(['.imagem-fibonacci', '.imagem-icons-hero'], {
-            marginLeft: 0,
-            marginTop: 0
-        });
-
-        // --- 2. ENTRADA CINEMÁTICA (Timeline) ---
+        // --- 2. TIMELINE DO TEXTO ---
         const tl = anime.timeline({
-            easing: 'easeOutCubic', // Muito mais suave que o Expo
+            easing: 'easeOutCubic',
             duration: 1600,
             autoplay: true
         });
 
         tl
-        .add({
-            targets: '.badge-container',
-            translateY: 0,
-            opacity: 1,
-            filter: 'blur(0px)',
-            duration: 1400
-        })
-        .add({
-            targets: '.titulo-principal',
-            translateY: 0,
-            opacity: 1,
-            filter: 'blur(0px)',
-            duration: 1600
-        }, '-=1000')
-        .add({
-            targets: '.subtitulo',
-            translateY: 0,
-            opacity: 1,
-            filter: 'blur(0px)',
-            duration: 1400
-        }, '-=1200')
-        .add({
-            targets: '.botao-animado',
-            translateY: 0,
-            opacity: 1,
-            scale: 1,
-            duration: 1200,
-            delay: anime.stagger(100), // Stagger mais rápido e fluido
-            easing: 'spring(1, 90, 12, 0)' // Mola levemente mais macia
-        }, '-=800');
+        .add({ targets: '.badge-container', translateY: 0, opacity: 1, filter: 'blur(0px)', duration: 1400 })
+        .add({ targets: '.titulo-principal', translateY: 0, opacity: 1, filter: 'blur(0px)', duration: 1600 }, '-=1000')
+        .add({ targets: '.subtitulo', translateY: 0, opacity: 1, filter: 'blur(0px)', duration: 1400 }, '-=1200')
+        .add({ targets: '.botao-animado', translateY: 0, opacity: 1, scale: 1, duration: 1200, delay: anime.stagger(100), easing: 'spring(1, 90, 12, 0)' }, '-=800');
 
-        // --- 3. AMBIENTE (Levitação "Gravidade Zero") ---
-        // Movimento muito lento e hipnótico
+        // --- 3. ANIMAÇÃO ÍCONES MOBILE ---
         anime({
-            targets: ['.imagem-fibonacci', '.imagem-icons-hero'],
-            marginTop: [
-                { value: -20, duration: 6000, easing: 'easeInOutSine' }, // 6 segundos para subir
-                { value: 20, duration: 7000, easing: 'easeInOutSine' }   // 7 segundos para descer (assimetria natural)
-            ],
-            loop: true,
-            direction: 'alternate'
+            targets: '.icone-mobile',
+            scale: [0, 1],
+            opacity: [0, 1],
+            translateY: [50, 0],
+            duration: 1000,
+            delay: anime.stagger(100, { start: 500 }),
+            easing: 'spring(1, 80, 10, 0)',
+            complete: () => {
+                iniciarFlutuacao();
+            }
         });
 
-        // Brilho pulsante "vivo"
+        function iniciarFlutuacao() {
+            anime({
+                targets: '.icone-mobile',
+                translateY: function() { return anime.random(-10, 10); },
+                translateX: function() { return anime.random(-5, 5); },
+                rotate: function() { return anime.random(-5, 5); },
+                duration: function() { return anime.random(2000, 4000); },
+                direction: 'alternate',
+                loop: true,
+                easing: 'easeInOutQuad'
+            });
+        }
+
+        // --- 4. EFEITOS GERAIS ---
         anime({
             targets: '.gradiente-metalico',
             filter: [
                 'brightness(1) drop-shadow(0 0 5px rgba(142,197,252,0.2))',
-                'brightness(1.2) drop-shadow(0 0 25px rgba(142,197,252,0.5))', // Brilho mais suave
+                'brightness(1.2) drop-shadow(0 0 25px rgba(142,197,252,0.5))',
                 'brightness(1) drop-shadow(0 0 5px rgba(142,197,252,0.2))'
             ],
-            duration: 4000, // Pulsação mais lenta
-            easing: 'easeInOutSine',
-            loop: true
+            duration: 4000, easing: 'easeInOutSine', loop: true
         });
 
-        // --- 4. PARALLAX "FLUIDO" (O Segredo da Suavidade) ---
+        anime({
+            targets: ['.imagem-fibonacci', '.imagem-icons-hero'],
+            marginTop: [
+                { value: -20, duration: 6000, easing: 'easeInOutSine' },
+                { value: 20, duration: 7000, easing: 'easeInOutSine' }
+            ],
+            loop: true, direction: 'alternate'
+        });
+
+        // --- 5. PARALLAX OTIMIZADO (rAF) ---
+        let ticking = false;
+        
         const handleMouseMove = (e) => {
             if (window.innerWidth < 768) return;
-
-            const x = (e.clientX / window.innerWidth - 0.5) * 2; 
-            const y = (e.clientY / window.innerHeight - 0.5) * 2;
-
-            // CONFIGURAÇÃO DE FLUIDEZ:
-            // duration: 1600ms (cria a sensação de "peso" ou água)
-            // easing: easeOutCubic (desaceleração suave)
             
-            // Camada Fundo (Fibonacci) - Mais pesada, move menos
-            anime({
-                targets: '.imagem-fibonacci',
-                marginLeft: x * 15, 
-                marginTop: y * 15,
-                duration: 1600, 
-                easing: 'easeOutCubic'
-            });
+            if (!ticking) {
+                window.requestAnimationFrame(() => {
+                    const x = (e.clientX / window.innerWidth - 0.5) * 2; 
+                    const y = (e.clientY / window.innerHeight - 0.5) * 2;
+                    
+                    if (fibonacciRef.current) {
+                        fibonacciRef.current.style.transform = `translate(${x * 15}px, ${y * 15}px) rotate(${performance.now() / 100}deg)`; 
+                    }
+                    
+                    anime({ 
+                        targets: '.imagem-fibonacci', 
+                        marginLeft: x * 15, 
+                        marginTop: y * 15, 
+                        duration: 1600, 
+                        easing: 'easeOutCubic' 
+                    });
+                    
+                    anime({ 
+                        targets: '.imagem-icons-hero', 
+                        marginLeft: x * -35, 
+                        marginTop: y * -35, 
+                        duration: 1400, 
+                        easing: 'easeOutCubic' 
+                    });
 
-            // Camada Frente (Ícones) - Mais leve, move mais
-            anime({
-                targets: '.imagem-icons-hero',
-                marginLeft: x * -35, // Movimento oposto maior
-                marginTop: y * -35,
-                duration: 1400, // Um pouco mais responsivo que o fundo
-                easing: 'easeOutCubic'
-            });
+                    ticking = false;
+                });
+                ticking = true;
+            }
         };
 
-        window.addEventListener('mousemove', handleMouseMove);
-
+        window.addEventListener('mousemove', handleMouseMove, { passive: true });
+        
         return () => {
             window.removeEventListener('mousemove', handleMouseMove);
             anime.remove('.hero-anim-item');
             anime.remove('.botao-animado');
             anime.remove('.imagem-fibonacci');
             anime.remove('.imagem-icons-hero');
+            anime.remove('.icone-mobile');
         };
     }, []);
 
-    // Função de Hover avançado para botões (Magnetic Feel)
     const handleButtonHover = (e, scaleVal) => {
         anime.remove(e.currentTarget);
-        anime({
-            targets: e.currentTarget,
-            scale: scaleVal,
-            duration: 400,
-            easing: 'easeOutElastic(1, .6)'
-        });
+        anime({ targets: e.currentTarget, scale: scaleVal, duration: 400, easing: 'easeOutElastic(1, .6)' });
     };
 
     return (
-        
         <div className="container-hero secao-snap" id="inicio" ref={containerRef}>
-            {/* VÍDEO FUNDO */}
-            <video
-                autoPlay muted loop playsInline
-                className="video-fundo"
-            >
+            <HeroEffects />
+            <video autoPlay muted loop playsInline className="video-fundo">
                 <source src="/videos/blackhole.webm" type="video/webm" />
             </video>
 
-            {/* CONTEÚDO ESQUERDA */}
             <div className="conteudo-hero-body">
-                
-                {/* Badge */}
                 <div className="badge-container hero-anim-item will-change-transform">
                     <div className="badge-glass">
-                        <Image 
-                            src="/icons/mulearn.svg" alt="tech icon" width={14} height={14} className="icon-spin"
-                        />
-                        <span className="badge-text text-indigo-100">
-                            DANIEL GOMES
-                        </span>
+                        {/* ÍCONE mulearn.svg REMOVIDO AQUI */}
+                        <span className="badge-text text-indigo-100">DANIEL GOMES</span>
                     </div>
                 </div>
 
-                {/* Título Principal */}
                 <div className="titulo-principal hero-anim-item relative z-30 will-change-transform">
                     <span>
-                        Engenheiro de Software
-                        <br />
+                        Engenheiro de Software<br />
                         <span className="titulo-destaque mt-2 inline-block">
-                            <span className="gradiente-metalico">
-                                & Dev Full Stack
-                            </span>
+                            <span className="gradiente-metalico">& Dev Full Stack</span>
                         </span>
                     </span>
                 </div>
 
-                {/* Subtítulo */}
                 <p className="subtitulo hero-anim-item relative z-30 will-change-transform">
-                    Conectando a lógica robusta do <span className="texto-destaque">Java</span> com a elegância visual do <span className="texto-destaque">React</span>. Arquitetura de sistemas escaláveis na <span className="texto-destaque">AWS</span>.
+                    Conectando a lógica robusta do <span className="texto-destaque">Java</span> e <span className="texto-destaque">.NET</span> com a inteligência de dados e a elegância visual do <span className="texto-destaque">React</span>.
                 </p>
 
-                {/* Botões */}
                 <div className="container-botoes relative z-30">
-                    <a href="#projetos" 
-                       className="botao-animado botao-glow hero-anim-item group will-change-transform"
-                       onMouseEnter={(e) => handleButtonHover(e, 1.05)}
-                       onMouseLeave={(e) => handleButtonHover(e, 1)}
-                    >
-                        <span className="botao-texto group-hover:tracking-widest transition-all">Explorar Universo</span>
+                    <a href="#projetos" className="botao-animado botao-glow hero-anim-item group will-change-transform" onMouseEnter={(e) => handleButtonHover(e, 1.05)} onMouseLeave={(e) => handleButtonHover(e, 1)}>
+                        <span className="botao-texto group-hover:tracking-widest transition-all">Explorar Projetos</span>
                         <span className="botao-icone">→</span>
                     </a>
-                    
-                    <a 
-                        href="https://www.linkedin.com/in/daniel-gomes-fullstack/" 
-                        target="_blank" rel="noopener noreferrer" 
-                        className="botao-animado botao-glass hero-anim-item will-change-transform"
-                        onMouseEnter={(e) => handleButtonHover(e, 1.05)}
-                        onMouseLeave={(e) => handleButtonHover(e, 1)}
-                    >
-                        <Image 
-                            src="/icons/linkedin.svg" alt="LinkedIn" width={18} height={18} className="mr-2"
-                        />
+                    <a href="https://www.linkedin.com/in/daniel-gomes-fullstack/" target="_blank" rel="noopener noreferrer" className="botao-animado botao-glass hero-anim-item will-change-transform" onMouseEnter={(e) => handleButtonHover(e, 1.05)} onMouseLeave={(e) => handleButtonHover(e, 1)}>
+                        <Image src="/icons/linkedin.svg" alt="LinkedIn" width={18} height={18} className="mr-2" />
                         <span>Linkedin</span>
                     </a>
                 </div>
 
-                {/* Scroll indicator */}
-                <div className="scroll-indicator">
-                    <div className="scroll-line"></div>
-                </div>
+                <div className="scroll-indicator"><div className="scroll-line"></div></div>
             </div>
 
-            {/* ELEMENTO VISUAL DIREITO */}
             <div className="container-visual-direito">
-                {/* 1. Fibonacci (Fundo) */}
-                <div className="wrapper-fibonacci relative">
-                    <Image
-                        src="/imagens/Fibonacci.png"
-                        alt="Fibonacci Spiral"
-                        width={800}
-                        height={800}
-                        className="imagem-fibonacci"
-                        priority
+                {/* DESKTOP */}
+                <div className="wrapper-fibonacci relative hidden lg:block">
+                    <Image 
+                        src="/imagens/Fibonacci.png" 
+                        alt="Fibonacci Spiral" 
+                        width={800} 
+                        height={800} 
+                        className="imagem-fibonacci" 
+                        priority 
+                        ref={fibonacciRef}
                     />
                 </div>
-
-                {/* 2. Ícones (Frente) */}
-                <Image
+                <Image 
                     src="/icons/icons.png" 
-                    alt="Tech Icons"
+                    alt="Tech Icons" 
                     width={650} 
-                    height={650}
-                    className="imagem-icons-hero"
-                    priority
+                    height={650} 
+                    className="imagem-icons-hero hidden lg:block" 
+                    priority 
+                    ref={iconsHeroRef}
                 />
+
+                {/* MOBILE */}
+                <div className="area-icones-mobile lg:hidden">
+                    <div className="icone-mobile ic-react neon-blue"><FaReact /></div>
+                    <div className="icone-mobile ic-js neon-yellow"><FaJs /></div>
+                    <div className="icone-mobile ic-next neon-white"><SiNextdotjs /></div>
+                    <div className="icone-mobile ic-ts neon-blue-dark"><SiTypescript /></div>
+                    <div className="icone-mobile ic-java neon-orange"><FaJava /></div>
+                    <div className="icone-mobile ic-aws neon-gold"><FaAws /></div>
+                    <div className="icone-mobile ic-node neon-green"><FaNodeJs /></div>
+                    <div className="icone-mobile ic-tailwind neon-cyan"><SiTailwindcss /></div>
+                </div>
             </div>
         </div>
     );
 };
 
-export default Hero;
+export default memo(Hero);

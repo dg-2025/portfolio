@@ -71,7 +71,6 @@
 
 html {
     scroll-behavior: smooth;
-    scroll-snap-type: y proximity; 
 }
 body {
     min-height: 100vh;
@@ -93,4 +92,105 @@ body {
 
 ::-webkit-scrollbar-thumb:hover {
     background-color: #888;
+}
+/* ====================================================
+   EFEITOS ADICIONAIS - COMPLEMENTARES
+   ==================================================== */
+
+/* Efeito de glitch ativo */
+.glitche-metalico.glitch-active {
+  animation: glitch-flash 0.2s ease;
+}
+
+@keyframes glitch-flash {
+  0%, 100% { filter: brightness(1) contrast(1); }
+  50% { filter: brightness(1.2) contrast(1.5) hue-rotate(10deg); }
+}
+
+/* Conexões entre ícones de tecnologia */
+.tech-connection {
+  position: fixed;
+  pointer-events: none;
+  z-index: 5;
+  background: linear-gradient(90deg, transparent, rgba(112, 66, 248, 0.3), transparent);
+}
+
+/* Partículas de energia */
+.energy-particle {
+  position: absolute;
+  background: linear-gradient(90deg, #00d2ff, transparent);
+  border-radius: 2px;
+  filter: blur(1px);
+}
+
+/* Faíscas elétricas */
+.electric-spark {
+  position: absolute;
+  background: #00d2ff;
+  border-radius: 50%;
+  filter: blur(1px);
+  pointer-events: none;
+}
+
+/* Indicador de seção ativa */
+.active-section-indicator {
+  position: fixed;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 1000;
+  pointer-events: none;
+}
+
+.section-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.3s ease;
+}
+
+/* Onda de entrada da seção */
+.section-entrance-wave {
+  position: absolute;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Responsividade para efeitos */
+@media (max-width: 768px) {
+  .custom-cursor,
+  .cursor-follower,
+  .active-section-indicator,
+  .tech-connection {
+    display: none !important;
+  }
+  
+  .background-particles {
+    opacity: 0.3;
+  }
+}
+
+/* Performance optimizations */
+@media (prefers-reduced-motion: reduce) {
+  .custom-cursor,
+  .cursor-follower,
+  .background-particles,
+  .particle,
+  .glitch-text::before,
+  .glitch-text::after,
+  .wave-effect::after,
+  .liquid-hover::before,
+  .reflection-effect::after,
+  .energy-flow::before,
+  .particle-orbiter,
+  .tech-connection,
+  .energy-particle,
+  .electric-spark,
+  .section-dot,
+  .section-entrance-wave {
+    animation: none !important;
+    transition: none !important;
+  }
 }

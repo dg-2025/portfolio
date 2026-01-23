@@ -1,11 +1,16 @@
 .container-contato {
-    /* MUDANÇA: Reduzido de pt-20 para pt-10 md:pt-16 */
-    @apply w-full flex flex-col items-center justify-center pt-10 md:pt-16 pb-10 z-20 relative mt-auto;
+    /* REMOVIDO pt-10 e pb-10 excessivos se houver */
+    /* DEFINIDO height: auto para garantir que não estique */
+    @apply w-full flex flex-col items-center justify-center pt-16 pb-8 z-20 relative mt-auto;
+    
+    height: auto !important;
+    min-height: auto !important;
+
     background: linear-gradient(to top, #000000 0%, #050510 50%, rgba(0,0,0,0) 100%);
 }
 
 .conteudo-contato {
-    @apply w-full max-w-[1000px] px-6 flex flex-col gap-12 items-center;
+    @apply w-full max-w-[1000px] px-6 flex flex-col gap-10 items-center;
 }
 
 /* --- Títulos --- */
@@ -33,7 +38,6 @@
 .card-contato {
     @apply flex items-center gap-4 p-5 rounded-2xl border border-white/5 bg-white/5 backdrop-blur-sm opacity-0;
     @apply transition-all duration-300 cursor-pointer;
-    /* Variável de cor padrão */
     --hover-color: #fff;
 }
 
@@ -44,18 +48,16 @@
     transform: translateY(-5px);
 }
 
-/* Ícone */
 .icon-circle {
     @apply w-12 h-12 rounded-full flex items-center justify-center bg-black/30 text-gray-300 transition-colors duration-300;
 }
 
 .card-contato:hover .icon-circle {
     background: var(--hover-color);
-    color: #000; /* Ícone fica preto para contraste com a cor brilhante */
+    color: #000;
     box-shadow: 0 0 15px var(--hover-color);
 }
 
-/* Textos */
 .info-contato {
     @apply flex flex-col overflow-hidden;
 }

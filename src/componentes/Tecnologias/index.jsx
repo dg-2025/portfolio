@@ -6,10 +6,13 @@ import anime from "animejs";
 import { 
   SiReact, SiNextdotjs, SiJavascript, SiTypescript, SiHtml5, SiCss3, SiTailwindcss,
   SiSpring, SiPostgresql, SiMysql, SiNodedotjs, 
-  SiAmazonaws, SiDocker, SiGit, SiGithub, SiLinux 
+  SiAmazonaws, SiDocker, SiGit, SiGithub, SiLinux,
+  SiDotnet, SiGooglecloud, SiVercel, SiFigma, SiBlender, SiPostman, 
+  SiMicrosoftexcel, SiPowerbi, SiVisualbasic
 } from "react-icons/si";
 import { FaJava } from "react-icons/fa";
 import "./style.css";
+import TechEffects from '@/efeitos/TechEffects';
 
 const Tecnologias = () => {
   const sectionRef = useRef(null);
@@ -67,34 +70,38 @@ const Tecnologias = () => {
 
   const prateleiras = [
     {
-      nome: "Front-End",
+      nome: "Front-End & Design",
       icons: [
         { Component: SiReact, name: "React", color: "#61DAFB" },
         { Component: SiNextdotjs, name: "Next.js", color: "#FFFFFF" },
-        { Component: SiJavascript, name: "JavaScript", color: "#F7DF1E" },
         { Component: SiTypescript, name: "TypeScript", color: "#3178C6" },
-        { Component: SiHtml5, name: "HTML5", color: "#E34F26" },
-        { Component: SiCss3, name: "CSS3", color: "#1572B6" },
         { Component: SiTailwindcss, name: "Tailwind", color: "#06B6D4" },
+        { Component: SiFigma, name: "Figma", color: "#F24E1E" },
+        { Component: SiBlender, name: "Blender", color: "#E87D0D" },
+        { Component: SiJavascript, name: "JavaScript", color: "#F7DF1E" },
       ]
     },
     {
-      nome: "Back-End & Banco",
+      nome: "Back-End & Data",
       icons: [
         { Component: FaJava, name: "Java", color: "#ED8B00" },
         { Component: SiSpring, name: "Spring Boot", color: "#6DB33F" },
+        { Component: SiDotnet, name: ".NET", color: "#512BD4" },
         { Component: SiPostgresql, name: "PostgreSQL", color: "#4169E1" },
-        { Component: SiMysql, name: "MySQL", color: "#4479A1" },
-        { Component: SiNodedotjs, name: "Node.js", color: "#339933" },
+        { Component: SiMicrosoftexcel, name: "Excel", color: "#217346" },
+        { Component: SiPowerbi, name: "Power BI", color: "#F2C811" },
+        { Component: SiVisualbasic, name: "VBA", color: "#005A9E" },
       ]
     },
     {
-      nome: "DevOps & Cloud",
+      nome: "Cloud & DevOps",
       icons: [
         { Component: SiAmazonaws, name: "AWS", color: "#FF9900" },
+        { Component: SiGooglecloud, name: "Google Cloud", color: "#4285F4" },
         { Component: SiDocker, name: "Docker", color: "#2496ED" },
+        { Component: SiVercel, name: "Vercel", color: "#FFFFFF" },
+        { Component: SiPostman, name: "Postman", color: "#FF6C37" },
         { Component: SiGit, name: "Git", color: "#F05032" },
-        { Component: SiGithub, name: "GitHub", color: "#FFFFFF" },
         { Component: SiLinux, name: "Linux", color: "#FCC624" },
       ]
     }
@@ -102,6 +109,7 @@ const Tecnologias = () => {
 
   return (
     <section id="tecnologias" className="container-tech secao-snap" ref={sectionRef}>
+      <TechEffects />
       <div className="conteudo-tech">
         
         <h2 className="titulo-tech">
@@ -124,8 +132,6 @@ const Tecnologias = () => {
                         <tech.Component size={50} className="tech-svg" />
                     </div>
                     
-                    {/* Tooltip agora aparecerá fixo ou no hover? 
-                        Vou deixar no hover para não poluir, mas o brilho fica fixo */}
                     <span className="tech-tooltip">{tech.name}</span>
                     
                     <div className="icon-reflection">
