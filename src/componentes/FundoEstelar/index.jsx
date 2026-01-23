@@ -1,27 +1,32 @@
 "use client";
 
-import React, { useState, useRef, Suspense } from "react";
+import React, { useState, useRef, Suspense, useEffect } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { Points, PointMaterial } from "@react-three/drei";
-// Importação direta da biblioteca matemática para geração de pontos esféricos
 import * as random from "maath/random/dist/maath-random.esm";
 import "./style.css";
 
 const Estrelas = (props) => {
     const referencia = useRef();
+    
+    // CORREÇÃO: Inicializamos como null para não gerar nada no servidor
+    const [esfera, setEsfera] = useState(null);
 
-    // Gera 5000 pontos aleatórios distribuídos em uma esfera de raio 1.2
-    // useState com função de inicialização garante que isso rode apenas uma vez
-    const [esfera] = useState(() =>
-        random.inSphere(new Float32Array(5000), { radius: 1.2 })
-    );
+    // Geramos as estrelas APENAS quando o componente carrega no navegador
+    useEffect(() => {
+        const dados = random.inSphere(new Float32Array(5000), { radius: 1.2 });
+        setEsfera(dados);
+    }, []);
 
-    // useFrame roda a cada quadro de animação (loop de renderização)
     useFrame((state, delta) => {
-        // Rotaciona o grupo de estrelas suavemente
-        referencia.current.rotation.x -= delta / 10;
-        referencia.current.rotation.y -= delta / 15;
+        if (referencia.current) {
+            referencia.current.rotation.x -= delta / 10;
+            referencia.current.rotation.y -= delta / 15;
+        }
     });
+
+    // Se a esfera ainda não foi gerada (está no servidor ou carregando), não renderiza nada
+    if (!esfera) return null;
 
     return (
         <group rotation={[0, 0, Math.PI / 4]}>
@@ -37,7 +42,7 @@ const Estrelas = (props) => {
                     color="#fff"
                     size={0.002}
                     sizeAttenuation={true}
-                    depthWrite={false} // Corrigido de "dethWrite" para "depthWrite"
+                    depthWrite={false}
                 />
             </Points>
         </group>

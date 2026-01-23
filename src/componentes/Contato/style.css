@@ -1,0 +1,83 @@
+.container-contato {
+    /* MUDANÇA: Reduzido de pt-20 para pt-10 md:pt-16 */
+    @apply w-full flex flex-col items-center justify-center pt-10 md:pt-16 pb-10 z-20 relative mt-auto;
+    background: linear-gradient(to top, #000000 0%, #050510 50%, rgba(0,0,0,0) 100%);
+}
+
+.conteudo-contato {
+    @apply w-full max-w-[1000px] px-6 flex flex-col gap-12 items-center;
+}
+
+/* --- Títulos --- */
+.header-contato {
+    @apply text-center opacity-0;
+}
+
+.titulo-contato {
+    @apply text-3xl md:text-5xl font-bold text-white mb-4;
+}
+
+.destaque-contato {
+    @apply text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-600;
+}
+
+.subtitulo-contato {
+    @apply text-gray-400 text-sm md:text-base;
+}
+
+/* --- Grid Cards --- */
+.grid-contato {
+    @apply grid grid-cols-1 md:grid-cols-2 gap-6 w-full max-w-[800px];
+}
+
+.card-contato {
+    @apply flex items-center gap-4 p-5 rounded-2xl border border-white/5 bg-white/5 backdrop-blur-sm opacity-0;
+    @apply transition-all duration-300 cursor-pointer;
+    /* Variável de cor padrão */
+    --hover-color: #fff;
+}
+
+.card-contato:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: var(--hover-color);
+    box-shadow: 0 0 20px rgba(0,0,0,0.5), inset 0 0 10px var(--hover-color);
+    transform: translateY(-5px);
+}
+
+/* Ícone */
+.icon-circle {
+    @apply w-12 h-12 rounded-full flex items-center justify-center bg-black/30 text-gray-300 transition-colors duration-300;
+}
+
+.card-contato:hover .icon-circle {
+    background: var(--hover-color);
+    color: #000; /* Ícone fica preto para contraste com a cor brilhante */
+    box-shadow: 0 0 15px var(--hover-color);
+}
+
+/* Textos */
+.info-contato {
+    @apply flex flex-col overflow-hidden;
+}
+
+.label-contato {
+    @apply text-xs text-gray-400 uppercase tracking-wider mb-1;
+}
+
+.valor-contato {
+    @apply text-sm md:text-base text-white font-medium truncate w-full;
+}
+
+/* --- Footer Bottom --- */
+.footer-bottom {
+    @apply flex flex-col items-center gap-4 mt-8 opacity-0 w-full border-t border-white/5 pt-8;
+}
+
+.location-badge {
+    @apply flex items-center px-4 py-2 rounded-full bg-[#030014] border border-[#7042f83d] text-gray-300 text-sm;
+    box-shadow: 0 0 10px rgba(112, 66, 248, 0.2);
+}
+
+.copyright {
+    @apply text-gray-600 text-xs text-center;
+}

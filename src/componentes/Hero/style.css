@@ -2,8 +2,9 @@
 
 /* --- Container Principal --- */
 .container-hero {
-    @apply relative flex flex-col h-full w-full;
-    overflow: hidden; 
+    @apply relative flex flex-col;
+    min-height: 100vh; /* Garante que Hero também tenha altura completa */
+    overflow: hidden;
 }
 
 /* --- LAYOUT & POSICIONAMENTO --- */
@@ -21,7 +22,7 @@
 
 /* --- VÍDEO FUNDO --- */
 .video-fundo {
-    @apply absolute top-[100px] md:top-[-250px] left-0 w-full h-full object-cover rotate-180;
+    @apply absolute top-[100px] md:top-[-285px] left-0 w-full h-full object-cover rotate-180;
     
     /* Z-INDEX CORRIGIDO: Garante que fique bem no fundo */
     z-index: -10; 

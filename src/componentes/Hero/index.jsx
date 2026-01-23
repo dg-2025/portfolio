@@ -146,7 +146,8 @@ useEffect(() => {
     };
 
     return (
-        <div className="container-hero" id="inicio" ref={containerRef}>
+        
+        <div className="container-hero secao-snap" id="inicio" ref={containerRef}>
             {/* VÍDEO FUNDO */}
             <video
                 autoPlay muted loop playsInline

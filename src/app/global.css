@@ -2,7 +2,14 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-
+.secao-snap {
+    scroll-snap-align: start;
+    scroll-margin-top: 80px; /* Header fixo de 65px + margem */
+    min-height: 100vh; /* ← CRÍTICO: Garante que cada seção ocupe a tela toda */
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* Opcional: centraliza conteúdo verticalmente */
+}
 .fonte-cursiva {
     font-family: "Cedarville Cursive", cursive;
 }
@@ -64,6 +71,11 @@
 
 html {
     scroll-behavior: smooth;
+    scroll-snap-type: y proximity; 
+}
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
 }
 
 ::-webkit-scrollbar {
