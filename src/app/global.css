@@ -1,3 +1,31 @@
+/* OTIMIZAÇÃO GLOBAL DE HARDWARE */
+* {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Força aceleração em elementos que movem muito */
+.estrela-corpo, 
+.icone-mobile, 
+.botao-animado,
+.card-eletrico,
+.tech-icon-wrapper {
+  transform: translateZ(0);
+  will-change: transform;
+}
+
+/* Reduz qualidade de blur em mobile para ganhar performance */
+@media (max-width: 768px) {
+  .caixa-boas-vindas,
+  .nav-vidro,
+  .card-contato,
+  .badge-glass {
+    backdrop-filter: blur(4px) !important; /* Reduzido de 12px/6px */
+    -webkit-backdrop-filter: blur(4px) !important;
+  }
+}
+
+
 @import url("https://fonts.googleapis.com/css2?family=Cedarville+Cursive&display=swap");
 @tailwind base;
 @tailwind components;

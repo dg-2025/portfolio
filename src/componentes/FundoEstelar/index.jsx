@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useRef, Suspense, useEffect } from "react";
+import React, { useRef, Suspense, useMemo } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { Points, PointMaterial } from "@react-three/drei";
 import * as random from "maath/random/dist/maath-random.esm";
@@ -9,24 +9,22 @@ import "./style.css";
 const Estrelas = (props) => {
     const referencia = useRef();
     
-    
-    const [esfera, setEsfera] = useState(null);
-
-    
-    useEffect(() => {
-        const dados = random.inSphere(new Float32Array(5000), { radius: 1.2 });
-        setEsfera(dados);
+    // OTIMIZAÇÃO DE PERFORMANCE GRÁFICA:
+    // Reduzido de 5000 para 1800. 
+    // Motivo: 5000 pontos com antialias consomem muita banda da GPU em celulares.
+    // 1800 mantém a estética "cheia" mas roda liso.
+    const esfera = useMemo(() => {
+        return random.inSphere(new Float32Array(1800), { radius: 1.2 });
     }, []);
 
     useFrame((state, delta) => {
         if (referencia.current) {
-            referencia.current.rotation.x -= delta / 10;
-            referencia.current.rotation.y -= delta / 15;
+            // Delta cap para evitar saltos grandes se travar
+            const dt = Math.min(delta, 0.1);
+            referencia.current.rotation.x -= dt / 10;
+            referencia.current.rotation.y -= dt / 15;
         }
     });
-
-    
-    if (!esfera) return null;
 
     return (
         <group rotation={[0, 0, Math.PI / 4]}>
@@ -43,15 +41,32 @@ const Estrelas = (props) => {
                     size={0.002}
                     sizeAttenuation={true}
                     depthWrite={false}
+                    // Otimização: Desliga blending complexo desnecessário
+                    blending={2} 
                 />
             </Points>
         </group>
     );
 };
 
+const CAMERA_SETTINGS = { position: [0, 0, 1] };
+
 const FundoEstelar = () => (
     <div className="container-canvas-estelar">
-        <Canvas camera={{ position: [0, 0, 1] }}>
+        {/* dpr={[1, 1.5]} -> CRÍTICO PARA PERFORMANCE EM MOBILE
+           Impede que celulares renderizem em 3x ou 4x a resolução nativa,
+           o que causava superaquecimento e lags.
+        */}
+        <Canvas 
+            camera={CAMERA_SETTINGS} 
+            dpr={[1, 1.5]}
+            gl={{ 
+                antialias: false, // Desligar antialias dobra a performance
+                powerPreference: "high-performance",
+                stencil: false,
+                depth: false
+            }}
+        >
             <Suspense fallback={null}>
                 <Estrelas />
             </Suspense>

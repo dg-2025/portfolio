@@ -12,33 +12,29 @@ const Hero = () => {
     const containerRef = useRef(null);
     const fibonacciRef = useRef(null);
     const iconsHeroRef = useRef(null);
+    const videoRef = useRef(null);
 
     useEffect(() => {
-        
         anime.set('.titulo-principal, .subtitulo, .badge-container', { 
-            translateY: 50, opacity: 0, filter: 'blur(15px)'
+            translateY: 50, opacity: 0, filter: 'blur(10px)' 
         });
         anime.set('.botao-animado', { 
             translateY: 40, opacity: 0, scale: 0.8 
         });
-        
-        
         anime.set('.icone-mobile', { scale: 0, opacity: 0 });
 
-        
         const tl = anime.timeline({
             easing: 'easeOutCubic',
-            duration: 1600,
+            duration: 1200,
             autoplay: true
         });
 
         tl
-        .add({ targets: '.badge-container', translateY: 0, opacity: 1, filter: 'blur(0px)', duration: 1400 })
-        .add({ targets: '.titulo-principal', translateY: 0, opacity: 1, filter: 'blur(0px)', duration: 1600 }, '-=1000')
-        .add({ targets: '.subtitulo', translateY: 0, opacity: 1, filter: 'blur(0px)', duration: 1400 }, '-=1200')
-        .add({ targets: '.botao-animado', translateY: 0, opacity: 1, scale: 1, duration: 1200, delay: anime.stagger(100), easing: 'spring(1, 90, 12, 0)' }, '-=800');
+        .add({ targets: '.badge-container', translateY: 0, opacity: 1, filter: 'blur(0px)', duration: 1000 })
+        .add({ targets: '.titulo-principal', translateY: 0, opacity: 1, filter: 'blur(0px)', duration: 1200 }, '-=800')
+        .add({ targets: '.subtitulo', translateY: 0, opacity: 1, filter: 'blur(0px)', duration: 1000 }, '-=900')
+        .add({ targets: '.botao-animado', translateY: 0, opacity: 1, scale: 1, duration: 1000, delay: anime.stagger(100) }, '-=600');
 
-        
         anime({
             targets: '.icone-mobile',
             scale: [0, 1],
@@ -46,86 +42,73 @@ const Hero = () => {
             translateY: [50, 0],
             duration: 1000,
             delay: anime.stagger(100, { start: 500 }),
-            easing: 'spring(1, 80, 10, 0)',
-            complete: () => {
-                iniciarFlutuacao();
-            }
+            complete: () => { iniciarFlutuacao(); }
         });
 
         function iniciarFlutuacao() {
             anime({
                 targets: '.icone-mobile',
-                translateY: function() { return anime.random(-10, 10); },
-                translateX: function() { return anime.random(-5, 5); },
-                rotate: function() { return anime.random(-5, 5); },
-                duration: function() { return anime.random(2000, 4000); },
+                translateY: () => anime.random(-10, 10),
+                translateX: () => anime.random(-5, 5),
+                duration: () => anime.random(3000, 5000),
                 direction: 'alternate',
                 loop: true,
-                easing: 'easeInOutQuad'
+                easing: 'easeInOutSine'
             });
         }
-
-        
-        anime({
-            targets: '.gradiente-metalico',
-            filter: [
-                'brightness(1) drop-shadow(0 0 5px rgba(142,197,252,0.2))',
-                'brightness(1.2) drop-shadow(0 0 25px rgba(142,197,252,0.5))',
-                'brightness(1) drop-shadow(0 0 5px rgba(142,197,252,0.2))'
-            ],
-            duration: 4000, easing: 'easeInOutSine', loop: true
-        });
 
         anime({
             targets: ['.imagem-fibonacci', '.imagem-icons-hero'],
             marginTop: [
-                { value: -20, duration: 6000, easing: 'easeInOutSine' },
-                { value: 20, duration: 7000, easing: 'easeInOutSine' }
+                { value: -15, duration: 6000, easing: 'easeInOutSine' },
+                { value: 15, duration: 7000, easing: 'easeInOutSine' }
             ],
-            loop: true, direction: 'alternate'
+            loop: true, 
+            direction: 'alternate'
         });
 
-        
-        let ticking = false;
-        
+        let lastTime = 0;
         const handleMouseMove = (e) => {
             if (window.innerWidth < 768) return;
-            
-            if (!ticking) {
-                window.requestAnimationFrame(() => {
-                    const x = (e.clientX / window.innerWidth - 0.5) * 2; 
-                    const y = (e.clientY / window.innerHeight - 0.5) * 2;
-                    
-                    if (fibonacciRef.current) {
-                        fibonacciRef.current.style.transform = `translate(${x * 15}px, ${y * 15}px) rotate(${performance.now() / 100}deg)`; 
-                    }
-                    
-                    anime({ 
-                        targets: '.imagem-fibonacci', 
-                        marginLeft: x * 15, 
-                        marginTop: y * 15, 
-                        duration: 1600, 
-                        easing: 'easeOutCubic' 
-                    });
-                    
-                    anime({ 
-                        targets: '.imagem-icons-hero', 
-                        marginLeft: x * -35, 
-                        marginTop: y * -35, 
-                        duration: 1400, 
-                        easing: 'easeOutCubic' 
-                    });
+            const now = Date.now();
+            if (now - lastTime < 40) return; 
+            lastTime = now;
 
-                    ticking = false;
-                });
-                ticking = true;
+            const x = (e.clientX / window.innerWidth - 0.5) * 2; 
+            const y = (e.clientY / window.innerHeight - 0.5) * 2;
+            
+            if (fibonacciRef.current) {
+                fibonacciRef.current.style.transform = `translate3d(${x * 15}px, ${y * 15}px, 0)`; 
+            }
+            if (iconsHeroRef.current) {
+                iconsHeroRef.current.style.transform = `translate3d(calc(-50% + ${x * -35}px), calc(-50% + ${y * -35}px), 0)`;
             }
         };
 
         window.addEventListener('mousemove', handleMouseMove, { passive: true });
         
+        const observerVideo = new IntersectionObserver(
+            (entries) => {
+                entries.forEach((entry) => {
+                    if (videoRef.current) {
+                        if (entry.isIntersecting) {
+                            videoRef.current.play().catch(() => {});
+                        } else {
+                            videoRef.current.pause();
+                        }
+                    }
+                });
+            },
+            { threshold: 0.1 }
+        );
+
+        if (containerRef.current) {
+            observerVideo.observe(containerRef.current);
+        }
+
         return () => {
             window.removeEventListener('mousemove', handleMouseMove);
+            if (containerRef.current) observerVideo.unobserve(containerRef.current);
             anime.remove('.hero-anim-item');
             anime.remove('.botao-animado');
             anime.remove('.imagem-fibonacci');
@@ -136,43 +119,51 @@ const Hero = () => {
 
     const handleButtonHover = (e, scaleVal) => {
         anime.remove(e.currentTarget);
-        anime({ targets: e.currentTarget, scale: scaleVal, duration: 400, easing: 'easeOutElastic(1, .6)' });
+        anime({ targets: e.currentTarget, scale: scaleVal, duration: 300, easing: 'easeOutQuad' });
     };
 
     return (
         <div className="container-hero secao-snap" id="inicio" ref={containerRef}>
             <HeroEffects />
-            <video autoPlay muted loop playsInline className="video-fundo">
+            <video 
+                ref={videoRef}
+                autoPlay 
+                muted 
+                loop 
+                playsInline 
+                preload="none" 
+                className="video-fundo"
+            >
                 <source src="/videos/blackhole.webm" type="video/webm" />
             </video>
 
             <div className="conteudo-hero-body">
-                <div className="badge-container hero-anim-item will-change-transform">
+                <div className="badge-container hero-anim-item" style={{ willChange: 'transform, opacity' }}>
                     <div className="badge-glass">
-                        {}
                         <span className="badge-text text-indigo-100">DANIEL GOMES</span>
                     </div>
                 </div>
 
-                <div className="titulo-principal hero-anim-item relative z-30 will-change-transform">
+                <div className="titulo-principal hero-anim-item relative z-30" style={{ willChange: 'transform, opacity' }}>
                     <span>
-                        Engenheiro de Software<br />
+                        Desenvolvedor<br />
                         <span className="titulo-destaque mt-2 inline-block">
-                            <span className="gradiente-metalico">& Dev Full Stack</span>
+                            <span className="gradiente-metalico">Full Stack</span>
                         </span>
                     </span>
                 </div>
 
-                <p className="subtitulo hero-anim-item relative z-30 will-change-transform">
-                    Conectando a lógica robusta do <span className="texto-destaque">Java</span> e <span className="texto-destaque">.NET</span> com a inteligência de dados e a elegância visual do <span className="texto-destaque">React</span>.
+                {/* TEXTO ATUALIZADO: Mais sincero e focado na sua stack real */}
+                <p className="subtitulo hero-anim-item relative z-30" style={{ willChange: 'transform, opacity' }}>
+                    Transformo ideias em aplicações escaláveis, unindo a robustez do <span className="texto-destaque">Java (Spring Boot)</span> com a interatividade do <span className="texto-destaque">React</span> e a infraestrutura da <span className="texto-destaque">AWS</span>.
                 </p>
 
                 <div className="container-botoes relative z-30">
-                    <a href="#projetos" className="botao-animado botao-glow hero-anim-item group will-change-transform" onMouseEnter={(e) => handleButtonHover(e, 1.05)} onMouseLeave={(e) => handleButtonHover(e, 1)}>
+                    <a href="#projetos" className="botao-animado botao-glow hero-anim-item group" style={{ willChange: 'transform, opacity' }} onMouseEnter={(e) => handleButtonHover(e, 1.05)} onMouseLeave={(e) => handleButtonHover(e, 1)}>
                         <span className="botao-texto group-hover:tracking-widest transition-all">Explorar Projetos</span>
                         <span className="botao-icone">→</span>
                     </a>
-                    <a href="https://www.linkedin.com/in/daniel-gomes-fullstack/" target="_blank" rel="noopener noreferrer" className="botao-animado botao-glass hero-anim-item will-change-transform" onMouseEnter={(e) => handleButtonHover(e, 1.05)} onMouseLeave={(e) => handleButtonHover(e, 1)}>
+                    <a href="https://www.linkedin.com/in/daniel-gomes-fullstack/" target="_blank" rel="noopener noreferrer" className="botao-animado botao-glass hero-anim-item" style={{ willChange: 'transform, opacity' }} onMouseEnter={(e) => handleButtonHover(e, 1.05)} onMouseLeave={(e) => handleButtonHover(e, 1)}>
                         <Image src="/icons/linkedin.svg" alt="LinkedIn" width={18} height={18} className="mr-2" />
                         <span>Linkedin</span>
                     </a>
@@ -182,7 +173,6 @@ const Hero = () => {
             </div>
 
             <div className="container-visual-direito">
-                {}
                 <div className="wrapper-fibonacci relative hidden lg:block">
                     <Image 
                         src="/imagens/Fibonacci.png" 
@@ -192,6 +182,7 @@ const Hero = () => {
                         className="imagem-fibonacci" 
                         priority 
                         ref={fibonacciRef}
+                        style={{ willChange: 'transform' }} 
                     />
                 </div>
                 <Image 
@@ -202,9 +193,9 @@ const Hero = () => {
                     className="imagem-icons-hero hidden lg:block" 
                     priority 
                     ref={iconsHeroRef}
+                    style={{ willChange: 'transform' }} 
                 />
 
-                {}
                 <div className="area-icones-mobile lg:hidden">
                     <div className="icone-mobile ic-react neon-blue"><FaReact /></div>
                     <div className="icone-mobile ic-js neon-yellow"><FaJs /></div>

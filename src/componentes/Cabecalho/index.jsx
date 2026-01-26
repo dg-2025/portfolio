@@ -1,29 +1,50 @@
 "use client";
 
-import React, { useState, useEffect, useCallback } from "react";
+import React, { useState, useEffect, useCallback, useMemo } from "react";
 import Image from "next/image";
 import "./style.css";
 
+// OTIMIZAÇÃO: Dados estáticos movidos para fora do componente para evitar recriação na memória a cada render.
+const REDES_SOCIAIS = [
+    {
+        nome: "Linkedin",
+        src: "/linkedin.svg",
+        link: "https://www.linkedin.com/in/daniel-gomes-fullstack/",
+    },
+    {
+        nome: "Github",
+        src: "/github.svg",
+        link: "https://github.com/dg-2025",
+    },
+];
+
+const LINKS_NAV = [
+    { nome: "Início", href: "#inicio" },
+    { nome: "Sobre", href: "#sobre" },
+    { nome: "Stack", href: "#tecnologias" },
+    { nome: "Projetos", href: "#projetos" },
+    { nome: "Contato", href: "#contato" },
+];
+
 const Cabecalho = () => {
     const [visivel, setVisivel] = useState(true);
+    const [menuAberto, setMenuAberto] = useState(false);
     const ultimoScrollYRef = React.useRef(0); 
     
-    const [menuAberto, setMenuAberto] = useState(false);
-
     useEffect(() => {
         let ticking = false;
 
         const controlarHeader = () => {
+            const scrollAtual = window.scrollY;
+
+            // OTIMIZAÇÃO: Early return se o menu estiver aberto, economizando processamento
+            if (menuAberto) {
+                if (!visivel) setVisivel(true);
+                return;
+            }
+
             if (!ticking) {
                 window.requestAnimationFrame(() => {
-                    const scrollAtual = window.scrollY;
-
-                    if (menuAberto) {
-                        setVisivel(true);
-                        ticking = false;
-                        return;
-                    }
-
                     if (Math.abs(scrollAtual - ultimoScrollYRef.current) > 5) {
                         if (scrollAtual < 10) {
                             setVisivel(true);
@@ -44,32 +65,15 @@ const Cabecalho = () => {
 
         window.addEventListener("scroll", controlarHeader, { passive: true });
         return () => window.removeEventListener("scroll", controlarHeader);
-    }, [menuAberto]);
+    }, [menuAberto, visivel]); // Adicionado visivel às deps para consistência
 
     const fecharMenu = useCallback(() => {
         setMenuAberto(false);
     }, []);
 
-    const REDES_SOCIAIS = [
-        {
-            nome: "Linkedin",
-            src: "/linkedin.svg",
-            link: "https://www.linkedin.com/in/daniel-gomes-fullstack/",
-        },
-        {
-            nome: "Github",
-            src: "/github.svg",
-            link: "https://github.com/dg-2025",
-        },
-    ];
-
-    const LINKS_NAV = [
-        { nome: "Início", href: "#inicio" },
-        { nome: "Sobre", href: "#sobre" },
-        { nome: "Stack", href: "#tecnologias" },
-        { nome: "Projetos", href: "#projetos" },
-        { nome: "Contato", href: "#contato" },
-    ];
+    const toggleMenu = useCallback(() => {
+        setMenuAberto(prev => !prev);
+    }, []);
 
     return (
         <nav 
@@ -78,17 +82,17 @@ const Cabecalho = () => {
         >
             <div className="conteudo-cabecalho">
                 
-                {}
+                {/* Logo */}
                 <div className="area-lateral area-esquerda">
                     <a href="#inicio" className="container-logo" onClick={fecharMenu}>
-                        {}
+                        {/* Imagem logo removida no original, mantendo estrutura */}
                         <span className="logo-texto" style={{ marginLeft: 0 }}>
                             Daniel Gomes
                         </span>
                     </a>
                 </div>
 
-                {}
+                {/* Desktop Nav */}
                 <div className="container-navegacao hidden md:flex">
                     <div className="nav-vidro">
                         {LINKS_NAV.map((item) => (
@@ -103,7 +107,7 @@ const Cabecalho = () => {
                     </div>
                 </div>
 
-                {}
+                {/* Social Desktop */}
                 <div className="area-lateral area-direita hidden md:flex">
                     <div className="container-sociais">
                         {REDES_SOCIAIS.map((redeSocial) => (
@@ -125,11 +129,11 @@ const Cabecalho = () => {
                     </div>
                 </div>
 
-                {}
+                {/* Mobile Button */}
                 <div className="md:hidden flex items-center justify-end flex-1">
                     <button 
                         className="botao-menu-mobile"
-                        onClick={() => setMenuAberto(prev => !prev)}
+                        onClick={toggleMenu}
                         aria-label="Menu"
                     >
                         {menuAberto ? (
@@ -146,7 +150,7 @@ const Cabecalho = () => {
 
             </div>
 
-            {}
+            {/* Mobile Menu Overlay */}
             <div className={`menu-mobile-painel ${menuAberto ? "aberto" : ""}`}>
                 <div className="menu-mobile-links">
                     {LINKS_NAV.map((item) => (

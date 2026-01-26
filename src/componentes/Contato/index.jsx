@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useRef, useMemo } from "react";
 import anime from "animejs";
 import { FaLinkedin, FaGithub, FaWhatsapp, FaMapMarkerAlt } from "react-icons/fa";
 import { MdEmail } from "react-icons/md";
@@ -9,36 +9,8 @@ import "./style.css";
 const Contato = () => {
   const sectionRef = useRef(null);
 
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            anime({
-              targets: ".contato-item",
-              translateY: [20, 0],
-              opacity: [0, 1],
-              duration: 800,
-              delay: anime.stagger(100),
-              easing: "easeOutQuad",
-            });
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.1 }
-    );
-
-    if (sectionRef.current) {
-      observer.observe(sectionRef.current);
-    }
-
-    return () => {
-      if (sectionRef.current) observer.unobserve(sectionRef.current);
-    };
-  }, []);
-
-  const contatos = [
+  // OTIMIZAÇÃO: Memoização dos contatos para evitar recriação do array e dos componentes React Icons a cada render.
+  const contatos = useMemo(() => [
     {
       nome: "LinkedIn",
       valor: "linkedin.com/in/daniel-gomes-fullstack",
@@ -67,14 +39,45 @@ const Contato = () => {
       icon: <MdEmail size={24} />,
       cor: "#ea4335"
     }
-  ];
+  ], []);
 
-  
+  useEffect(() => {
+    // OTIMIZAÇÃO: Referência local para garantir cleanup correto mesmo se ref mudar
+    const el = sectionRef.current;
+    
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            anime({
+              targets: ".contato-item",
+              translateY: [20, 0],
+              opacity: [0, 1],
+              duration: 800,
+              delay: anime.stagger(100),
+              easing: "easeOutQuad",
+            });
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.1 }
+    );
+
+    if (el) {
+      observer.observe(el);
+    }
+
+    return () => {
+      if (el) observer.unobserve(el);
+    };
+  }, []);
+
   return (
     <footer id="contato" className="container-contato" ref={sectionRef}>
       <div className="conteudo-contato">
         
-        {}
+        {/* Header */}
         <div className="header-contato contato-item">
           <h2 className="titulo-contato">
             Vamos <span className="destaque-contato">Conversar?</span>
@@ -84,7 +87,7 @@ const Contato = () => {
           </p>
         </div>
 
-        {}
+        {/* Grid Cards */}
         <div className="grid-contato">
           {contatos.map((item, index) => (
             <a 
@@ -106,7 +109,7 @@ const Contato = () => {
           ))}
         </div>
 
-        {}
+        {/* Footer Bottom */}
         <div className="footer-bottom contato-item">
           <div className="location-badge">
             <FaMapMarkerAlt className="mr-2" />
@@ -122,4 +125,4 @@ const Contato = () => {
   );
 };
 
-export default Contato;
+export default React.memo(Contato);
