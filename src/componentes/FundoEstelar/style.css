@@ -1,5 +1,0 @@
-
-.container-canvas-estelar {
-    @apply w-full h-full fixed inset-0 z-[-1]; 
-    pointer-events: none; 
-}
