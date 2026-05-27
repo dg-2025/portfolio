@@ -3,25 +3,24 @@
 import React, { useEffect, useRef, memo } from "react";
 import Image from "next/image"; 
 import anime from "animejs";
-import { SiSpring, SiNextdotjs } from "react-icons/si";
-import { FaAws } from "react-icons/fa"; // Usando a versão estável da FontAwesome
+import { SiSpring, SiNextdotjs, SiSupabase } from "react-icons/si";
 import styles from "./style.module.css";
 
 const CARDS = [
     {
-        titulo: "Back-End & API",
-        desc: "Construção de APIs RESTful seguras com Java (Spring Boot), JWT e integração com banco de dados PostgreSQL.",
-        icone: <SiSpring size={28} className={styles.iconSpring} />, 
-    },
-    {
-        titulo: "Front-End Moderno",
-        desc: "Criação de interfaces dinâmicas e responsivas utilizando React, Next.js e estilização com Tailwind CSS.",
+        titulo: "Next.js Architecture & UX",
+        desc: "Desenvolvimento de aplicações server-side completas focadas em performance, roteamento dinâmico otimizado, segurança de ponta e interfaces responsivas de altíssima conversão.",
         icone: <SiNextdotjs size={28} className={styles.iconWhite} />, 
     },
     {
-        titulo: "Cloud & Deploy",
-        desc: "Experiência prática em colocar projetos no ar usando AWS (Elastic Beanstalk e RDS) e Docker.",
-        icone: <FaAws size={28} className={styles.iconAws} />, 
+        titulo: "BaaS & Serverless com Supabase",
+        desc: "Domínio na modelagem de bancos relacionais com PostgreSQL, triggers reativos, Row Level Security (RLS) avançado para proteção de dados e autenticação escalável.",
+        icone: <SiSupabase size={28} className={styles.iconSpring} style={{ color: '#3ECF8E' }} />, 
+    },
+    {
+        titulo: "Gateways Financeiros & Pix",
+        desc: "Especialista na integração segura de APIs de pagamento síncronas (Pix/Méliuz/Stripe), arquitetura de webhooks assíncronos e tratamento de concorrência transacional.",
+        icone: <SiSpring size={28} className={styles.iconSpring} />, 
     },
 ];
 
@@ -64,7 +63,7 @@ const Sobre = () => {
             <div className={styles.conteudoSobre}>
                 <div className={`${styles.headerSobre} sobre-anim-item`}>
                     <h2 className={styles.tituloSecao}>
-                        Quem <span className={styles.textoGradiente}>Sou Eu</span>
+                        Engenharia & <span className={styles.textoGradiente}>Soluções</span>
                     </h2>
                     <div className={styles.barraDecorativa}></div>
                 </div>
@@ -92,39 +91,39 @@ const Sobre = () => {
                             <p className={styles.textoMobile}>
                                 Olá! Sou o <strong>Daniel Gomes</strong>.
                                 <br /><br />
-                                Desenvolvedor Full Stack Júnior em formação, focado em <strong>Java (Spring Boot)</strong> e <strong>React</strong>.
+                                Engenheiro de Software Full Stack especializado em acelerar e otimizar produtos através de arquiteturas modernas baseadas em <strong>Next.js</strong> e <strong>Supabase</strong>.
                                 <br /><br />
-                                Sou apaixonado por transformar código em soluções reais. Atualmente, <strong>atuo como freelancer</strong> desenvolvendo projetos e curso ADS na FATEC. Busco uma oportunidade formal em uma equipe experiente para aplicar minha base técnica e evoluir.
+                                Domino a engenharia de ponta a ponta: desde o design do produto e interfaces reativas até a camada crítica de negócios, desenvolvendo automações complexas com <strong>APIs transacionais de Pix</strong> e processamento distribuído.
                             </p>
                             
                             {/* VERSÃO DESKTOP */}
                             <div className={styles.textoDesktop}>
                                 <p>
-                                    Olá! Sou o <strong>Daniel Gomes</strong>, Desenvolvedor Full Stack Júnior em formação, com foco principal em <strong>Java (Spring Boot)</strong> e <strong>React</strong>.
+                                    Olá! Sou o <strong>Daniel Gomes</strong>, Engenheiro de Software focado no desenvolvimento de ecossistemas digitais de alto impacto, combinando foco em produto, engenharia de software e visão orientada a resultados de negócio.
                                 </p>
                                 <br />
                                 <p>
-                                    Sou apaixonado por transformar linhas de código em soluções reais. Meu diferencial é a prática: desenvolvo APIs RESTful, integro bancos de dados <strong>PostgreSQL</strong> e realizo o deploy na nuvem <strong>AWS</strong>.
+                                    Minha especialidade técnica está concentrada na criação de aplicações web robustas escaladas através da pilha <strong>Next.js (TypeScript)</strong> e <strong>Supabase</strong>. Construo fluxos reativos em tempo real, combinando segurança de nível corporativo via RLS à automação de fluxos financeiros eficientes com o consumo de <strong>APIs síncronas de Pix</strong>, conciliação bancária automática e disparo assíncrono de Webhooks.
                                 </p>
                                 <br />
                                 <p>
-                                    Hoje, <strong>atuo como freelancer</strong> entregando projetos funcionais, ao mesmo tempo que curso Análise e Desenvolvimento de Sistemas na <strong>FATEC</strong>. Busco minha primeira oportunidade formal (Estágio/Júnior) para somar essa vivência prática a um time de desenvolvimento.
+                                    Atuo ativamente de forma autônoma (Freelancer) materializando ideias de negócio em sistemas estáveis em nuvem, enquanto curso Análise e Desenvolvimento de Sistemas na <strong>FATEC</strong>. Busco somar essa agilidade técnica e maturidade arquitetural a times de desenvolvimento focados na entrega de soluções reais.
                                 </p>
                             </div>
                         </div>
 
                         <div className={styles.colunaBadges}>
                             <div className={styles.statBox}>
-                                <span className={styles.statNumero}>Java</span>
-                                <span className={styles.statLabel}>Spring Boot</span>
+                                <span className={styles.statNumero}>Next.js</span>
+                                <span className={styles.statLabel}>TypeScript</span>
                             </div>
                             <div className={styles.statBox}>
-                                <span className={styles.statNumero}>React</span>
-                                <span className={styles.statLabel}>Front-End</span>
+                                <span className={styles.statNumero}>Supabase</span>
+                                <span className={styles.statLabel}>PostgreSQL</span>
                             </div>
                             <div className={styles.statBox}>
-                                <span className={styles.statNumero}>AWS</span>
-                                <span className={styles.statLabel}>Cloud</span>
+                                <span className={styles.statNumero}>Pix API</span>
+                                <span className={styles.statLabel}>Fintech Solution</span>
                             </div>
                         </div>
                     </div>

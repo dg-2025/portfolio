@@ -1,0 +1,3979 @@
+﻿================================================
+ARQUIVO: src\app\global.css
+================================================
+/* src/app/global.css */
+
+/* O IMPORT TEM QUE SER A PRIMEIRA COISA DO ARQUIVO */
+@import url("https://fonts.googleapis.com/css2?family=Cedarville+Cursive&display=swap");
+
+/* RESET BÁSICO E OTIMIZAÇÃO GLOBAL DE HARDWARE */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html {
+    scroll-behavior: smooth;
+    /* Necessário para o Scroll Snap funcionar no container pai */
+    height: 100%;
+    overflow-y: scroll;
+}
+
+body {
+    background-color: #000000;
+    color: #ffffff;
+    min-height: 100vh;
+    overflow-x: hidden;
+    /* Configuração do Snap no Body ou Main */
+    scroll-snap-type: y proximity;
+}
+
+/* Força aceleração em elementos que movem muito */
+.estrela-corpo, 
+.icone-mobile, 
+.botao-animado,
+.card-eletrico,
+.tech-icon-wrapper {
+  transform: translateZ(0);
+  will-change: transform;
+}
+
+/* Reduz qualidade de blur em mobile para ganhar performance */
+@media (max-width: 768px) {
+  .caixa-boas-vindas,
+  .nav-vidro,
+  .card-contato,
+  .badge-glass {
+    backdrop-filter: blur(4px) !important; 
+    -webkit-backdrop-filter: blur(4px) !important;
+  }
+}
+
+/* A classe .secao-snap é a âncora do site inteiro, mantida global.
+*/
+.secao-snap {
+    scroll-snap-align: start;
+    scroll-margin-top: 0px; 
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+}
+
+.fonte-cursiva {
+    font-family: "Cedarville Cursive", cursive;
+}
+
+/* SCROLLBAR CUSTOMIZADA */
+.barra-rolagem-oculta {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+.barra-rolagem-oculta::-webkit-scrollbar {
+    display: none;
+}
+
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background-color: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background-color: #555;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background-color: #888;
+}
+
+/* ====================================================
+   EFEITOS ADICIONAIS - COMPLEMENTARES (INJETADOS VIA JS)
+   ==================================================== */
+
+.glitche-metalico.glitch-active {
+  animation: glitch-flash 0.2s ease;
+}
+
+@keyframes glitch-flash {
+  0%, 100% { filter: brightness(1) contrast(1); }
+  50% { filter: brightness(1.2) contrast(1.5) hue-rotate(10deg); }
+}
+
+.tech-connection {
+  position: fixed;
+  pointer-events: none;
+  z-index: 5;
+  background: linear-gradient(90deg, transparent, rgba(112, 66, 248, 0.3), transparent);
+}
+
+.energy-particle {
+  position: absolute;
+  background: linear-gradient(90deg, #00d2ff, transparent);
+  border-radius: 2px;
+  filter: blur(1px);
+}
+
+.electric-spark {
+  position: absolute;
+  background: #00d2ff;
+  border-radius: 50%;
+  filter: blur(1px);
+  pointer-events: none;
+}
+
+.active-section-indicator {
+  position: fixed;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 1000;
+  pointer-events: none;
+}
+
+.section-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.3s ease;
+}
+
+.section-entrance-wave {
+  position: absolute;
+  pointer-events: none;
+  z-index: 1;
+}
+
+@media (max-width: 768px) {
+  .custom-cursor,
+  .cursor-follower,
+  .active-section-indicator,
+  .tech-connection {
+    display: none !important;
+  }
+  
+  .background-particles {
+    opacity: 0.3;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .custom-cursor,
+  .cursor-follower,
+  .background-particles,
+  .particle,
+  .glitch-text::before,
+  .glitch-text::after,
+  .wave-effect::after,
+  .liquid-hover::before,
+  .reflection-effect::after,
+  .energy-flow::before,
+  .particle-orbiter,
+  .tech-connection,
+  .energy-particle,
+  .electric-spark,
+  .section-dot,
+  .section-entrance-wave {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+================================================
+ARQUIVO: src\app\layout.tsx
+================================================
+import { Inter } from "next/font/google";
+import "./global.css";
+import Cabecalho from "@/components/layout/Cabecalho";
+import TransitionEffects from "@/components/effects/TransitionEffects";
+import BackgroundWrapper from "@/components/effects/BackgroundWrapper";
+
+const inter = Inter({ subsets: ["latin"] });
+
+export const metadata = {
+    title: "Daniel Gomes | Full Stack Developer",
+    description: "Portfólio profissional de Daniel Gomes",
+    icons: {
+        icon: '/icons/portfolio.png',      
+    },
+};
+
+// Next.js 14+ usa viewport como objeto separado ou via metadata
+export const viewport = {
+    width: "device-width",
+    initialScale: 1,
+    maximumScale: 1,
+    userScalable: false,
+    themeColor: "#000000",
+};
+
+export default function LayoutRaiz({ children }: { children: React.ReactNode }) {
+    return (
+        <html lang="pt-BR" className="barra-rolagem-oculta">
+            <body className={inter.className}>
+                {/* Background fixo que não renderiza novamente */}
+                <BackgroundWrapper />
+                <TransitionEffects />
+                <Cabecalho />
+                <main>{children}</main>
+            </body>
+        </html>
+    );
+}
+
+================================================
+ARQUIVO: src\app\page.tsx
+================================================
+// src/app/page.tsx
+
+import Hero from "@/components/sections/Hero";
+import Sobre from "@/components/sections/Sobre";
+import Tecnologias from "@/components/sections/Tecnologias"; 
+import Projetos from "@/components/sections/Projetos";
+import Contato from "@/components/sections/Contato";
+
+export default function PaginaInicial() {
+    return (
+        <main style={{ height: '100%', width: '100%' }}>
+            {/* MUDANÇA CRÍTICA: Removido espaçamentos. 
+                Para o Scroll Snap funcionar, não pode haver espaço vazio entre os blocos.
+                O padding interno de cada componente cuidará do visual.
+            */}
+            <div style={{ display: 'flex', flexDirection: 'column' }}>
+                <Hero />
+                <Sobre />
+                <Tecnologias />
+                <Projetos />
+                <Contato />
+            </div>
+        </main>
+    );
+}
+
+================================================
+ARQUIVO: src\components\effects\BackgroundWrapper\index.tsx
+================================================
+"use client";
+
+import dynamic from "next/dynamic";
+import React from "react";
+import styles from "./style.module.css";
+
+const FundoEstelar = dynamic(() => import("@/components/effects/FundoEstelar"), { 
+    ssr: false,
+    loading: () => <div className={styles.loadingFallback} /> 
+});
+
+const EstrelasCadentes = dynamic(() => import("@/components/effects/EstrelasCadentes"), { 
+    ssr: false 
+});
+
+const BackgroundWrapper = () => {
+    return (
+        <>
+            <FundoEstelar />
+            <EstrelasCadentes />
+        </>
+    );
+};
+
+export default BackgroundWrapper;
+
+================================================
+ARQUIVO: src\components\effects\BackgroundWrapper\style.module.css
+================================================
+/* Tradução literal de "fixed inset-0 bg-black -z-50" */
+.loadingFallback {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    background-color: #000000;
+    z-index: -50;
+}
+
+================================================
+ARQUIVO: src\components\effects\EstrelasCadentes\index.tsx
+================================================
+"use client";
+
+import React, { useEffect, useState } from "react";
+import styles from "./style.module.css";
+
+// TIPAGEM
+interface Estrela {
+  id: number;
+  angulo: number;
+  style: React.CSSProperties;
+}
+
+const EstrelasCadentes = () => {
+  const [estrelas, setEstrelas] = useState<Estrela[]>([]);
+
+  useEffect(() => {
+    const gerarEstrelas = () => {
+      const novasEstrelas = Array.from({ length: 20 }).map((_, i) => {
+        return {
+          id: i,
+          angulo: Math.random() * 360,
+          style: {
+            animationDelay: `${Math.random() * 3}s`,
+            animationDuration: `${2 + Math.random() * 3}s`,
+            zIndex: Math.random() > 0.5 ? 10 : 1,
+          },
+        };
+      });
+      setEstrelas(novasEstrelas);
+    };
+
+    gerarEstrelas();
+  }, []);
+
+  return (
+    <div className={styles.containerEstrelasCadentes}>
+      <div className={styles.centroGravitacional}>
+        {estrelas.map((estrela) => (
+          <div
+            key={estrela.id}
+            className={styles.trilhoEstrela}
+            style={{
+              transform: `rotate(${estrela.angulo}deg)`,
+              zIndex: estrela.style.zIndex,
+            }}
+          >
+            <div className={styles.estrelaCorpo} style={estrela.style}>
+              <div className={styles.rastro}></div>
+              <div className={styles.nucleo}></div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+};
+
+export default EstrelasCadentes;
+
+================================================
+ARQUIVO: src\components\effects\EstrelasCadentes\style.module.css
+================================================
+.containerEstrelasCadentes {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.centroGravitacional {
+  position: absolute;
+  width: 0;
+  height: 0;
+  left: 50%;
+  top: 15%; 
+}
+
+.trilhoEstrela {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+}
+
+.estrelaCorpo {
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  animation: sukuna ease-in infinite;
+  /* Integrado da sua global.css para manter performance visual na GPU */
+  transform: translateZ(0);
+  will-change: transform;
+}
+
+.rastro {
+  position: absolute;
+  top: -1px;
+  right: 0; 
+  width: 200px; 
+  height: 2px;
+  background: linear-gradient(
+    to left,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(128, 0, 255, 0.2) 40%, 
+    rgba(255, 174, 0, 0.6) 80%, 
+    rgba(255, 255, 255, 0.9) 100%
+  );
+  border-radius: 100%;
+  filter: drop-shadow(0 0 5px rgba(255, 174, 0, 0.4));
+}
+
+.nucleo {
+  position: absolute;
+  top: -2px;
+  right: -1px;
+  width: 4px;
+  height: 4px;
+  background: #fff;
+  border-radius: 50%;
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+}
+
+@media (max-width: 640px) {
+  .centroGravitacional { top: 12%; }
+
+  .rastro {
+    width: 100px; 
+    height: 1.5px; 
+    opacity: 0.7; 
+  }
+  
+  .estrelaCorpo { animation-name: sukunaMobile; }
+}
+
+@keyframes sukuna {
+  0% { transform: translateX(60vw) scale(1); opacity: 0; }
+  20% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { transform: translateX(0px) scale(0.1); opacity: 0; }
+}
+
+@keyframes sukunaMobile {
+  0% { transform: translateX(45vw) scale(0.8); opacity: 0; }
+  20% { opacity: 1; }
+  100% { transform: translateX(0px) scale(0.1); opacity: 0; }
+}
+
+================================================
+ARQUIVO: src\components\effects\FundoEstelar\index.tsx
+================================================
+/// <reference types="@react-three/fiber" />
+"use client";
+
+import React, { useRef, Suspense, useMemo } from "react";
+import { Canvas, useFrame, ThreeElements } from "@react-three/fiber";
+import { Points, PointMaterial } from "@react-three/drei";
+
+// O @ts-ignore diz ao compilador para relevar a falta de tipagem deste caminho específico
+// @ts-ignore
+import * as random from "maath/random/dist/maath-random.esm"; 
+import * as THREE from "three";
+import styles from "./style.module.css";
+
+declare global {
+  namespace React {
+    namespace JSX {
+      interface IntrinsicElements extends ThreeElements {}
+    }
+  }
+}
+
+const Estrelas = (props: any) => {
+    const referencia = useRef<THREE.Points>(null);
+    
+    const esfera = useMemo(() => {
+        const positions = random.inSphere(new Float32Array(1800 * 3), { radius: 1.2 }) as Float32Array;
+        for (let i = 0; i < positions.length; i++) {
+            if (isNaN(positions[i])) positions[i] = 0;
+        }
+        return positions;
+    }, []);
+
+    useFrame((state, delta) => {
+        if (referencia.current) {
+            const dt = Math.min(delta, 0.1);
+            referencia.current.rotation.x -= dt / 10;
+            referencia.current.rotation.y -= dt / 15;
+        }
+    });
+
+    return (
+        <group rotation={[0, 0, Math.PI / 4]}>
+            <Points
+                ref={referencia}
+                positions={esfera}
+                stride={3}
+                frustumCulled
+                {...props}
+            >
+                <PointMaterial
+                    transparent
+                    color="#fff"
+                    size={0.002}
+                    sizeAttenuation={true}
+                    depthWrite={false}
+                    blending={THREE.AdditiveBlending} 
+                />
+            </Points>
+        </group>
+    );
+};
+
+const CAMERA_SETTINGS = { position: [0, 0, 1] as const };
+
+const FundoEstelar = () => (
+    <div className={styles.containerCanvasEstelar}>
+        <Canvas 
+            camera={CAMERA_SETTINGS} 
+            dpr={[1, 1.5]}
+            gl={{ 
+                antialias: false, 
+                powerPreference: "high-performance",
+                stencil: false,
+                depth: false
+            }}
+        >
+            <Suspense fallback={null}>
+                <Estrelas />
+            </Suspense>
+        </Canvas>
+    </div>
+);
+
+export default FundoEstelar;
+
+================================================
+ARQUIVO: src\components\effects\FundoEstelar\style.module.css
+================================================
+/* Tradução limpa de "w-full h-full fixed inset-0 z-[-1]" */
+.containerCanvasEstelar {
+    width: 100%;
+    height: 100%;
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: -1;
+    pointer-events: none; 
+}
+
+================================================
+ARQUIVO: src\components\effects\HeroEffects\index.tsx
+================================================
+"use client";
+
+import { useEffect } from 'react';
+import anime from 'animejs';
+
+const HeroEffects = () => {
+  useEffect(() => {
+
+    const glitchInterval = setInterval(() => {
+      if (Math.random() > 0.7) {
+        const title = document.querySelector('.gradiente-metalico');
+        if (title) {
+          title.classList.add('glitch-active');
+          setTimeout(() => title.classList.remove('glitch-active'), 200);
+        }
+      }
+    }, 3000);
+
+    let lastCall = 0;
+
+    // TIPADO: MouseEvent
+    const handleMouseMove = (e: MouseEvent) => {
+      const now = Date.now();
+      if (now - lastCall < 50) return;
+      lastCall = now;
+
+      if (window.innerWidth < 768) return;
+
+      const x = (e.clientX / window.innerWidth - 0.5) * 2;
+      const y = (e.clientY / window.innerHeight - 0.5) * 2;
+
+      anime({
+        targets: '.titulo-principal',
+        translateX: x * 10,
+        translateY: y * 10,
+        duration: 1600,
+        easing: 'easeOutQuad'
+      });
+
+      anime({
+        targets: '.subtitulo',
+        translateX: x * 5,
+        translateY: y * 5,
+        duration: 1400,
+        easing: 'easeOutQuad'
+      });
+    };
+
+    window.addEventListener('mousemove', handleMouseMove, { passive: true });
+
+    const createIconParticles = () => {
+      if (document.querySelector('.particle-orbiter')) return;
+
+      const icons = document.querySelectorAll('.icone-mobile');
+      if (icons.length === 0) return;
+
+      icons.forEach(icon => {
+        const color = getComputedStyle(icon).getPropertyValue('--glow-color') || '#ffffff';
+        const fragment = document.createDocumentFragment();
+
+        for (let i = 0; i < 2; i++) {
+          const particle = document.createElement('div');
+          particle.className = 'particle-orbiter';
+          particle.style.color = color;
+          particle.style.willChange = 'transform';
+
+          fragment.appendChild(particle);
+
+          const angle = (i / 2) * Math.PI * 2;
+          const radius = 30;
+
+          anime({
+            targets: particle,
+            translateX: Math.cos(angle) * radius,
+            translateY: Math.sin(angle) * radius,
+            rotate: 360,
+            duration: 3000 + i * 1000,
+            loop: true,
+            easing: 'linear',
+            update: function (anim: anime.AnimeInstance) {
+              const progress = anim.progress / 100;
+              const currentAngle = angle + progress * Math.PI * 2;
+              const r = radius + Math.sin(progress * Math.PI) * 5;
+              particle.style.transform = `translate3d(${Math.cos(currentAngle) * r}px, ${Math.sin(currentAngle) * r}px, 0)`;
+            }
+          });
+        }
+        icon.appendChild(fragment);
+      });
+    };
+
+    const particleTimeout = setTimeout(createIconParticles, 2000);
+
+    const animateTextReveal = () => {
+      const subtitle = document.querySelector('.subtitulo') as HTMLElement;
+      if (!subtitle) return;
+      subtitle.style.opacity = '0';
+      anime({
+        targets: subtitle,
+        opacity: [0, 1],
+        duration: 2000,
+        easing: 'easeInOutQuad'
+      });
+    };
+
+    const textTimeout = setTimeout(animateTextReveal, 500);
+
+    return () => {
+      clearInterval(glitchInterval);
+      clearTimeout(particleTimeout);
+      clearTimeout(textTimeout);
+      window.removeEventListener('mousemove', handleMouseMove);
+    };
+  }, []);
+
+  return null;
+};
+
+export default HeroEffects;
+
+================================================
+ARQUIVO: src\components\effects\HeroEffects\style.module.css
+================================================
+
+
+================================================
+ARQUIVO: src\components\effects\TechEffects\index.tsx
+================================================
+"use client";
+
+import { useEffect } from 'react';
+import anime from 'animejs';
+
+const TechEffects = () => {
+  useEffect(() => {
+    let resizeTimeout: NodeJS.Timeout;
+
+    const createConnections = () => {
+      const iconWrappers = document.querySelectorAll('.tech-icon-wrapper');
+      
+      if (!iconWrappers.length) return;
+
+      const container = document.querySelector('.icons-row');
+      if (!container || iconWrappers.length < 2) return;
+      
+      document.querySelectorAll('.tech-connection').forEach(el => el.remove());
+      
+      const fragment = document.createDocumentFragment();
+
+      for (let i = 0; i < iconWrappers.length - 1; i++) {
+        const icon1 = iconWrappers[i] as HTMLElement;
+        const icon2 = iconWrappers[i + 1] as HTMLElement;
+        
+        const rect1 = icon1.getBoundingClientRect();
+        const rect2 = icon2.getBoundingClientRect();
+        
+        if (Math.abs(rect1.top - rect2.top) > 50) continue; 
+
+        const x1 = rect1.left + rect1.width / 2;
+        const y1 = rect1.top + rect1.height / 2;
+        const x2 = rect2.left + rect2.width / 2;
+        const y2 = rect2.top + rect2.height / 2;
+        
+        const connection = document.createElement('div');
+        connection.className = 'tech-connection';
+        
+        const length = Math.sqrt(Math.pow(x2 - x1, 2) + Math.pow(y2 - y1, 2));
+        const angle = Math.atan2(y2 - y1, x2 - x1) * 180 / Math.PI;
+        
+        connection.style.cssText = `
+          position: fixed;
+          left: ${x1}px;
+          top: ${y1}px;
+          width: ${length}px;
+          height: 1px;
+          background: linear-gradient(90deg, transparent, rgba(112, 66, 248, 0.3), transparent);
+          transform: rotate(${angle}deg);
+          transform-origin: 0 0;
+          pointer-events: none;
+          z-index: 5;
+          opacity: 0;
+        `;
+        
+        const energy = document.createElement('div');
+        energy.className = 'energy-particle';
+        energy.style.cssText = `
+          position: absolute;
+          left: 0;
+          top: -1px;
+          width: 10px;
+          height: 3px;
+          background: linear-gradient(90deg, #00d2ff, transparent);
+          border-radius: 2px;
+          filter: blur(1px);
+        `;
+        
+        connection.appendChild(energy);
+        fragment.appendChild(connection);
+      }
+      
+      document.body.appendChild(fragment);
+
+      anime({
+        targets: '.tech-connection',
+        opacity: [0, 0.3],
+        duration: 1000,
+        delay: anime.stagger(100),
+        easing: 'easeOutQuad'
+      });
+      
+      anime({
+        targets: '.energy-particle',
+        left: ['0%', '100%'],
+        duration: 2000,
+        loop: true,
+        direction: 'alternate',
+        easing: 'easeInOutSine',
+        delay: anime.stagger(200)
+      });
+    };
+
+    const animateShelfEnergy = () => {
+      const shelves = document.querySelectorAll('.shelf-line');
+      
+      shelves.forEach((shelf, index) => {
+        if(shelf.querySelector('.shelf-energy')) return;
+
+        const energy = document.createElement('div');
+        energy.className = 'shelf-energy';
+        energy.style.cssText = `
+          position: absolute;
+          top: 0;
+          left: 0;
+          width: 20%;
+          height: 100%;
+          background: linear-gradient(90deg, transparent, rgba(0, 210, 255, 0.5), transparent);
+          border-radius: 3px;
+          filter: blur(2px);
+        `;
+        
+        shelf.appendChild(energy);
+        
+        anime({
+          targets: energy,
+          left: ['0%', '100%'],
+          duration: 3000 + index * 500,
+          loop: true,
+          easing: 'easeInOutSine',
+          direction: 'alternate'
+        });
+      });
+    };
+
+    const setup3DHover = () => {
+      const icons = document.querySelectorAll('.tech-icon-wrapper');
+      
+      icons.forEach(icon => {
+        const newIcon = icon.cloneNode(true) as HTMLElement;
+        if(icon.parentNode) {
+            icon.parentNode.replaceChild(newIcon, icon);
+        }
+        
+        newIcon.addEventListener('mousemove', (e: MouseEvent) => {
+          const rect = newIcon.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          
+          const rotateY = ((x / rect.width) - 0.5) * 20;
+          const rotateX = ((y / rect.height) - 0.5) * -20;
+          
+          const box = newIcon.querySelector('.icon-box');
+          if(box) {
+            anime({
+                targets: box,
+                rotateY: rotateY,
+                rotateX: rotateX,
+                duration: 300,
+                easing: 'easeOutCubic'
+            });
+          }
+        }, { passive: true });
+        
+        newIcon.addEventListener('mouseleave', () => {
+          const box = newIcon.querySelector('.icon-box');
+          if(box) {
+            anime({
+                targets: box,
+                rotateY: 0,
+                rotateX: 0,
+                duration: 500,
+                easing: 'easeOutElastic(1, .6)'
+            });
+          }
+        }, { passive: true });
+      });
+    };
+
+    const handleResize = () => {
+        clearTimeout(resizeTimeout);
+        resizeTimeout = setTimeout(createConnections, 200);
+    };
+
+    const initTimer = setTimeout(() => {
+      createConnections();
+      animateShelfEnergy();
+      setup3DHover();
+    }, 1000);
+
+    window.addEventListener('resize', handleResize, { passive: true });
+
+    return () => {
+      clearTimeout(initTimer);
+      clearTimeout(resizeTimeout);
+      window.removeEventListener('resize', handleResize);
+      document.querySelectorAll('.tech-connection, .shelf-energy').forEach(el => el.remove());
+    };
+  }, []);
+
+  return null;
+};
+
+export default TechEffects;
+
+================================================
+ARQUIVO: src\components\effects\TechEffects\style.module.css
+================================================
+
+
+================================================
+ARQUIVO: src\components\effects\TransitionEffects\index.tsx
+================================================
+"use client";
+
+import { useEffect } from 'react';
+import anime from 'animejs';
+
+const TransitionEffects = () => {
+  useEffect(() => {
+    
+    const setupActiveSectionIndicator = () => {
+      const sections = document.querySelectorAll('.secao-snap');
+      if (sections.length === 0) return null;
+
+      const indicator = document.createElement('div');
+      indicator.className = 'active-section-indicator';
+      
+      indicator.style.cssText = `
+        position: fixed;
+        right: 20px;
+        top: 50%;
+        transform: translateY(-50%);
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        z-index: 1000;
+        pointer-events: none;
+      `;
+      
+      sections.forEach((_, index) => {
+        const dot = document.createElement('div');
+        dot.className = 'section-dot';
+        dot.dataset.sectionIndex = index.toString();
+        
+        dot.style.cssText = `
+          width: 8px;
+          height: 8px;
+          border-radius: 50%;
+          background: rgba(255, 255, 255, 0.2);
+          border: 1px solid rgba(255, 255, 255, 0.1);
+          transition: all 0.3s ease;
+        `;
+        
+        indicator.appendChild(dot);
+      });
+      
+      document.body.appendChild(indicator);
+      
+      let ticking = false;
+
+      const updateIndicator = () => {
+        if (!ticking) {
+            window.requestAnimationFrame(() => {
+                const scrollPos = window.scrollY + window.innerHeight / 2;
+                
+                sections.forEach((section, index) => {
+                    const rect = section.getBoundingClientRect();
+                    const sectionTop = rect.top + window.scrollY;
+                    const sectionBottom = sectionTop + rect.height;
+                    
+                    const dot = indicator.querySelector(`.section-dot[data-section-index="${index}"]`);
+                    
+                    if (dot) {
+                        if (scrollPos >= sectionTop && scrollPos <= sectionBottom) {
+                            anime.remove(dot);
+                            anime({
+                                targets: dot,
+                                background: 'rgba(112, 66, 248, 1)',
+                                scale: 1.2,
+                                borderColor: 'rgba(112, 66, 248, 0.5)',
+                                boxShadow: '0 0 10px rgba(112, 66, 248, 0.5)',
+                                duration: 300,
+                                easing: 'easeOutCubic'
+                            });
+                        } else {
+                            anime.remove(dot);
+                            anime({
+                                targets: dot,
+                                background: 'rgba(255, 255, 255, 0.2)',
+                                scale: 1,
+                                borderColor: 'rgba(255, 255, 255, 0.1)',
+                                boxShadow: 'none',
+                                duration: 300,
+                                easing: 'easeOutCubic'
+                            });
+                        }
+                    }
+                });
+                ticking = false;
+            });
+            ticking = true;
+        }
+      };
+      
+      window.addEventListener('scroll', updateIndicator, { passive: true });
+      updateIndicator(); 
+      
+      return () => {
+        window.removeEventListener('scroll', updateIndicator);
+        if(indicator && indicator.parentNode) indicator.parentNode.removeChild(indicator);
+      };
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('section-visible');
+            
+            const wave = document.createElement('div');
+            wave.className = 'section-entrance-wave';
+            wave.style.cssText = `
+              position: absolute;
+              top: 0;
+              left: 0;
+              width: 100%;
+              height: 100%;
+              background: radial-gradient(circle at center, rgba(112, 66, 248, 0.1), transparent 70%);
+              opacity: 0;
+              pointer-events: none;
+              z-index: 1;
+            `;
+            
+            entry.target.appendChild(wave);
+            
+            anime({
+              targets: wave,
+              opacity: [0, 0.3, 0],
+              scale: [0.8, 1.2],
+              duration: 1500,
+              easing: 'easeOutCubic',
+              complete: () => wave.remove()
+            });
+          }
+        });
+    }, { threshold: 0.1 });
+      
+    document.querySelectorAll('.secao-snap').forEach(section => {
+        observer.observe(section);
+    });
+
+    const cleanupIndicator = setupActiveSectionIndicator();
+
+    return () => {
+      observer.disconnect();
+      if (cleanupIndicator) cleanupIndicator();
+    };
+  }, []);
+
+  return null;
+};
+
+export default TransitionEffects;
+
+================================================
+ARQUIVO: src\components\effects\TransitionEffects\style.module.css
+================================================
+
+
+================================================
+ARQUIVO: src\components\layout\Cabecalho\index.tsx
+================================================
+// src/components/layout/Cabecalho/index.tsx
+
+"use client";
+
+import React, { useState, useEffect, useCallback } from "react";
+import Image from "next/image";
+import styles from "./style.module.css";
+
+const REDES_SOCIAIS = [
+    {
+        nome: "Linkedin",
+        src: "/linkedin.svg",
+        link: "https://www.linkedin.com/in/daniel-gomes-fullstack/",
+    },
+    {
+        nome: "Github",
+        src: "/github.svg",
+        link: "https://github.com/dg-2025",
+    },
+];
+
+const LINKS_NAV = [
+    { nome: "Início", href: "#inicio" },
+    { nome: "Sobre", href: "#sobre" },
+    { nome: "Stack", href: "#tecnologias" },
+    { nome: "Projetos", href: "#projetos" },
+    { nome: "Contato", href: "#contato" },
+];
+
+const Cabecalho = () => {
+    const [visivel, setVisivel] = useState<boolean>(true);
+    const [menuAberto, setMenuAberto] = useState<boolean>(false);
+    const ultimoScrollYRef = React.useRef<number>(0);
+
+    useEffect(() => {
+        let ticking = false;
+
+        const controlarHeader = () => {
+            const scrollAtual = window.scrollY;
+
+            if (menuAberto) {
+                if (!visivel) setVisivel(true);
+                return;
+            }
+
+            if (!ticking) {
+                window.requestAnimationFrame(() => {
+                    if (Math.abs(scrollAtual - ultimoScrollYRef.current) > 5) {
+                        if (scrollAtual < 10) {
+                            setVisivel(true);
+                        } else if (scrollAtual > ultimoScrollYRef.current) {
+                            setVisivel(false);
+                        } else {
+                            setVisivel(true);
+                        }
+                        ultimoScrollYRef.current = scrollAtual;
+                    }
+                    ticking = false;
+                });
+                ticking = true;
+            }
+        };
+
+        window.addEventListener("scroll", controlarHeader, { passive: true });
+        return () => window.removeEventListener("scroll", controlarHeader);
+    }, [menuAberto, visivel]);
+
+    const fecharMenu = useCallback(() => {
+        setMenuAberto(false);
+    }, []);
+
+    const toggleMenu = useCallback(() => {
+        setMenuAberto((prev) => !prev);
+    }, []);
+
+    return (
+        <nav
+            className={`${styles.containerCabecalho} ${visivel ? styles.translateY0 : styles.translateYHidden}`}
+            style={{ willChange: "transform" }}
+        >
+            <div className={styles.conteudoCabecalho}>
+                
+                {/* Logo */}
+                <div className={`${styles.areaLateral} ${styles.areaEsquerda}`}>
+                    <a href="#inicio" className={styles.containerLogo} onClick={fecharMenu}>
+                        <span className={styles.logoTexto} style={{ marginLeft: 0 }}>
+                            Daniel Gomes
+                        </span>
+                    </a>
+                </div>
+
+                {/* Desktop Nav */}
+                <div className={styles.containerNavegacao}>
+                    <div className={styles.navVidro}>
+                        {LINKS_NAV.map((item) => (
+                            <a
+                                key={item.nome}
+                                href={item.href}
+                                className={styles.linkNav}
+                            >
+                                {item.nome}
+                            </a>
+                        ))}
+                    </div>
+                </div>
+
+                {/* Social Desktop */}
+                <div className={`${styles.areaLateral} ${styles.areaDireita}`}>
+                    <div className={styles.containerSociais}>
+                        {REDES_SOCIAIS.map((redeSocial) => (
+                            <a
+                                href={redeSocial.link}
+                                key={redeSocial.nome}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
+                                <Image
+                                    src={`/icons${redeSocial.src}`}
+                                    alt={redeSocial.nome}
+                                    width={22}
+                                    height={22}
+                                    className={styles.iconeSocial}
+                                />
+                            </a>
+                        ))}
+                    </div>
+                </div>
+
+                {/* Mobile Button */}
+                <div className={styles.containerBotaoMobile}>
+                    <button
+                        className={styles.botaoMenuMobile}
+                        onClick={toggleMenu}
+                        aria-label="Menu"
+                    >
+                        {menuAberto ? (
+                            <svg className={styles.iconeSvgMobile} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                            </svg>
+                        ) : (
+                            <svg className={styles.iconeSvgMobile} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+                            </svg>
+                        )}
+                    </button>
+                </div>
+            </div>
+
+            {/* Mobile Menu Overlay */}
+            <div className={`${styles.menuMobilePainel} ${menuAberto ? styles.aberto : ""}`}>
+                <div className={styles.menuMobileLinks}>
+                    {LINKS_NAV.map((item) => (
+                        <a
+                            key={item.nome}
+                            href={item.href}
+                            className={styles.linkMobile}
+                            onClick={fecharMenu}
+                        >
+                            {item.nome}
+                        </a>
+                    ))}
+                </div>
+
+                <div className={styles.menuMobileSociais}>
+                    {REDES_SOCIAIS.map((redeSocial) => (
+                        <a
+                            href={redeSocial.link}
+                            key={redeSocial.nome}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className={styles.iconeMobileSocial}
+                        >
+                            <Image
+                                src={`/icons${redeSocial.src}`}
+                                alt={redeSocial.nome}
+                                width={30}
+                                height={30}
+                            />
+                        </a>
+                    ))}
+                </div>
+            </div>
+        </nav>
+    );
+};
+
+export default React.memo(Cabecalho);
+
+================================================
+ARQUIVO: src\components\layout\Cabecalho\style.module.css
+================================================
+.containerCabecalho {
+    width: 100%;
+    height: 65px;
+    position: fixed;
+    top: 0;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    padding-left: 1.5rem; /* px-6 */
+    padding-right: 1.5rem;
+    z-index: 210;
+    background-color: rgba(3, 0, 20, 0.09); /* bg-[#03001417] */
+    box-shadow: 0 10px 15px -3px rgba(42, 14, 97, 0.5); /* shadow-lg shadow-[#2A0E61]/50 */
+    backdrop-filter: blur(12px); /* backdrop-blur-md */
+    -webkit-backdrop-filter: blur(12px);
+    transition: transform 0.3s ease-in-out;
+}
+
+@media (min-width: 768px) {
+    .containerCabecalho {
+        padding-left: 2.5rem; /* md:px-10 */
+        padding-right: 2.5rem;
+    }
+}
+
+.translateY0 {
+    transform: translateY(0);
+}
+
+.translateYHidden {
+    transform: translateY(-200%);
+}
+
+.conteudoCabecalho {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    margin: auto;
+    max-width: 1855px;
+    position: relative;
+    z-index: 211;
+}
+
+.containerLogo {
+    height: auto;
+    width: auto;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    z-index: 50;
+    text-decoration: none;
+}
+
+.logoTexto {
+    font-weight: 700;
+    display: block;
+    color: #d1d5db; /* text-gray-300 */
+    font-size: 1rem; /* text-base */
+}
+
+@media (min-width: 768px) {
+    .logoTexto {
+        font-size: 1.125rem; /* md:text-lg */
+    }
+}
+
+.containerNavegacao {
+    display: none;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 40;
+}
+
+@media (min-width: 768px) {
+    .containerNavegacao {
+        display: flex;
+    }
+}
+
+.navVidro {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem; /* gap-8 */
+    padding: 0.75rem 2.5rem; /* py-3 px-10 */
+    border-radius: 9999px;
+    background-color: rgba(3, 0, 20, 0.7); /* bg-[#030014]/70 */
+    backdrop-filter: blur(24px); /* backdrop-blur-xl */
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid rgba(112, 66, 248, 0.38); /* border-[#7042f861] */
+    box-shadow: 0 25px 50px -12px rgba(112, 66, 248, 0.2); /* shadow-2xl shadow-[#7042f8]/20 */
+    background: linear-gradient(135deg, rgba(48, 16, 102, 0.7) 0%, rgba(28, 12, 51, 0.8) 100%);
+}
+
+.linkNav {
+    cursor: pointer;
+    color: #e5e7eb; /* text-gray-200 */
+    font-weight: 500;
+    font-size: 0.875rem; /* text-sm */
+    letter-spacing: 0.025em; /* tracking-wide */
+    transition: all 0.3s ease;
+    position: relative;
+    padding: 4px 0;
+    text-decoration: none;
+}
+
+.linkNav:hover {
+    color: #ffffff;
+}
+
+.linkNav::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(to right, #7042f8, #ff1cf7);
+    transition: all 0.3s ease;
+}
+
+.linkNav:hover::after {
+    width: 100%;
+}
+
+.areaLateral {
+    flex: 1;
+    display: flex;
+    align-items: center;
+}
+
+.areaEsquerda {
+    justify-content: flex-start;
+}
+
+.areaDireita {
+    display: none;
+    justify-content: flex-end;
+}
+
+@media (min-width: 768px) {
+    .areaDireita {
+        display: flex;
+    }
+}
+
+.containerSociais {
+    display: flex;
+    flex-direction: row;
+    gap: 1.25rem; /* gap-5 */
+    color: #ffffff;
+}
+
+.iconeSocial {
+    cursor: pointer;
+}
+
+.iconeSocial:hover {
+    animation: spin 1s linear infinite;
+}
+
+.containerBotaoMobile {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+@media (min-width: 768px) {
+    .containerBotaoMobile {
+        display: none;
+    }
+}
+
+.botaoMenuMobile {
+    padding: 0.5rem; /* p-2 */
+    color: #ffffff;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+    background: transparent;
+    border: none;
+}
+
+.botaoMenuMobile:active {
+    transform: scale(0.9);
+}
+
+.iconeSvgMobile {
+    width: 2rem; /* w-8 */
+    height: 2rem; /* h-8 */
+    color: #ffffff;
+}
+
+.menuMobilePainel {
+    z-index: 200;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    backdrop-filter: blur(24px); /* backdrop-blur-xl */
+    -webkit-backdrop-filter: blur(24px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2.5rem; /* gap-10 */
+    background-color: rgba(3, 0, 20, 0.98);
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-20px);
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.menuMobilePainel.aberto {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+}
+
+.menuMobileLinks {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem; /* gap-8 */
+}
+
+.linkMobile {
+    font-size: 1.5rem; /* text-2xl */
+    font-weight: 700;
+    color: #d1d5db; /* text-gray-300 */
+    letter-spacing: 0.05em; /* tracking-wider */
+    transition: color 0.3s ease, transform 0.3s ease;
+    text-decoration: none;
+}
+
+.linkMobile:active, 
+.linkMobile:hover {
+    color: transparent;
+    background-image: linear-gradient(to right, #c084fc, #db2777); /* from-purple-400 to-pink-600 */
+    background-clip: text;
+    -webkit-background-clip: text;
+    transform: scale(1.05);
+}
+
+.menuMobileSociais {
+    display: flex;
+    gap: 2rem; /* gap-8 */
+    margin-top: 1rem; /* mt-4 */
+    padding-top: 2rem; /* pt-8 */
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    width: 50%;
+    justify-content: center;
+}
+
+.iconeMobileSocial {
+    opacity: 0.7;
+    transition: opacity 0.3s ease;
+}
+
+.iconeMobileSocial:hover {
+    opacity: 1;
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+================================================
+ARQUIVO: src\components\sections\Contato\index.tsx
+================================================
+"use client";
+
+import React, { useEffect, useRef, useMemo } from "react";
+import anime from "animejs";
+import { FaLinkedin, FaGithub, FaWhatsapp, FaMapMarkerAlt } from "react-icons/fa";
+import { MdEmail } from "react-icons/md";
+import styles from "./style.module.css";
+
+const Contato = () => {
+  const sectionRef = useRef<HTMLElement>(null);
+
+  const contatos = useMemo(() => [
+    {
+      nome: "LinkedIn",
+      valor: "linkedin.com/in/daniel-gomes-fullstack",
+      link: "https://linkedin.com/in/daniel-gomes-fullstack",
+      icon: <FaLinkedin size={24} />,
+      cor: "#0077b5"
+    },
+    {
+      nome: "GitHub",
+      valor: "github.com/dg-2025",
+      link: "https://github.com/dg-2025",
+      icon: <FaGithub size={24} />,
+      cor: "#ffffff"
+    },
+    {
+      nome: "WhatsApp",
+      valor: "(11) 99227-0266",
+      link: "https://wa.me/5511992270266",
+      icon: <FaWhatsapp size={24} />,
+      cor: "#25D366"
+    },
+    {
+      nome: "Email",
+      valor: "dg.contato.br@gmail.com",
+      link: "mailto:dg.contato.br@gmail.com",
+      icon: <MdEmail size={24} />,
+      cor: "#ea4335"
+    }
+  ], []);
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            anime({
+              targets: ".contato-item",
+              translateY: [20, 0],
+              opacity: [0, 1],
+              duration: 800,
+              delay: anime.stagger(100),
+              easing: "easeOutQuad",
+            });
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.1 }
+    );
+
+    if (el) {
+      observer.observe(el);
+    }
+
+    return () => {
+      if (el) observer.unobserve(el);
+    };
+  }, []);
+
+  return (
+    <footer id="contato" className={`${styles.containerContato} secao-snap`} ref={sectionRef}>
+      <div className={styles.conteudoContato}>
+        
+        <div className={`${styles.headerContato} contato-item`}>
+          <h2 className={styles.tituloContato}>
+            Vamos <span className={styles.destaqueContato}>Conversar?</span>
+          </h2>
+          <p className={styles.subtituloContato}>
+            Estou disponível para novas oportunidades e projetos.
+          </p>
+        </div>
+
+        <div className={styles.gridContato}>
+          {contatos.map((item, index) => (
+            <a 
+              key={index} 
+              href={item.link} 
+              target="_blank" 
+              rel="noopener noreferrer"
+              className={`${styles.cardContato} contato-item group`}
+              style={{ "--hover-color": item.cor } as React.CSSProperties}
+            >
+              <div className={styles.iconCircle}>
+                {item.icon}
+              </div>
+              <div className={styles.infoContato}>
+                <span className={styles.labelContato}>{item.nome}</span>
+                <span className={styles.valorContato}>{item.valor}</span>
+              </div>
+            </a>
+          ))}
+        </div>
+
+        <div className={`${styles.footerBottom} contato-item`}>
+          <div className={styles.locationBadge}>
+            <FaMapMarkerAlt className="mr-2" style={{ marginRight: '0.5rem' }} />
+            <span>Diadema - SP</span>
+          </div>
+          <p className={styles.copyright}>
+            © {new Date().getFullYear()} Daniel Gomes. Desenvolvido com Next.js & CSS Modules.
+          </p>
+        </div>
+
+      </div>
+    </footer>
+  );
+};
+
+export default React.memo(Contato);
+
+================================================
+ARQUIVO: src\components\sections\Contato\style.module.css
+================================================
+.containerContato {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding-top: 4rem; 
+    padding-bottom: 2rem; 
+    z-index: 20;
+    position: relative;
+    margin-top: auto;
+    height: auto !important;
+    min-height: auto !important;
+    background: linear-gradient(to top, #000000 0%, #050510 50%, rgba(0,0,0,0) 100%);
+}
+
+.conteudoContato {
+    width: 100%;
+    max-width: 1000px;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem; 
+    align-items: center;
+}
+
+.headerContato {
+    text-align: center;
+    opacity: 0;
+}
+
+.tituloContato {
+    font-size: 1.875rem; 
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 1rem; 
+}
+
+@media (min-width: 768px) {
+    .tituloContato { font-size: 3rem; }
+}
+
+.destaqueContato {
+    background-image: linear-gradient(to right, #c084fc, #db2777); 
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.subtituloContato {
+    color: #9ca3af; 
+    font-size: 0.875rem; 
+}
+
+@media (min-width: 768px) {
+    .subtituloContato { font-size: 1rem; }
+}
+
+.gridContato {
+    display: grid;
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+    gap: 1.5rem; 
+    width: 100%;
+    max-width: 800px;
+}
+
+@media (min-width: 768px) {
+    .gridContato { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.cardContato {
+    display: flex;
+    align-items: center;
+    gap: 1rem; 
+    padding: 1.25rem; 
+    border-radius: 1rem; 
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    background-color: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(4px);
+    opacity: 0;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    text-decoration: none;
+    --hover-color: #fff;
+}
+
+.cardContato:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: var(--hover-color);
+    box-shadow: 0 0 20px rgba(0,0,0,0.5), inset 0 0 10px var(--hover-color);
+    transform: translateY(-5px);
+}
+
+.iconCircle {
+    width: 3rem; 
+    height: 3rem;
+    border-radius: 9999px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(0, 0, 0, 0.3);
+    color: #d1d5db; 
+    transition: background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.cardContato:hover .iconCircle {
+    background: var(--hover-color);
+    color: #000;
+    box-shadow: 0 0 15px var(--hover-color);
+}
+
+.infoContato {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.labelContato {
+    font-size: 0.75rem; 
+    color: #9ca3af; 
+    text-transform: uppercase;
+    letter-spacing: 0.05em; 
+    margin-bottom: 0.25rem; 
+}
+
+.valorContato {
+    font-size: 0.875rem; 
+    color: #ffffff;
+    font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    width: 100%;
+}
+
+@media (min-width: 768px) {
+    .valorContato { font-size: 1rem; }
+}
+
+.footerBottom {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem; 
+    margin-top: 2rem; 
+    opacity: 0;
+    width: 100%;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    padding-top: 2rem; 
+}
+
+.locationBadge {
+    display: flex;
+    align-items: center;
+    padding: 0.5rem 1rem; 
+    border-radius: 9999px;
+    background-color: #030014;
+    border: 1px solid rgba(112, 66, 248, 0.24); 
+    color: #d1d5db; 
+    font-size: 0.875rem; 
+    box-shadow: 0 0 10px rgba(112, 66, 248, 0.2);
+}
+
+.copyright {
+    color: #4b5563; 
+    font-size: 0.75rem; 
+    text-align: center;
+}
+
+================================================
+ARQUIVO: src\components\sections\Hero\index.tsx
+================================================
+"use client";
+
+import React, { useEffect, useRef, memo } from "react";
+import Image from "next/image";
+import anime from "animejs";
+import { FaReact, FaJs, FaHtml5, FaCss3, FaNodeJs, FaAws, FaJava } from "react-icons/fa";
+import { SiNextdotjs, SiTailwindcss, SiTypescript } from "react-icons/si";
+import styles from "./style.module.css";
+import HeroEffects from '@/components/effects/HeroEffects';
+
+const Hero = () => {
+    const containerRef = useRef<HTMLDivElement>(null);
+    const fibonacciRef = useRef<HTMLImageElement>(null);
+    const iconsHeroRef = useRef<HTMLImageElement>(null);
+    const videoRef = useRef<HTMLVideoElement>(null);
+
+    useEffect(() => {
+        anime.set('.titulo-principal, .subtitulo, .badge-container', {
+            translateY: 50, opacity: 0, filter: 'blur(10px)'
+        });
+        anime.set('.botao-animado', {
+            translateY: 40, opacity: 0, scale: 0.8
+        });
+        anime.set('.icone-mobile', { scale: 0, opacity: 0 });
+
+        const tl = anime.timeline({
+            easing: 'easeOutCubic',
+            duration: 1200,
+            autoplay: true
+        });
+
+        tl
+            .add({ targets: '.badge-container', translateY: 0, opacity: 1, filter: 'blur(0px)', duration: 1000 })
+            .add({ targets: '.titulo-principal', translateY: 0, opacity: 1, filter: 'blur(0px)', duration: 1200 }, '-=800')
+            .add({ targets: '.subtitulo', translateY: 0, opacity: 1, filter: 'blur(0px)', duration: 1000 }, '-=900')
+            .add({ targets: '.botao-animado', translateY: 0, opacity: 1, scale: 1, duration: 1000, delay: anime.stagger(100) }, '-=600');
+
+        anime({
+            targets: '.icone-mobile',
+            scale: [0, 1],
+            opacity: [0, 1],
+            translateY: [50, 0],
+            duration: 1000,
+            delay: anime.stagger(100, { start: 500 }),
+            complete: () => { iniciarFlutuacao(); }
+        });
+
+        function iniciarFlutuacao() {
+            anime({
+                targets: '.icone-mobile',
+                translateY: () => anime.random(-10, 10),
+                translateX: () => anime.random(-5, 5),
+                duration: () => anime.random(3000, 5000),
+                direction: 'alternate',
+                loop: true,
+                easing: 'easeInOutSine'
+            });
+        }
+
+        anime({
+            targets: ['.imagem-fibonacci', '.imagem-icons-hero'],
+            marginTop: [
+                { value: -15, duration: 6000, easing: 'easeInOutSine' },
+                { value: 15, duration: 7000, easing: 'easeInOutSine' }
+            ],
+            loop: true,
+            direction: 'alternate'
+        });
+
+        let lastTime = 0;
+        const handleMouseMove = (e: MouseEvent) => {
+            if (window.innerWidth < 768) return;
+            const now = Date.now();
+            if (now - lastTime < 40) return;
+            lastTime = now;
+
+            const x = (e.clientX / window.innerWidth - 0.5) * 2;
+            const y = (e.clientY / window.innerHeight - 0.5) * 2;
+
+            if (fibonacciRef.current) {
+                fibonacciRef.current.style.transform = `translate3d(${x * 15}px, ${y * 15}px, 0)`;
+            }
+            if (iconsHeroRef.current) {
+                iconsHeroRef.current.style.transform = `translate3d(calc(-50% + ${x * -35}px), calc(-50% + ${y * -35}px), 0)`;
+            }
+        };
+
+        window.addEventListener('mousemove', handleMouseMove, { passive: true });
+
+        const observerVideo = new IntersectionObserver(
+            (entries) => {
+                entries.forEach((entry) => {
+                    if (videoRef.current) {
+                        if (entry.isIntersecting) {
+                            videoRef.current.play().catch(() => { });
+                        } else {
+                            videoRef.current.pause();
+                        }
+                    }
+                });
+            },
+            { threshold: 0.1 }
+        );
+
+        if (containerRef.current) {
+            observerVideo.observe(containerRef.current);
+        }
+
+        return () => {
+            window.removeEventListener('mousemove', handleMouseMove);
+            if (containerRef.current) observerVideo.unobserve(containerRef.current);
+            anime.remove('.hero-anim-item');
+            anime.remove('.botao-animado');
+            anime.remove('.imagem-fibonacci');
+            anime.remove('.imagem-icons-hero');
+            anime.remove('.icone-mobile');
+        };
+    }, []);
+
+    const handleButtonHover = (e: React.MouseEvent<HTMLAnchorElement>, scaleVal: number) => {
+        anime.remove(e.currentTarget);
+        anime({ targets: e.currentTarget, scale: scaleVal, duration: 300, easing: 'easeOutQuad' });
+    };
+
+    return (
+        <div className={`${styles.containerHero} secao-snap`} id="inicio" ref={containerRef}>
+            <HeroEffects />
+            <video
+                ref={videoRef}
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="auto" /* Trocamos de "none" para "auto" */
+                className={styles.videoFundo}
+            >
+                <source src="/videos/blackhole.webm" type="video/webm" />
+            </video>
+
+            <div className={styles.conteudoHeroBody}>
+                <div className={`${styles.badgeContainer} badge-container hero-anim-item`} style={{ willChange: 'transform, opacity' }}>
+                    <div className={styles.badgeGlass}>
+                        <span className={styles.badgeText}>DANIEL GOMES</span>
+                    </div>
+                </div>
+
+                <div className={`${styles.tituloPrincipal} titulo-principal hero-anim-item`} style={{ willChange: 'transform, opacity' }}>
+                    <span>
+                        Desenvolvedor<br />
+                        <span className={styles.tituloDestaque}>
+                            <span className={`${styles.gradienteMetalico} gradiente-metalico`}>Full Stack</span>
+                        </span>
+                    </span>
+                </div>
+
+                <p className={`${styles.subtitulo} subtitulo hero-anim-item`} style={{ willChange: 'transform, opacity' }}>
+                    Transformo ideias em aplicações escaláveis, unindo a robustez do <span className={styles.textoDestaque}>Java (Spring Boot)</span> com a interatividade do <span className={styles.textoDestaque}>React</span> e a infraestrutura da <span className={styles.textoDestaque}>AWS</span>.
+                </p>
+
+                <div className={styles.containerBotoes}>
+                    <a href="#projetos" className={`${styles.botaoAnimado} ${styles.botaoGlow} botao-animado hero-anim-item`} style={{ willChange: 'transform, opacity' }} onMouseEnter={(e) => handleButtonHover(e, 1.05)} onMouseLeave={(e) => handleButtonHover(e, 1)}>
+                        <span className={styles.botaoTexto}>Explorar Projetos</span>
+                        <span className={styles.botaoIcone}>→</span>
+                    </a>
+                    <a href="https://www.linkedin.com/in/daniel-gomes-fullstack/" target="_blank" rel="noopener noreferrer" className={`${styles.botaoAnimado} ${styles.botaoGlass} botao-animado hero-anim-item`} style={{ willChange: 'transform, opacity' }} onMouseEnter={(e) => handleButtonHover(e, 1.05)} onMouseLeave={(e) => handleButtonHover(e, 1)}>
+                        <Image src="/icons/linkedin.svg" alt="LinkedIn" width={18} height={18} className={styles.imgBotaoIcone} />
+                        <span>Linkedin</span>
+                    </a>
+                </div>
+
+                <div className={styles.scrollIndicator}><div className={styles.scrollLine}></div></div>
+            </div>
+
+            <div className={styles.containerVisualDireito}>
+                <div className={styles.wrapperFibonacci}>
+                    <Image
+                        src="/imagens/Fibonacci.png"
+                        alt="Fibonacci Spiral"
+                        width={800}
+                        height={800}
+                        className={`${styles.imagemFibonacci} imagem-fibonacci`}
+                        priority
+                        ref={fibonacciRef}
+                        style={{ willChange: 'transform' }}
+                    />
+                </div>
+                <Image
+                    src="/icons/icons.png"
+                    alt="Tech Icons"
+                    width={650}
+                    height={650}
+                    className={`${styles.imagemIconsHero} imagem-icons-hero`}
+                    priority
+                    ref={iconsHeroRef}
+                    style={{ willChange: 'transform' }}
+                />
+
+                <div className={styles.areaIconesMobile}>
+                    <div className={`${styles.iconeMobile} ${styles.neonBlue} ${styles.icReact} icone-mobile ic-react`}><FaReact /></div>
+                    <div className={`${styles.iconeMobile} ${styles.neonYellow} ${styles.icJs} icone-mobile ic-js`}><FaJs /></div>
+                    <div className={`${styles.iconeMobile} ${styles.neonWhite} ${styles.icNext} icone-mobile ic-next`}><SiNextdotjs /></div>
+                    <div className={`${styles.iconeMobile} ${styles.neonBlueDark} ${styles.icTs} icone-mobile ic-ts`}><SiTypescript /></div>
+                    <div className={`${styles.iconeMobile} ${styles.neonOrange} ${styles.icJava} icone-mobile ic-java`}><FaJava /></div>
+                    <div className={`${styles.iconeMobile} ${styles.neonGold} ${styles.icAws} icone-mobile ic-aws`}><FaAws /></div>
+                    <div className={`${styles.iconeMobile} ${styles.neonGreen} ${styles.icNode} icone-mobile ic-node`}><FaNodeJs /></div>
+                    <div className={`${styles.iconeMobile} ${styles.neonCyan} ${styles.icTailwind} icone-mobile ic-tailwind`}><SiTailwindcss /></div>
+                </div>
+            </div>
+        </div>
+    );
+};
+
+export default memo(Hero);
+
+================================================
+ARQUIVO: src\components\sections\Hero\style.module.css
+================================================
+.containerHero {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+.conteudoHeroBody {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    justify-content: center;
+    width: 100%;
+    text-align: left;
+    align-items: flex-start;
+    padding-top: 100px;
+    padding-bottom: 80px;
+    padding-left: 1.5rem; 
+    padding-right: 80px; 
+    z-index: 30; 
+}
+
+@media (min-width: 768px) {
+    .conteudoHeroBody {
+        padding-left: 4rem;
+        padding-right: 0;
+        padding-top: 120px;
+        padding-bottom: 100px;
+    }
+}
+
+.videoFundo {
+    position: absolute;
+    top: 100px;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: rotate(180deg);
+    
+    z-index: 0; 
+    pointer-events: none;
+    
+    opacity: 0.8;
+    mix-blend-mode: screen;
+}
+
+@media (min-width: 768px) {
+    .videoFundo {
+        top: -285px;
+    }
+}
+
+@media (max-width: 640px) {
+    .videoFundo {
+        transform: scale(1.6) translateY(-50%) rotate(180deg);
+        height: auto;
+        margin-top: 30px;
+        max-width: 100%;
+    }
+}
+
+@media (min-width: 641px) and (max-width: 770px) {
+    .videoFundo {
+        transform: scale(1.6) translateY(-50%) rotate(180deg);
+        height: auto;
+        margin-top: 85px;
+        max-width: 100%;
+    }
+}
+
+.containerVisualDireito {
+    display: flex;
+    position: absolute;
+    z-index: 10; 
+    pointer-events: none;
+    top: 50%;
+    right: 0; 
+    transform: translateY(-50%);
+    width: auto;
+    height: 100%;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+@media (min-width: 768px) {
+    .containerVisualDireito {
+        top: 60%;
+        right: 60px;
+        height: auto;
+        z-index: 10;
+    }
+}
+
+.wrapperFibonacci {
+    position: relative;
+    display: none;
+}
+
+@media (min-width: 1024px) {
+    .wrapperFibonacci { display: block; }
+}
+
+.imagemFibonacci {
+    display: none;
+    object-fit: contain;
+    animation: spin-fibonacci 120s linear infinite;
+    mix-blend-mode: screen;
+    opacity: 0.6;
+}
+
+@media (min-width: 768px) {
+    .imagemFibonacci {
+        display: block;
+        width: 400px;
+        height: 400px;
+    }
+}
+
+@media (min-width: 1280px) {
+    .imagemFibonacci {
+        width: 520px;
+        height: 520px;
+    }
+}
+
+@keyframes spin-fibonacci { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+.imagemIconsHero {
+    display: none;
+    object-fit: contain;
+    opacity: 1;
+    filter: drop-shadow(0 0 15px rgba(255, 255, 255, 0.15)) saturate(1.4) brightness(1.1);
+    z-index: 2;
+}
+
+@media (min-width: 1024px) {
+    .imagemIconsHero { display: block; }
+}
+
+@media (min-width: 768px) {
+    .imagemIconsHero {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 300px;
+        height: 300px;
+        transform: translate(-50%, -50%);
+    }
+}
+
+@media (min-width: 1280px) {
+    .imagemIconsHero {
+        width: 550px;
+        height: 550px;
+    }
+}
+
+.areaIconesMobile {
+    position: relative;
+    width: 100%; 
+    max-width: 120px;
+    height: 520px;
+    margin-right: 0px;
+    display: block;
+}
+
+@media (min-width: 1024px) {
+    .areaIconesMobile { display: none; }
+}
+
+.iconeMobile {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: rgba(10, 10, 25, 0.4); 
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    z-index: 5; 
+    animation: hyperNeon 3s infinite ease-in-out alternate;
+    transform: translateZ(0);
+    will-change: transform;
+}
+
+@keyframes hyperNeon {
+    0% {
+        box-shadow: 0 0 8px var(--glow-color), inset 0 0 2px var(--glow-color);
+        border-color: rgba(255, 255, 255, 0.2);
+        transform: scale(1);
+        filter: hue-rotate(0deg);
+    }
+    100% {
+        box-shadow: 0 0 15px var(--glow-color), inset 0 0 5px var(--glow-color); 
+        border-color: var(--glow-color);
+        transform: scale(1.05); 
+        filter: hue-rotate(15deg) brightness(1.1); 
+    }
+}
+
+.neonBlue      { --glow-color: #00d2ff; color: #00d2ff; }
+.neonYellow    { --glow-color: #f9e324; color: #f9e324; }
+.neonWhite     { --glow-color: #ffffff; color: #ffffff; }
+.neonBlueDark  { --glow-color: #3178C6; color: #3178C6; }
+.neonOrange    { --glow-color: #ff9100; color: #ff9100; }
+.neonGold      { --glow-color: #FF9900; color: #FF9900; }
+.neonGreen     { --glow-color: #25d366; color: #25d366; }
+.neonCyan      { --glow-color: #06B6D4; color: #06B6D4; }
+
+.icNode { width: 38px; height: 38px; font-size: 20px; top: 2%; right: 5px; }
+.icJs { width: 48px; height: 48px; font-size: 26px; top: 12%; right: 40px; } 
+.icNext { width: 42px; height: 42px; font-size: 24px; top: 25%; right: 5px; }
+.icReact { width: 65px; height: 65px; font-size: 38px; top: 40%; right: 10px; transform: translateY(-50%); z-index: 6; } 
+.icJava { width: 40px; height: 40px; font-size: 22px; top: 58%; right: 45px; } 
+.icTs { width: 44px; height: 44px; font-size: 24px; top: 70%; right: 5px; }
+.icAws { width: 50px; height: 50px; font-size: 28px; top: 82%; right: 20px; } 
+.icTailwind { width: 36px; height: 36px; font-size: 18px; top: 95%; right: 10px; }
+
+.badgeContainer {
+    position: relative;
+    z-index: 30;
+}
+
+.badgeGlass {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.375rem 0.75rem; 
+    border-radius: 9999px;
+    border: 1px solid rgba(255,255,255,0.1);
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    animation: gentleGlow 4s ease-in-out infinite;
+}
+
+@media (min-width: 768px) {
+    .badgeGlass {
+        padding: 0.5rem 1rem;
+    }
+}
+
+.badgeText {
+    color: #e0e7ff; 
+    font-size: 0.875rem;
+}
+
+@keyframes gentleGlow {
+    0%, 100% { filter: drop-shadow(0 0 5px rgba(142, 197, 252, 0.3)); }
+    50% { filter: drop-shadow(0 0 15px rgba(142, 197, 252, 0.6)); }
+}
+
+.tituloPrincipal {
+    font-size: 1.875rem;
+    line-height: 1.2;
+    font-weight: 700;
+    color: #ffffff;
+    letter-spacing: -0.025em; 
+    margin-bottom: 1rem; 
+    max-width: 100%;
+    text-shadow: 0 0 25px rgba(0, 73, 146, 0.73), 0 0 50px rgba(211, 14, 185, 0.336);
+    position: relative;
+    z-index: 30;
+}
+
+@media (min-width: 640px) {
+    .tituloPrincipal { font-size: 3rem; line-height: 1.1; } 
+}
+@media (min-width: 768px) {
+    .tituloPrincipal { font-size: 3.75rem; line-height: 1.1; } 
+}
+@media (min-width: 1024px) {
+    .tituloPrincipal { font-size: 4.5rem; line-height: 1.1; } 
+}
+@media (max-width: 770px) {
+    .tituloPrincipal { font-size: 2rem; line-height: 1.2; } 
+}
+
+.tituloDestaque {
+    margin-top: 0.5rem; 
+    display: inline-block;
+}
+
+.gradienteMetalico {
+    background: linear-gradient(135deg, #FFFFFF 0%, #ff21b9 25%, #2f97ff 50%, #FFFFFF 75%, #9d42f3 100%);
+    background-size: 300% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: liquidShine 8s linear infinite;
+    filter: drop-shadow(0 0 20px rgba(0, 128, 255, 0.5));
+}
+
+@keyframes liquidShine { to { background-position: 300% center; } }
+
+.subtitulo {
+    font-size: 0.875rem;
+    color: #e5e7eb; 
+    margin-top: 1rem; 
+    margin-bottom: 1rem;
+    font-weight: 300; 
+    line-height: 1.625; 
+    max-width: 100%;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.9);
+    position: relative;
+    z-index: 30;
+}
+
+@media (min-width: 640px) {
+    .subtitulo { font-size: 1.125rem; } 
+}
+@media (min-width: 768px) {
+    .subtitulo { 
+        font-size: 1.25rem; 
+        margin-top: 2rem; 
+        margin-bottom: 2rem;
+        max-width: 600px;
+    }
+}
+
+.textoDestaque {
+    color: #ffffff;
+    font-weight: 500; 
+    margin-left: 0.25rem; 
+    margin-right: 0.25rem;
+    padding-left: 0.25rem; 
+    padding-right: 0.25rem;
+    position: relative;
+    background: rgba(142, 197, 252, 0.15);
+    border-radius: 4px;
+    transition: all 0.3s ease;
+    border: 1px solid rgba(142, 197, 252, 0.1);
+}
+
+.textoDestaque:hover {
+    background: rgba(142, 197, 252, 0.25);
+    box-shadow: 0 0 20px rgba(142, 197, 252, 0.4);
+}
+
+.containerBotoes {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: 100%;
+    margin-top: 1rem; 
+    gap: 0.75rem; 
+    max-width: 100%;
+    position: relative;
+    z-index: 30;
+}
+
+@media (min-width: 768px) {
+    .containerBotoes {
+        flex-direction: row;
+        align-items: center;
+        justify-content: flex-start;
+        margin-top: 2rem; 
+        gap: 1.5rem; 
+    }
+}
+
+.botaoAnimado {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem; 
+    padding: 0.75rem 1.5rem; 
+    border-radius: 9999px;
+    font-weight: 600; 
+    font-size: 0.875rem; 
+    letter-spacing: 0.025em; 
+    cursor: pointer;
+    transition: all 0.3s ease;
+    width: max-content; 
+    min-width: 160px;
+    text-decoration: none;
+    transform: translateZ(0);
+    will-change: transform;
+}
+
+@media (min-width: 768px) {
+    .botaoAnimado {
+        width: auto;
+        min-width: 180px;
+    }
+}
+
+.botaoGlow {
+    background: linear-gradient(92deg, #4A1D96 0%, #7042f8 50%, #b084ff 100%);
+    background-size: 200% auto;
+    color: #ffffff;
+    border: 1px solid #7042f8;
+    box-shadow: 0 0 15px rgba(112, 66, 248, 0.5), inset 0 0 10px rgba(112, 66, 248, 0.2);
+    animation: gradientShift 5s ease infinite;
+}
+
+.botaoGlow:hover {
+    background-position: right center;
+    box-shadow: 0 0 30px rgba(112, 66, 248, 0.8), 0 0 60px rgba(112, 66, 248, 0.4);
+    transform: translateY(-3px);
+    border-color: #c4a3ff;
+}
+
+.botaoTexto {
+    transition: all 0.3s ease;
+}
+
+.botaoGlow:hover .botaoTexto {
+    letter-spacing: 0.1em; 
+}
+
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.botaoGlass {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.botaoGlass:hover {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: rgba(255, 255, 255, 0.5);
+    transform: translateY(-3px);
+}
+
+.imgBotaoIcone { margin-right: 0.5rem; }
+
+.scrollIndicator {
+    position: absolute;
+    bottom: 1.5rem; 
+    left: 50%;
+    transform: translateX(-50%);
+    opacity: 0;
+    animation: fadeInScroll 1s ease-out 2.5s forwards;
+    z-index: 30;
+}
+
+@media (min-width: 768px) {
+    .scrollIndicator { bottom: 2rem; }
+}
+
+@keyframes fadeInScroll { to { opacity: 0.5; } }
+
+.scrollLine {
+    width: 1px;
+    height: 2.5rem; 
+    background: linear-gradient(to bottom, rgba(255,255,255,0.4), rgba(147,197,253,0.3), transparent);
+    animation: scrollLine 2s ease-in-out infinite;
+}
+
+@media (min-width: 768px) {
+    .scrollLine { height: 3rem; }
+}
+
+@keyframes scrollLine {
+    0%, 100% { transform: translateY(0); height: 40px; opacity: 0.4; }
+    50% { transform: translateY(10px); height: 50px; opacity: 0.8; }
+}
+
+================================================
+ARQUIVO: src\components\sections\Projetos\index.tsx
+================================================
+"use client";
+
+import React, { useEffect, useRef } from "react";
+import anime from "animejs";
+import styles from "./style.module.css";
+
+const LISTA_PROJETOS = [
+  // --- PROJETOS EM DESTAQUE (No topo da lista) ---
+  {
+    titulo: "DG Drop Store",
+    descricao: "E-commerce de alta performance. Otimizado para conversão, com design fluido, carrinho dinâmico e SEO avançado.",
+    tags: ["Next.js 14", "Tailwind", "Vercel", "Stripe"],
+    linkDemo: "https://dg-drop.vercel.app/",
+    linkRepo: "https://github.com/dg-2025/Dg-Drop",
+    imagem: "/imagens/dg-drop-store.png",
+    destaque: true,
+  },
+  {
+    titulo: "Hespérides Indústria",
+    descricao: "Portal institucional para empresa de caldeiraria. Foco em credibilidade, apresentação de catálogo e história da marca.",
+    tags: ["React", "UI Design", "Vercel", "Institucional"],
+    linkDemo: "https://hesperides-three.vercel.app/",
+    linkRepo: "https://github.com/dg-2025/Hesperides",
+    imagem: "/imagens/hesperides.png",
+    destaque: true,
+  },
+  {
+    titulo: "ATS Penetration",
+    descricao: "Ferramenta ou landing page voltada para segurança da informação, testes de intrusão e automação de PWAs.",
+    tags: ["PWA", "Next.js", "Security", "Tailwind"],
+    linkDemo: "https://ats-penetration.vercel.app",
+    linkRepo: "https://github.com/dg-2025/gerador-cv-ats",
+    imagem: "/imagens/ats-penetration.png",
+    destaque: true,
+  },
+  {
+    titulo: "Mecânico Baldez",
+    descricao: "Aplicação voltada para prestação de serviços automotivos, facilitando agendamentos e exibição de serviços de oficina.",
+    tags: ["React", "Next.js", "Tailwind CSS", "Vercel"],
+    linkDemo: "https://mecanico-baldez.vercel.app",
+    linkRepo: "https://github.com/dg-2025/mecanico_baldez",
+    imagem: "/imagens/mecanico-baldez.png",
+    destaque: true,
+  },
+  {
+    titulo: "Sistemas Acoplados",
+    descricao: "Desenvolvimento e simulação de arquiteturas de sistemas acoplados e fluxos dinâmicos de dados em produção.",
+    tags: ["JavaScript", "React", "Frontend", "Software Architecture"],
+    linkDemo: "https://sistemas-acoplados.vercel.app",
+    linkRepo: "https://github.com/dg-2025/sistemas-acoplados",
+    imagem: "/imagens/sistemas-acoplados.png",
+    destaque: true,
+  },
+  // --- DEMAIS PROJETOS ---
+  {
+    titulo: "Corrente do Agasalho",
+    descricao: "Sistema Desktop ERP para gestão social. Gamificação, controle de estoque na AWS (RDS) e integração com APIs de Clima.",
+    tags: ["VB.NET", "WPF", "AWS RDS", "PostgreSQL"],
+    linkDemo: null,
+    linkRepo: "https://github.com/dg-2025/Corrente-Agasalho",
+    imagem: "/imagens/corrente-do-agasalho.png",
+  },
+  {
+    titulo: "Senai Notes SaaS",
+    descricao: "Plataforma completa de gestão acadêmica. Segurança via Spring Security, JWT e arquitetura robusta em camadas.",
+    tags: ["Java 17", "Spring Boot", "PostgreSQL", "React"],
+    linkDemo: "https://senai-notes-xi.vercel.app/login",
+    linkRepo: "https://github.com/dg-2025/Senai-Notes",
+    imagem: "/imagens/senai-notes.png",
+  },
+  {
+    titulo: "OmniIA Portal",
+    descricao: "Landing Page futurista com foco em alta conversão. Design System exclusivo criado no Figma e animações interativas.",
+    tags: ["React", "Vite", "Figma", "UI/UX"],
+    linkDemo: "https://omniiasite.vercel.app",
+    linkRepo: "https://github.com/dg-2025/OmniIA",
+    imagem: "/imagens/omniia-portal.png",
+  },
+  {
+    titulo: "Kernel Estrutura e Escalonamento",
+    descricao: "Estudo prático focado em sistemas operacionais, simulando gerenciamento, estruturas de processos e algoritmos de escalonamento.",
+    tags: ["C", "Sistemas Operacionais", "Kernel", "Escalonamento"],
+    linkDemo: null,
+    linkRepo: "https://github.com/dg-2025/Kernel-Estrutura-e-Escalonamento",
+    imagem: "/imagens/kernel-estrutura.png",
+  },
+  {
+    titulo: "Portfolio DG",
+    descricao: "Seu próprio portfólio profissional para centralizar e expor seus principais projetos de software e habilidades.",
+    tags: ["Next.js", "Anime.js", "CSS Modules", "TypeScript"],
+    linkDemo: "https://portfolio-dg-rosy.vercel.app",
+    linkRepo: "https://github.com/dg-2025/portfolio",
+    imagem: "/imagens/portfolio-dg.png",
+  },
+  {
+    titulo: "Flash Food",
+    descricao: "Interface dinâmica para sistemas de delivery express, padronizado com foco em tempo de resposta e experiência de usuário limpa.",
+    tags: ["React", "Delivery UI", "Tailwind", "Vercel"],
+    linkDemo: "https://flash-food.vercel.app",
+    linkRepo: "https://github.com/dg-2025/flash-food-app",
+    imagem: "/imagens/flash-food.png",
+  }
+];
+
+const Projetos = () => {
+  const sectionRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const el = sectionRef.current;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            anime({
+              targets: ".projeto-card-wrapper",
+              translateY: [40, 0],
+              scale: [0.95, 1],
+              opacity: [0, 1],
+              duration: 800,
+              delay: anime.stagger(100),
+              easing: "easeOutCubic",
+            });
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.1 }
+    );
+
+    if (el) observer.observe(el);
+
+    return () => {
+      if (el) observer.unobserve(el);
+    };
+  }, []);
+
+  return (
+    <section id="projetos" className={`${styles.containerProjetos} secao-snap`} ref={sectionRef}>
+
+      <svg className={styles.filtroSvgEscondido} aria-hidden="true">
+        <defs>
+          <filter id="distorcao-eletrica" colorInterpolationFilters="sRGB" x="-20%" y="-20%" width="140%" height="140%">
+            <feTurbulence type="turbulence" baseFrequency="0.02" numOctaves="3" result="ruido1" seed="1" />
+            <feOffset in="ruido1" dx="0" dy="0" result="ruidoDeslocado1">
+              <animate attributeName="dy" values="700; 0" dur="6s" repeatCount="indefinite" calcMode="linear" />
+            </feOffset>
+            <feTurbulence type="turbulence" baseFrequency="0.02" numOctaves="3" result="ruido2" seed="1" />
+            <feOffset in="ruido2" dx="0" dy="0" result="ruidoDeslocado2">
+              <animate attributeName="dy" values="0; -700" dur="6s" repeatCount="indefinite" calcMode="linear" />
+            </feOffset>
+            <feComposite in="ruidoDeslocado1" in2="ruidoDeslocado2" result="parte1" />
+            <feBlend in="parte1" mode="color-dodge" result="ruidoCombinado" />
+            <feDisplacementMap in="SourceGraphic" in2="ruidoCombinado" scale="15" xChannelSelector="R" yChannelSelector="B" />
+          </filter>
+        </defs>
+      </svg>
+      <div className={styles.conteudoProjetos}>
+        <div className={styles.headerProjetos}>
+          <h2 className={styles.tituloSecaoProj}>
+            Meus <span className={styles.textoGradienteProj}>Projetos</span>
+          </h2>
+          <p className={styles.subtituloProj}>De sistemas desktop complexos a web apps modernos</p>
+        </div>
+
+        <div className={styles.gridProjetos}>
+          {LISTA_PROJETOS.map((projeto, index) => {
+            const isImage = projeto.imagem.includes('/') || projeto.imagem.includes('.');
+            // Injeta a classe de destaque caso a flag esteja true
+            const classeCardCompleta = `${styles.cardEletrico} card-eletrico ${projeto.destaque ? styles.cardDestaque : ""}`;
+
+            return (
+              <div key={index} className={`${styles.projetoCardWrapper} projeto-card-wrapper`}>
+                <div className={classeCardCompleta}>
+
+                  <div className={styles.camadasInternas}>
+                    <div className={styles.bordaPrincipal}></div>
+                    <div className={styles.bordaBase}></div>
+                    <div className={styles.glowExterno}></div>
+                  </div>
+
+                  <div className={styles.conteudoCard}>
+                    <div
+                      className={`${styles.cardImagem} ${!isImage ? projeto.imagem : ''}`}
+                      style={isImage ? {
+                        backgroundImage: `url(${projeto.imagem})`,
+                        backgroundSize: 'cover',
+                        backgroundPosition: 'center'
+                      } : {}}
+                    >
+                      <div className={styles.overlayImagem}>
+                        <span className={styles.verDetalhes}>Ver Detalhes</span>
+                      </div>
+                    </div>
+
+                    <div className={styles.cardInfo}>
+                      <h3 className={styles.cardTitulo}>
+                        {projeto.titulo} {projeto.destaque && <span className={styles.badgeDestaque}>★</span>}
+                      </h3>
+                      <p className={styles.cardDesc}>{projeto.descricao}</p>
+                      <div className={styles.cardTags}>
+                        {projeto.tags.map((tag, i) => (
+                          <span key={i} className={styles.tagTech}>{tag}</span>
+                        ))}
+                      </div>
+
+                      <div className={styles.cardActions}>
+                        {projeto.linkDemo && (
+                          <a href={projeto.linkDemo} target="_blank" rel="noopener noreferrer" className={`${styles.btnAcao} ${styles.btnLive}`}>
+                            Live Demo
+                          </a>
+                        )}
+
+                        {projeto.linkRepo && (
+                          <a href={projeto.linkRepo} target="_blank" rel="noopener noreferrer" className={`${styles.btnAcao} ${styles.btnCode}`}>
+                            Code
+                          </a>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default React.memo(Projetos);
+
+================================================
+ARQUIVO: src\components\sections\Projetos\style.module.css
+================================================
+.containerProjetos {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding-top: 2.5rem; 
+    padding-bottom: 80px; 
+    z-index: 20;
+    position: relative;
+    overflow-x: hidden; 
+}
+
+@media (min-width: 768px) {
+    .containerProjetos { padding-top: 5rem; }
+}
+
+.conteudoProjetos {
+    width: 100%;
+    max-width: 1250px;
+    padding-left: 0.5rem; 
+    padding-right: 0.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem; 
+}
+
+@media (min-width: 768px) {
+    .conteudoProjetos {
+        padding-left: 1.5rem;
+        padding-right: 1.5rem;
+        gap: 3rem; 
+    }
+}
+
+.filtroSvgEscondido {
+    position: absolute;
+    width: 0;
+    height: 0;
+    pointer-events: none;
+}
+
+.headerProjetos {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    margin-bottom: 0.5rem; 
+}
+
+@media (min-width: 768px) {
+    .headerProjetos { margin-bottom: 1rem; }
+}
+
+.tituloSecaoProj {
+    font-size: 1.875rem; 
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 0.25rem; 
+    text-shadow: 0 0 15px rgba(112, 66, 248, 0.4);
+}
+
+@media (min-width: 768px) {
+    .tituloSecaoProj { font-size: 3rem; margin-bottom: 0.5rem; }
+}
+
+.textoGradienteProj {
+    background: linear-gradient(to right, #00d2ff, #3a7bd5);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.subtituloProj {
+    font-size: 0.75rem; 
+    color: #9ca3af; 
+    font-weight: 300;
+}
+
+@media (min-width: 768px) {
+    .subtituloProj { font-size: 1.125rem; }
+}
+
+.gridProjetos {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px; 
+}
+
+@media (min-width: 768px) {
+    .gridProjetos { grid-template-columns: repeat(2, 1fr); gap: 2rem; }
+}
+
+@media (min-width: 1024px) {
+    .gridProjetos { grid-template-columns: repeat(4, 1fr); }
+}
+
+.projetoCardWrapper {
+    width: 100%;
+    opacity: 0;
+}
+
+.cardEletrico {
+    width: 100%;
+    height: 100%;
+    border-radius: 0.75rem; 
+    background-color: #0c0c1d;
+    min-height: 280px; 
+    transition: transform 0.5s ease;
+}
+
+@media (min-width: 768px) {
+    .cardEletrico { min-height: 450px; }
+}
+
+.cardEletrico:hover {
+    transform: translateY(-5px);
+}
+
+.camadasInternas {
+    position: absolute;
+    top: 0; right: 0; bottom: 0; left: 0;
+    pointer-events: none;
+    z-index: 20;
+}
+
+.bordaPrincipal {
+    position: absolute;
+    top: 0; right: 0; bottom: 0; left: 0;
+    border: 1px solid rgba(0, 210, 255, 0.5); 
+    border-radius: 12px;
+}
+
+@media (min-width: 768px) {
+    .bordaPrincipal {
+        top: -3px; right: -3px; bottom: -3px; left: -3px;
+        border: 2px solid #00d2ff;
+        border-radius: 14px;
+        filter: url(#distorcao-eletrica); 
+        box-shadow: 0 0 5px #00d2ff, inset 0 0 10px rgba(0, 210, 255, 0.4);
+    }
+}
+
+.bordaBase {
+    position: absolute;
+    top: 0; right: 0; bottom: 0; left: 0;
+    border: 1px solid rgba(0, 210, 255, 0.2);
+    border-radius: 12px;
+}
+
+.glowExterno {
+    position: absolute;
+    top: 0; right: 0; bottom: 0; left: 0;
+}
+
+@media (min-width: 768px) {
+    .glowExterno {
+        box-shadow: 0 0 30px rgba(0,210,255,0.1);
+    }
+}
+
+.conteudoCard {
+    border-radius: 0.75rem;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    position: relative;
+    z-index: 10;
+}
+
+.cardImagem {
+    width: 100%;
+    height: 6rem; 
+    position: relative;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+@media (min-width: 768px) {
+    .cardImagem { height: 12rem; }
+}
+
+.overlayImagem {
+    position: absolute;
+    top: 0; right: 0; bottom: 0; left: 0;
+    background-color: rgba(0,0,0,0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.cardEletrico:hover .overlayImagem {
+    opacity: 1;
+}
+
+.verDetalhes {
+    color: #ffffff;
+    border: 1px solid rgba(255,255,255,0.5);
+    padding: 0.125rem 0.75rem; 
+    border-radius: 9999px;
+    font-size: 10px; 
+    backdrop-filter: blur(4px);
+    pointer-events: auto;
+    cursor: pointer;
+}
+
+@media (min-width: 768px) {
+    .verDetalhes {
+        font-size: 0.875rem;
+        padding: 0.25rem 1rem;
+    }
+}
+
+.cardInfo {
+    padding: 0.5rem; 
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem; 
+    height: 100%;
+    background-color: #0c0c1d;
+    flex: 1;
+}
+
+@media (min-width: 768px) {
+    .cardInfo {
+        padding: 1.5rem;
+        gap: 0.75rem;
+    }
+}
+
+.cardTitulo {
+    font-size: 0.75rem; 
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1.25;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+@media (min-width: 768px) {
+    .cardTitulo {
+        font-size: 1.25rem;
+        -webkit-line-clamp: unset;
+    }
+}
+
+@media (max-width: 480px) {
+    .cardImagem {
+        aspect-ratio: 3 / 3;
+        height: auto; 
+    }
+}
+
+.cardDesc {
+    color: #9ca3af;
+    line-height: 1.375;
+    font-size: 10px; 
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+@media (min-width: 768px) {
+    .cardDesc { font-size: 0.875rem; }
+}
+
+.cardTags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem; 
+    margin-top: 0.25rem; 
+    margin-bottom: 0.25rem;
+}
+
+@media (min-width: 768px) {
+    .cardTags { gap: 0.5rem; margin-top: 0.5rem; margin-bottom: 0.5rem; }
+}
+
+.tagTech {
+    text-transform: uppercase;
+    font-weight: 700;
+    border-radius: 0.25rem;
+    color: #a5f3fc; 
+    background-color: rgba(22, 78, 99, 0.3); 
+    border: 1px solid rgba(21, 94, 117, 0.5); 
+    flex-grow: 1;
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    font-size: 8px; 
+    padding: 0.125rem 0.25rem; 
+}
+
+@media (min-width: 768px) {
+    .tagTech {
+        font-size: 10px;
+        padding: 0.25rem 0.5rem;
+    }
+}
+
+.cardActions {
+    display: flex;
+    gap: 0.375rem; 
+    margin-top: auto;
+    z-index: 50;
+}
+
+@media (min-width: 768px) {
+    .cardActions { gap: 0.75rem; }
+}
+
+.btnAcao {
+    flex: 1;
+    text-align: center;
+    border-radius: 0.25rem;
+    font-weight: 600;
+    transition: all 0.2s ease;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-top: 0.375rem; padding-bottom: 0.375rem; 
+    font-size: 10px; 
+    text-decoration: none;
+}
+
+@media (min-width: 768px) {
+    .btnAcao {
+        padding-top: 0.5rem; padding-bottom: 0.5rem;
+        font-size: 0.875rem;
+        border-radius: 0.5rem;
+    }
+}
+
+.btnLive {
+    background-color: #7042f8;
+    color: #ffffff;
+    box-shadow: 0 4px 6px -1px rgba(112, 66, 248, 0.3);
+}
+
+@media (min-width: 768px) {
+    .btnLive { box-shadow: 0 10px 15px -3px rgba(112, 66, 248, 0.3); }
+}
+
+.btnLive:hover {
+    background-color: #5c2be2;
+    box-shadow: 0 10px 15px -3px rgba(112, 66, 248, 0.6);
+}
+
+.btnCode {
+    background-color: transparent;
+    border: 1px solid #4b5563; 
+    color: #d1d5db; 
+}
+
+.btnCode:hover {
+    border-color: #ffffff;
+    color: #ffffff;
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+/* Estilo do Card em Destaque */
+.cardDestaque .bordaPrincipal {
+    border-color: rgba(112, 66, 248, 0.8) !important; /* Muda a borda mobile para Roxo Neon */
+}
+
+@media (min-width: 768px) {
+    .cardDestaque .bordaPrincipal {
+        border: 2px solid #7042f8 !important;
+        box-shadow: 0 0 12px #7042f8, inset 0 0 15px rgba(112, 66, 248, 0.5) !important;
+    }
+    
+    .cardDestaque .glowExterno {
+        box-shadow: 0 0 40px rgba(112, 66, 248, 0.25) !important;
+    }
+}
+
+/* Pequeno ícone de estrela discreto ao lado do título */
+.badgeDestaque {
+    color: #00d2ff;
+    font-size: 0.85em;
+    margin-left: 0.25rem;
+    text-shadow: 0 0 8px #00d2ff;
+    display: inline-block;
+}
+
+================================================
+ARQUIVO: src\components\sections\Sobre\index.tsx
+================================================
+"use client";
+
+import React, { useEffect, useRef, memo } from "react";
+import Image from "next/image"; 
+import anime from "animejs";
+import { SiSpring, SiNextdotjs } from "react-icons/si";
+import { FaAws } from "react-icons/fa"; // Usando a versão estável da FontAwesome
+import styles from "./style.module.css";
+
+const CARDS = [
+    {
+        titulo: "Back-End & API",
+        desc: "Construção de APIs RESTful seguras com Java (Spring Boot), JWT e integração com banco de dados PostgreSQL.",
+        icone: <SiSpring size={28} className={styles.iconSpring} />, 
+    },
+    {
+        titulo: "Front-End Moderno",
+        desc: "Criação de interfaces dinâmicas e responsivas utilizando React, Next.js e estilização com Tailwind CSS.",
+        icone: <SiNextdotjs size={28} className={styles.iconWhite} />, 
+    },
+    {
+        titulo: "Cloud & Deploy",
+        desc: "Experiência prática em colocar projetos no ar usando AWS (Elastic Beanstalk e RDS) e Docker.",
+        icone: <FaAws size={28} className={styles.iconAws} />, 
+    },
+];
+
+const Sobre = () => {
+    const sectionRef = useRef<HTMLElement>(null);
+
+    useEffect(() => {
+        const el = sectionRef.current;
+        const observer = new IntersectionObserver(
+            (entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        anime({
+                            targets: ".sobre-anim-item",
+                            translateY: [30, 0],
+                            opacity: [0, 1],
+                            duration: 1000,
+                            delay: anime.stagger(100),
+                            easing: "easeOutCubic",
+                        });
+                        observer.unobserve(entry.target);
+                    }
+                });
+            },
+            { threshold: 0.2 }
+        );
+
+        if (el) {
+            observer.observe(el);
+        }
+        
+        return () => {
+             if (el) observer.unobserve(el);
+             anime.remove(".sobre-anim-item");
+        };
+    }, []);
+
+    return (
+        <section id="sobre" className={`${styles.containerSobre} secao-snap`} ref={sectionRef}>
+            <div className={styles.conteudoSobre}>
+                <div className={`${styles.headerSobre} sobre-anim-item`}>
+                    <h2 className={styles.tituloSecao}>
+                        Quem <span className={styles.textoGradiente}>Sou Eu</span>
+                    </h2>
+                    <div className={styles.barraDecorativa}></div>
+                </div>
+
+                <div className={`${styles.containerFotoPerfil} sobre-anim-item`}>
+                    <div className={styles.wrapperFoto}>
+                        <Image
+                            src="/imagens/eu.png"
+                            alt="Daniel Gomes"
+                            width={400} 
+                            height={400}
+                            className={styles.fotoEu}
+                            quality={100}
+                            priority 
+                            sizes="(max-width: 768px) 200px, 400px" 
+                        />
+                        <div className={styles.bordasNeon}></div>
+                    </div>
+                </div>
+
+                <div className={styles.gridSobre}>
+                    <div className={`${styles.areaBioMista} sobre-anim-item`}>
+                        <div className={styles.colunaTexto}>
+                            {/* VERSÃO MOBILE */}
+                            <p className={styles.textoMobile}>
+                                Olá! Sou o <strong>Daniel Gomes</strong>.
+                                <br /><br />
+                                Desenvolvedor Full Stack Júnior em formação, focado em <strong>Java (Spring Boot)</strong> e <strong>React</strong>.
+                                <br /><br />
+                                Sou apaixonado por transformar código em soluções reais. Atualmente, <strong>atuo como freelancer</strong> desenvolvendo projetos e curso ADS na FATEC. Busco uma oportunidade formal em uma equipe experiente para aplicar minha base técnica e evoluir.
+                            </p>
+                            
+                            {/* VERSÃO DESKTOP */}
+                            <div className={styles.textoDesktop}>
+                                <p>
+                                    Olá! Sou o <strong>Daniel Gomes</strong>, Desenvolvedor Full Stack Júnior em formação, com foco principal em <strong>Java (Spring Boot)</strong> e <strong>React</strong>.
+                                </p>
+                                <br />
+                                <p>
+                                    Sou apaixonado por transformar linhas de código em soluções reais. Meu diferencial é a prática: desenvolvo APIs RESTful, integro bancos de dados <strong>PostgreSQL</strong> e realizo o deploy na nuvem <strong>AWS</strong>.
+                                </p>
+                                <br />
+                                <p>
+                                    Hoje, <strong>atuo como freelancer</strong> entregando projetos funcionais, ao mesmo tempo que curso Análise e Desenvolvimento de Sistemas na <strong>FATEC</strong>. Busco minha primeira oportunidade formal (Estágio/Júnior) para somar essa vivência prática a um time de desenvolvimento.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div className={styles.colunaBadges}>
+                            <div className={styles.statBox}>
+                                <span className={styles.statNumero}>Java</span>
+                                <span className={styles.statLabel}>Spring Boot</span>
+                            </div>
+                            <div className={styles.statBox}>
+                                <span className={styles.statNumero}>React</span>
+                                <span className={styles.statLabel}>Front-End</span>
+                            </div>
+                            <div className={styles.statBox}>
+                                <span className={styles.statNumero}>AWS</span>
+                                <span className={styles.statLabel}>Cloud</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div className={styles.cardsContainer}>
+                        {CARDS.map((card, index) => (
+                            <div key={index} className={`${styles.cardSkill} sobre-anim-item`}>
+                                <div className={styles.cardHeader}>
+                                    <div className={styles.cardIconWrapper}>
+                                        {card.icone}
+                                    </div>
+                                    <h3 className={styles.cardTitulo}>{card.titulo}</h3>
+                                </div>
+                                <p className={styles.cardDesc}>{card.desc}</p>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            </div>
+        </section>
+    );
+};
+
+export default memo(Sobre);
+
+================================================
+ARQUIVO: src\components\sections\Sobre\style.module.css
+================================================
+.containerSobre {
+    position: relative;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding-top: 2.5rem; 
+    padding-bottom: 2.5rem;
+    z-index: 20;
+    background: radial-gradient(circle at center, rgba(3, 0, 20, 0.4) 0%, rgba(0,0,0,0) 70%);
+    margin-top: -30px; 
+}
+
+@media (min-width: 768px) {
+    .containerSobre { padding-top: 4rem; padding-bottom: 4rem; }
+}
+
+.conteudoSobre {
+    width: 100%;
+    max-width: 1200px;
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem; 
+}
+
+@media (min-width: 768px) {
+    .conteudoSobre { gap: 2.5rem; }
+}
+
+.headerSobre {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 0.5rem;
+    opacity: 0; 
+}
+
+@media (min-width: 768px) {
+    .headerSobre { margin-bottom: 1rem; }
+}
+
+.tituloSecao {
+    font-size: 1.875rem; 
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 0.5rem;
+    letter-spacing: 0.05em; 
+    text-align: center;
+    text-shadow: 0 0 10px rgba(112, 66, 248, 0.5);
+}
+
+@media (min-width: 768px) {
+    .tituloSecao { font-size: 3rem; margin-bottom: 1rem; }
+}
+
+.textoGradiente {
+    background: linear-gradient(to right, #b49bff, #7042f8);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.barraDecorativa {
+    width: 80px;
+    height: 3px;
+    border-radius: 9999px;
+    background: linear-gradient(90deg, transparent, #7042f8, transparent);
+    box-shadow: 0 0 10px #7042f8;
+}
+
+.containerFotoPerfil {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+    opacity: 0;
+}
+
+.wrapperFoto {
+    position: relative;
+    width: 12rem; /* w-48 */
+    height: 12rem; /* h-48 */
+    border-radius: 1rem; /* rounded-2xl */
+    overflow: hidden;
+    border: 1px solid rgba(112, 66, 248, 0.3);
+    box-shadow: 0 0 30px rgba(112, 66, 248, 0.15);
+    transition: all 0.5s ease;
+}
+
+@media (min-width: 768px) {
+    .wrapperFoto {
+        width: 14rem; 
+        height: 14rem;
+    }
+}
+
+.wrapperFoto:hover {
+    box-shadow: 0 0 50px rgba(112, 66, 248, 0.4);
+    transform: scale(1.02);
+    border-color: rgba(112, 66, 248, 0.8);
+}
+
+.fotoEu {
+    object-fit: cover;
+    width: 100%;
+    height: 100%;
+    filter: contrast(1.1) brightness(1.05); 
+}
+
+.bordasNeon {
+    position: absolute;
+    top: 0; right: 0; bottom: 0; left: 0;
+    border-radius: 1rem;
+    pointer-events: none;
+    box-shadow: inset 0 0 20px rgba(112, 66, 248, 0.2);
+    z-index: 10;
+}
+
+.gridSobre {
+    display: grid;
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+    gap: 2rem; 
+    align-items: start;
+}
+
+@media (min-width: 1024px) {
+    .gridSobre { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 768px) {
+    .gridSobre { display: flex; flex-direction: column; gap: 1.5rem; }
+}
+
+.areaBioMista {
+    display: flex;
+    opacity: 0;
+    width: 100%;
+    flex-direction: row; 
+    align-items: center; 
+    gap: 15px;
+}
+
+@media (min-width: 768px) {
+    .areaBioMista {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 2rem; 
+    }
+}
+
+.colunaTexto { flex: 1; }
+
+.textoMobile {
+    color: #d1d5db; 
+    font-size: 0.875rem; 
+    line-height: 1.625;
+    text-align: left;
+}
+.textoMobile strong { color: #ffffff; font-weight: 600; }
+@media (min-width: 768px) { .textoMobile { display: none; } }
+
+.textoDesktop {
+    display: none;
+    color: #d1d5db;
+    font-size: 1.125rem; 
+    line-height: 1.625;
+    text-align: justify;
+}
+.textoDesktop strong { color: #ffffff; font-weight: 600; }
+@media (min-width: 768px) { .textoDesktop { display: block; } }
+
+.colunaBadges {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 85px; 
+    flex-shrink: 0; 
+}
+
+@media (min-width: 768px) {
+    .colunaBadges {
+        flex-direction: row;
+        width: 100%;
+        gap: 1rem; 
+        flex-wrap: wrap;
+        justify-content: flex-start;
+    }
+}
+
+.statBox {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.5rem;
+    border: 1px solid rgba(112, 66, 248, 0.38);
+    background-color: rgba(3, 0, 20, 0.37);
+    transition: all 0.3s duration;
+    backdrop-filter: blur(5px);
+    padding: 0.5rem 0.25rem; 
+    width: 100%;
+}
+
+.statBox:hover {
+    border-color: #7042f8;
+    box-shadow: 0 0 15px rgba(112,66,248,0.5);
+}
+
+@media (min-width: 768px) {
+    .statBox {
+        padding: 0.75rem 1.5rem;
+        width: auto;
+    }
+}
+
+.statNumero {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: transparent;
+    background-clip: text;
+    -webkit-background-clip: text;
+    background-image: linear-gradient(to right, #c084fc, #22d3ee); 
+}
+@media (min-width: 768px) { .statNumero { font-size: 1.25rem; } }
+
+.statLabel {
+    font-size: 8px;
+    color: #9ca3af;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-top: 0.125rem;
+    text-align: center;
+}
+@media (min-width: 768px) { .statLabel { font-size: 0.75rem; margin-top: 0.25rem; } }
+
+.cardsContainer {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+@media (min-width: 768px) { .cardsContainer { gap: 1.25rem; } }
+
+.cardSkill {
+    padding: 1rem; 
+    border-radius: 1rem;
+    border: 1px solid #2A0E61;
+    background-color: rgba(10, 10, 30, 0.4);
+    opacity: 0;
+    transition: all 0.3s ease;
+    box-shadow: inset 0 0 20px rgba(42, 14, 97, 0.2);
+    backdrop-filter: blur(12px);
+}
+@media (min-width: 768px) { .cardSkill { padding: 1.5rem; } }
+
+.cardSkill:hover {
+    background-color: rgba(20, 20, 50, 0.6);
+    transform: translateY(-0.25rem);
+}
+
+.cardHeader {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 0.25rem;
+}
+@media (min-width: 768px) { .cardHeader { margin-bottom: 0.5rem; } }
+
+.cardIconWrapper {
+    padding: 0.5rem;
+    border-radius: 0.5rem;
+    background-color: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.cardTitulo {
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin-left: 0.75rem;
+}
+@media (min-width: 768px) { .cardTitulo { font-size: 1.25rem; } }
+
+.cardDesc {
+    font-size: 0.75rem;
+    color: #9ca3af;
+    line-height: 1.625;
+}
+@media (min-width: 768px) { .cardDesc { font-size: 0.875rem; } }
+
+/* Helpers Tipagem React Icons */
+.iconSpring { color: #6DB33F; }
+.iconWhite { color: #ffffff; }
+.iconAws { color: #FF9900; }
+
+================================================
+ARQUIVO: src\components\sections\Tecnologias\index.tsx
+================================================
+"use client";
+
+import React, { useEffect, useRef } from "react";
+import anime from "animejs";
+
+// Removi o SiCss3, SiHtml5, SiMysql e SiNodedotjs que eram "fantasmas" e não estavam na estante
+import { 
+  SiReact, SiNextdotjs, SiJavascript, SiTypescript, SiTailwindcss,
+  SiSpring, SiPostgresql, 
+  SiDocker, SiGit, SiGithub, SiLinux,
+  SiDotnet, SiGooglecloud, SiVercel, SiFigma, SiBlender, SiPostman
+} from "react-icons/si";
+
+import { FaJava, FaAws, FaFileExcel, FaChartBar, FaWindows } from "react-icons/fa";
+
+import styles from "./style.module.css";
+import TechEffects from '@/components/effects/TechEffects';
+
+const PRATELEIRAS = [
+  {
+    nome: "Front-End & Design",
+    icons: [
+      { Component: SiReact, name: "React", color: "#61DAFB" },
+      { Component: SiNextdotjs, name: "Next.js", color: "#FFFFFF" },
+      { Component: SiTypescript, name: "TypeScript", color: "#3178C6" },
+      { Component: SiTailwindcss, name: "Tailwind", color: "#06B6D4" },
+      { Component: SiFigma, name: "Figma", color: "#F24E1E" },
+      { Component: SiBlender, name: "Blender", color: "#E87D0D" },
+      { Component: SiJavascript, name: "JavaScript", color: "#F7DF1E" },
+    ]
+  },
+  {
+    nome: "Back-End & Data",
+    icons: [
+      { Component: FaJava, name: "Java", color: "#ED8B00" },
+      { Component: SiSpring, name: "Spring Boot", color: "#6DB33F" },
+      { Component: SiDotnet, name: ".NET", color: "#512BD4" },
+      { Component: SiPostgresql, name: "PostgreSQL", color: "#4169E1" },
+      { Component: FaFileExcel, name: "Excel", color: "#217346" },
+      { Component: FaChartBar, name: "Power BI", color: "#F2C811" },
+      { Component: FaWindows, name: "VBA", color: "#005A9E" },
+    ]
+  },
+  {
+    nome: "Cloud & DevOps",
+    icons: [
+      { Component: FaAws, name: "AWS", color: "#FF9900" },
+      { Component: SiGooglecloud, name: "Google Cloud", color: "#4285F4" },
+      { Component: SiDocker, name: "Docker", color: "#2496ED" },
+      { Component: SiVercel, name: "Vercel", color: "#FFFFFF" },
+      { Component: SiPostman, name: "Postman", color: "#FF6C37" },
+      { Component: SiGit, name: "Git", color: "#F05032" },
+      { Component: SiLinux, name: "Linux", color: "#FCC624" },
+    ]
+  }
+];
+
+const Tecnologias = () => {
+  const sectionRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            
+            anime({
+              targets: ".shelf-line",
+              width: ["0%", "100%"],
+              opacity: [0, 1],
+              duration: 1500,
+              easing: "easeInOutExpo",
+              delay: anime.stagger(200)
+            });
+
+            anime({
+              targets: ".tech-icon-wrapper",
+              translateY: [-50, 0],
+              opacity: [0, 1],
+              duration: 800,
+              delay: anime.stagger(50, { start: 500 }),
+              easing: "easeOutBounce",
+              complete: () => {
+                const icons = document.querySelectorAll(".tech-icon-wrapper");
+                icons.forEach((icon, i) => {
+                  setTimeout(() => {
+                    icon.classList.add(styles.activeEffect);
+                  }, i * 100); 
+                });
+              }
+            });
+
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.2 }
+    );
+
+    if (el) {
+      observer.observe(el);
+    }
+
+    return () => {
+      if (el) observer.unobserve(el);
+    };
+  }, []);
+
+  return (
+    <section id="tecnologias" className={`${styles.containerTech} secao-snap`} ref={sectionRef}>
+      <TechEffects />
+      <div className={styles.conteudoTech}>
+        
+        <h2 className={styles.tituloTech}>
+          Minha <span className={styles.destaqueTech}>Stack</span>
+        </h2>
+
+        <div className={styles.estanteContainer}>
+          {PRATELEIRAS.map((shelf, index) => (
+            <div key={index} className={styles.shelfGroup}>
+              <h3 className={styles.shelfLabel}>{shelf.nome}</h3>
+              
+              <div className={`${styles.iconsRow} icons-row`}>
+                {shelf.icons.map((tech, idx) => (
+                  <div 
+                    key={idx} 
+                    className={`${styles.techIconWrapper} tech-icon-wrapper group`}
+                    style={{ "--tech-color": tech.color } as React.CSSProperties}
+                  >
+                    <div className={styles.iconBox}>
+                        <tech.Component size={50} className={styles.techSvg} />
+                    </div>
+                    
+                    <span className={styles.techTooltip}>{tech.name}</span>
+                    
+                    <div className={styles.iconReflection}>
+                        <tech.Component size={50} className={styles.techSvgBlur} />
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              <div className={`${styles.shelfLine} shelf-line`}></div>
+            </div>
+          ))}
+        </div>
+
+      </div>
+    </section>
+  );
+};
+
+export default React.memo(Tecnologias);
+
+================================================
+ARQUIVO: src\components\sections\Tecnologias\style.module.css
+================================================
+.containerTech {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding-top: 4rem; 
+    padding-bottom: 4rem;
+    z-index: 20;
+    position: relative;
+    background: radial-gradient(ellipse at center, rgba(10,10,30,0.5) 0%, rgba(0,0,0,0) 80%);
+    margin-top: -10px;
+}
+
+@media (min-width: 768px) {
+    .containerTech { padding-top: 5rem; padding-bottom: 5rem; }
+}
+
+.conteudoTech {
+    width: 100%;
+    max-width: 1000px;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 4rem; /* gap-16 */
+}
+
+.tituloTech {
+    font-size: 2.25rem; /* text-4xl */
+    line-height: 2.5rem;
+    font-weight: 700;
+    color: #ffffff;
+    text-align: center;
+    margin-bottom: 2rem; /* mb-8 */
+    text-shadow: 0 0 20px rgba(112, 66, 248, 0.4);
+}
+
+@media (min-width: 768px) {
+    .tituloTech { font-size: 3rem; line-height: 1; }
+}
+
+.destaqueTech {
+    background: linear-gradient(to right, #b2a8fd, #866ee7);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.estanteContainer {
+    display: flex;
+    flex-direction: column;
+    gap: 5rem; /* gap-20 */
+}
+
+.shelfGroup {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+}
+
+.shelfLabel {
+    position: absolute;
+    left: -1rem;
+    top: 50%;
+    transform: translateY(-50%) rotate(-90deg);
+    color: #6b7280; /* text-gray-500 */
+    font-size: 0.75rem;
+    letter-spacing: 0.2em; /* tracking-[0.2em] */
+    text-transform: uppercase;
+    opacity: 0.4;
+    display: none;
+}
+
+@media (min-width: 768px) {
+    .shelfLabel { display: block; }
+}
+
+.iconsRow {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2rem; /* gap-8 */
+    padding-left: 1rem;
+    padding-right: 1rem;
+    padding-bottom: 1rem;
+    z-index: 10;
+}
+
+@media (min-width: 768px) {
+    .iconsRow { gap: 3.5rem; } /* md:gap-14 */
+}
+
+@media (max-width: 640px) {
+    .iconsRow { gap: 1.5rem; }
+}
+
+.techIconWrapper {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    opacity: 0;
+}
+
+.iconBox {
+    width: 3rem; /* w-12 */
+    height: 3rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.5s ease-out;
+}
+
+@media (min-width: 768px) {
+    .iconBox { width: 4rem; height: 4rem; }
+}
+
+@media (max-width: 640px) {
+    .iconBox { width: 2.5rem; height: 2.5rem; }
+}
+
+.techSvg {
+    color: #6b7280;
+    transition: color 0.5s ease, filter 0.5s ease;
+    width: 100%;
+    height: 100%;
+    filter: drop-shadow(0 0 2px rgba(255,255,255,0.1));
+}
+
+.techIconWrapper:hover .iconBox,
+.techIconWrapper.activeEffect .iconBox {
+    transform: translateY(-12px) scale(1.15);
+}
+
+.techIconWrapper:hover .techSvg,
+.techIconWrapper.activeEffect .techSvg {
+    color: var(--tech-color);
+    filter: drop-shadow(0 0 15px var(--tech-color));
+}
+
+.iconReflection {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    pointer-events: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform: scaleY(-1) translateY(-10px);
+    mask-image: linear-gradient(to bottom, rgba(0,0,0,0.4), transparent);
+    -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,0.4), transparent);
+}
+
+.techSvgBlur {
+    color: #6b7280;
+    width: 100%;
+    height: 100%;
+    filter: blur(3px);
+    transition: color 0.5s ease;
+}
+
+.techIconWrapper:hover .iconReflection,
+.techIconWrapper.activeEffect .iconReflection {
+    opacity: 0.4;
+}
+
+.techIconWrapper:hover .techSvgBlur,
+.techIconWrapper.activeEffect .techSvgBlur {
+    color: var(--tech-color);
+}
+
+.techTooltip {
+    position: absolute;
+    top: -2.5rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    background-color: rgba(0,0,0,0.9);
+    padding: 0.375rem 0.75rem; 
+    border-radius: 0.25rem;
+    opacity: 0;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+    border: 1px solid rgba(255,255,255,0.1);
+    transform: translateY(0.5rem);
+    pointer-events: none;
+    color: var(--tech-color);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+    z-index: 20;
+}
+
+.techIconWrapper:hover .techTooltip {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.shelfLine {
+    width: 0;
+    height: 3px;
+    border-radius: 9999px;
+    margin-top: 0.5rem;
+    position: relative;
+    background: linear-gradient(90deg, 
+        transparent 0%, 
+        rgba(112, 66, 248, 0.3) 20%, 
+        #7042f8 50%, 
+        rgba(112, 66, 248, 0.3) 80%, 
+        transparent 100%
+    );
+    box-shadow: 0 0 15px rgba(112, 66, 248, 0.6);
+}
+

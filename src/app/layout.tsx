@@ -7,8 +7,8 @@ import BackgroundWrapper from "@/components/effects/BackgroundWrapper";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata = {
-    title: "Daniel Gomes | Full Stack Developer",
-    description: "Portfólio profissional de Daniel Gomes",
+    title: "Daniel Gomes | Software Engineer & Full Stack Developer",
+    description: "Portfólio profissional de Daniel Gomes. Engenheiro de Software especializado no desenvolvimento de soluções digitais escaláveis, seguras e orientadas a resultados.",
     icons: {
         icon: '/icons/portfolio.png',      
     },

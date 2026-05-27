@@ -3,10 +3,10 @@
 import React, { useEffect, useRef } from "react";
 import anime from "animejs";
 
-// Removi o SiCss3, SiHtml5, SiMysql e SiNodedotjs que eram "fantasmas" e não estavam na estante
+// Corrigido para SiBurpsuite seguindo o padrão nativo do react-icons
 import { 
   SiReact, SiNextdotjs, SiJavascript, SiTypescript, SiTailwindcss,
-  SiSpring, SiPostgresql, 
+  SiSpring, SiPostgresql, SiSupabase, SiBurpsuite,
   SiDocker, SiGit, SiGithub, SiLinux,
   SiDotnet, SiGooglecloud, SiVercel, SiFigma, SiBlender, SiPostman
 } from "react-icons/si";
@@ -34,18 +34,18 @@ const PRATELEIRAS = [
     icons: [
       { Component: FaJava, name: "Java", color: "#ED8B00" },
       { Component: SiSpring, name: "Spring Boot", color: "#6DB33F" },
-      { Component: SiDotnet, name: ".NET", color: "#512BD4" },
+      { Component: SiSupabase, name: "Supabase", color: "#3ECF8E" },
       { Component: SiPostgresql, name: "PostgreSQL", color: "#4169E1" },
+      { Component: SiDotnet, name: ".NET", color: "#512BD4" },
       { Component: FaFileExcel, name: "Excel", color: "#217346" },
       { Component: FaChartBar, name: "Power BI", color: "#F2C811" },
-      { Component: FaWindows, name: "VBA", color: "#005A9E" },
     ]
   },
   {
     nome: "Cloud & DevOps",
     icons: [
       { Component: FaAws, name: "AWS", color: "#FF9900" },
-      { Component: SiGooglecloud, name: "Google Cloud", color: "#4285F4" },
+      { Component: SiBurpsuite, name: "Burp Suite", color: "#FF6600" },
       { Component: SiDocker, name: "Docker", color: "#2496ED" },
       { Component: SiVercel, name: "Vercel", color: "#FFFFFF" },
       { Component: SiPostman, name: "Postman", color: "#FF6C37" },

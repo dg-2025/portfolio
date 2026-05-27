@@ -249,6 +249,13 @@
     }
 }
 
+@media (max-width: 480px) {
+    .cardImagem {
+        aspect-ratio: 3 / 3;
+        height: auto; 
+    }
+}
+
 .cardDesc {
     color: #9ca3af;
     line-height: 1.375;
@@ -356,4 +363,29 @@
     border-color: #ffffff;
     color: #ffffff;
     background-color: rgba(255, 255, 255, 0.05);
+}
+
+/* Estilo do Card em Destaque */
+.cardDestaque .bordaPrincipal {
+    border-color: rgba(112, 66, 248, 0.8) !important; /* Muda a borda mobile para Roxo Neon */
+}
+
+@media (min-width: 768px) {
+    .cardDestaque .bordaPrincipal {
+        border: 2px solid #7042f8 !important;
+        box-shadow: 0 0 12px #7042f8, inset 0 0 15px rgba(112, 66, 248, 0.5) !important;
+    }
+    
+    .cardDestaque .glowExterno {
+        box-shadow: 0 0 40px rgba(112, 66, 248, 0.25) !important;
+    }
+}
+
+/* Pequeno ícone de estrela discreto ao lado do título */
+.badgeDestaque {
+    color: #00d2ff;
+    font-size: 0.85em;
+    margin-left: 0.25rem;
+    text-shadow: 0 0 8px #00d2ff;
+    display: inline-block;
 }

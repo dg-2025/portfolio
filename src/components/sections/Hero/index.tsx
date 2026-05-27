@@ -4,7 +4,7 @@ import React, { useEffect, useRef, memo } from "react";
 import Image from "next/image";
 import anime from "animejs";
 import { FaReact, FaJs, FaHtml5, FaCss3, FaNodeJs, FaAws, FaJava } from "react-icons/fa";
-import { SiNextdotjs, SiTailwindcss, SiTypescript } from "react-icons/si";
+import { SiNextdotjs, SiTailwindcss, SiTypescript, SiSupabase } from "react-icons/si";
 import styles from "./style.module.css";
 import HeroEffects from '@/components/effects/HeroEffects';
 
@@ -131,7 +131,7 @@ const Hero = () => {
                 muted
                 loop
                 playsInline
-                preload="auto" /* Trocamos de "none" para "auto" */
+                preload="auto"
                 className={styles.videoFundo}
             >
                 <source src="/videos/blackhole.webm" type="video/webm" />
@@ -140,26 +140,26 @@ const Hero = () => {
             <div className={styles.conteudoHeroBody}>
                 <div className={`${styles.badgeContainer} badge-container hero-anim-item`} style={{ willChange: 'transform, opacity' }}>
                     <div className={styles.badgeGlass}>
-                        <span className={styles.badgeText}>DANIEL GOMES</span>
+                        <span className={styles.badgeText}>FULL STACK DEVELOPER</span>
                     </div>
                 </div>
 
                 <div className={`${styles.tituloPrincipal} titulo-principal hero-anim-item`} style={{ willChange: 'transform, opacity' }}>
                     <span>
-                        Desenvolvedor<br />
+                        Daniel Gomes<br />
                         <span className={styles.tituloDestaque}>
-                            <span className={`${styles.gradienteMetalico} gradiente-metalico`}>Full Stack</span>
+                            <span className={`${styles.gradienteMetalico} gradiente-metalico`}>Solution Engineer</span>
                         </span>
                     </span>
                 </div>
 
                 <p className={`${styles.subtitulo} subtitulo hero-anim-item`} style={{ willChange: 'transform, opacity' }}>
-                    Transformo ideias em aplicações escaláveis, unindo a robustez do <span className={styles.textoDestaque}>Java (Spring Boot)</span> com a interatividade do <span className={styles.textoDestaque}>React</span> e a infraestrutura da <span className={styles.textoDestaque}>AWS</span>.
+                    Especialista em arquitetar aplicações modernas com <span className={styles.textoDestaque}>Next.js</span> e <span className={styles.textoDestaque}>Supabase</span>, implementando fluxos financeiros complexos como <span className={styles.textoDestaque}>integração automatizada de APIs de Pix</span>, webhooks em tempo real e microsserviços corporativos com Java e AWS.
                 </p>
 
                 <div className={styles.containerBotoes}>
                     <a href="#projetos" className={`${styles.botaoAnimado} ${styles.botaoGlow} botao-animado hero-anim-item`} style={{ willChange: 'transform, opacity' }} onMouseEnter={(e) => handleButtonHover(e, 1.05)} onMouseLeave={(e) => handleButtonHover(e, 1)}>
-                        <span className={styles.botaoTexto}>Explorar Projetos</span>
+                        <span className={styles.botaoTexto}>Ver Portfólio</span>
                         <span className={styles.botaoIcone}>→</span>
                     </a>
                     <a href="https://www.linkedin.com/in/daniel-gomes-fullstack/" target="_blank" rel="noopener noreferrer" className={`${styles.botaoAnimado} ${styles.botaoGlass} botao-animado hero-anim-item`} style={{ willChange: 'transform, opacity' }} onMouseEnter={(e) => handleButtonHover(e, 1.05)} onMouseLeave={(e) => handleButtonHover(e, 1)}>
@@ -202,7 +202,7 @@ const Hero = () => {
                     <div className={`${styles.iconeMobile} ${styles.neonBlueDark} ${styles.icTs} icone-mobile ic-ts`}><SiTypescript /></div>
                     <div className={`${styles.iconeMobile} ${styles.neonOrange} ${styles.icJava} icone-mobile ic-java`}><FaJava /></div>
                     <div className={`${styles.iconeMobile} ${styles.neonGold} ${styles.icAws} icone-mobile ic-aws`}><FaAws /></div>
-                    <div className={`${styles.iconeMobile} ${styles.neonGreen} ${styles.icNode} icone-mobile ic-node`}><FaNodeJs /></div>
+                    <div className={`${styles.iconeMobile} ${styles.neonGreen} ${styles.icNode} icone-mobile ic-node`}><SiSupabase /></div>
                     <div className={`${styles.iconeMobile} ${styles.neonCyan} ${styles.icTailwind} icone-mobile ic-tailwind`}><SiTailwindcss /></div>
                 </div>
             </div>

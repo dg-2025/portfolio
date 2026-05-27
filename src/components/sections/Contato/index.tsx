@@ -33,8 +33,8 @@ const Contato = () => {
     },
     {
       nome: "Email",
-      valor: "danielgomes5039@gmail.com",
-      link: "mailto:danielgomes5039@gmail.com",
+      valor: "dg.contato.br@gmail.com",
+      link: "mailto:dg.contato.br@gmail.com",
       icon: <MdEmail size={24} />,
       cor: "#ea4335"
     }
