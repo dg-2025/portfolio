@@ -14,7 +14,6 @@
 
 html {
     scroll-behavior: smooth;
-    /* Necessário para o Scroll Snap funcionar no container pai */
     height: 100%;
     overflow-y: scroll;
 }
@@ -24,8 +23,15 @@ body {
     color: #ffffff;
     min-height: 100vh;
     overflow-x: hidden;
-    /* Configuração do Snap no Body ou Main */
     scroll-snap-type: y proximity;
+}
+
+/* ============================================
+   PADDING LATERAL GLOBAL DE 10px
+   ============================================ */
+.padding-global {
+    padding-left: 10px !important;
+    padding-right: 10px !important;
 }
 
 /* Força aceleração em elementos que movem muito */
@@ -50,7 +56,7 @@ body {
 }
 
 /* A classe .secao-snap é a âncora do site inteiro, mantida global.
-*/
+   Removido qualquer padding interno fixo para ser controlado pelos componentes */
 .secao-snap {
     scroll-snap-align: start;
     scroll-margin-top: 0px; 

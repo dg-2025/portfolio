@@ -9,11 +9,8 @@ import Contato from "@/components/sections/Contato";
 export default function PaginaInicial() {
     return (
         <main style={{ height: '100%', width: '100%' }}>
-            {/* MUDANÇA CRÍTICA: Removido espaçamentos. 
-                Para o Scroll Snap funcionar, não pode haver espaço vazio entre os blocos.
-                O padding interno de cada componente cuidará do visual.
-            */}
-            <div style={{ display: 'flex', flexDirection: 'column' }}>
+            {/* Padding global de 10px aplicado via classe */}
+            <div className="padding-global" style={{ display: 'flex', flexDirection: 'column' }}>
                 <Hero />
                 <Sobre />
                 <Tecnologias />
