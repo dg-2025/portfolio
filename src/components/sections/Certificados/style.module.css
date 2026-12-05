@@ -31,7 +31,7 @@
     font-weight: var(--peso-medio);
     letter-spacing: var(--espaco-letra-rotulo);
     text-transform: uppercase;
-    color: var(--cor-destaque-2);
+    color: var(--cor-destaque-claro);
     margin-bottom: var(--espaco-3);
 }
 
@@ -110,6 +110,27 @@
 .verificar:focus-visible {
     outline: 2px solid var(--cor-destaque-2);
     outline-offset: 3px;
+}
+
+/* E-04 · celular: 2 por linha (padrão compacto do Guia), ano em cima do nome */
+@media (max-width: 767px) {
+    .conteudo { padding: 0 6px; gap: var(--espaco-5); }
+    .cabeca { padding: 0 var(--espaco-2); }
+    .texto { display: none; }
+    .lista { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--espaco-2); border-top: 0; }
+    .item {
+        grid-template-columns: 1fr;
+        gap: var(--espaco-1);
+        align-content: start;
+        padding: var(--espaco-3);
+        border: 1px solid var(--cor-borda);
+        border-radius: 10px;
+        background: var(--cor-fundo-2);
+    }
+    .ano { font-size: 12px; }
+    .nome strong { font-size: 14px; }
+    .nome span { font-size: 12px; }
+    .verificar { padding: var(--espaco-1) 0; min-height: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -64,7 +64,7 @@
 }
 
 .textoGradiente {
-    background: linear-gradient(to right, #b49bff, #7042f8);
+    background: var(--gradiente-destaque);
     background-clip: text;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -228,7 +228,7 @@
     color: transparent;
     background-clip: text;
     -webkit-background-clip: text;
-    background-image: linear-gradient(to right, #c084fc, #22d3ee); 
+    background-image: var(--gradiente-destaque); 
 }
 @media (min-width: 768px) { .statNumero { font-size: 1.25rem; } }
 
@@ -295,6 +295,27 @@
     line-height: 1.625;
 }
 @media (min-width: 768px) { .cardDesc { font-size: 0.875rem; } }
+
+.tituloCurto { display: none; }
+
+/* E-04 · celular: foto ao lado da bio curta, sem a coluna de selos (texto de 8 px),
+   os 3 cards viram 3 blocos lado a lado só com ícone e título */
+@media (max-width: 767px) {
+    .containerSobre { padding-left: 6px; padding-right: 6px; }
+    .conteudoSobre { gap: var(--espaco-4); }
+    .containerFotoPerfil { margin-bottom: 0; }
+    .wrapperFoto { width: 7.5rem; height: 7.5rem; }
+    .areaBioMista { padding: 0 var(--espaco-2); }
+    .textoMobile { font-size: var(--texto-base); text-align: center; }
+    .colunaBadges { display: none; }
+    .cardsContainer { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--espaco-2); }
+    .cardSkill { padding: var(--espaco-3) var(--espaco-2); border-radius: 10px; box-shadow: none; }
+    .cardHeader { flex-direction: column; gap: var(--espaco-2); margin-bottom: 0; text-align: center; }
+    .cardTitulo { margin-left: 0; font-size: 14px; line-height: 1.25; }
+    .tituloLongo { display: none; }
+    .tituloCurto { display: inline; }
+    .cardDesc { display: none; }
+}
 
 /* Helpers Tipagem React Icons */
 .iconSpring { color: #6DB33F; }

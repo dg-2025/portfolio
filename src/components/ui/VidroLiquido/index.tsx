@@ -294,6 +294,7 @@ export default function VidroLiquido({
     return (
       <div
         ref={botaoRef}
+        data-vidro=""
         className={`${styles.vidro} ${styles.moldura} ${className}`}
         style={style}
         onPointerEnter={aoEntrar}
@@ -310,6 +311,7 @@ export default function VidroLiquido({
     <button
       ref={botaoRef}
       type={type}
+      data-vidro=""
       className={`${styles.vidro} ${className}`}
       style={style}
       onPointerEnter={aoEntrar}

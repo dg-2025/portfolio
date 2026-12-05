@@ -10,16 +10,19 @@ import styles from "./style.module.css";
 const CARDS = [
     {
         titulo: "Agentes de IA que trabalham",
+        curto: "Agentes de IA",
         desc: "Agentes com ferramentas, memória e regras que executam tarefas reais: atendem no WhatsApp, fecham pedidos, publicam conteúdo e pegam tarefas da fila sozinhos. Não é só um chat: é um funcionário.",
         icone: <SiClaude size={28} style={{ color: "#D97757" }} />,
     },
     {
         titulo: "Sistemas de ponta a ponta",
+        curto: "Sistemas",
         desc: "O sistema inteiro da operação: CRM, financeiro, tarefas, painel do cliente, integrações com Meta, Google e pagamentos. Next.js, Supabase com RLS e Go quando o motor precisa aguentar carga.",
         icone: <SiNextdotjs size={28} className={styles.iconWhite} />,
     },
     {
         titulo: "Sites que trazem cliente",
+        curto: "Sites",
         desc: "Landing pages e blogs com SEO, rápidos e com identidade própria, ligados ao painel para o cliente publicar sozinho e receber os contatos na hora.",
         icone: <HiOutlineSparkles size={28} style={{ color: "#8ec5fc" }} />,
     },
@@ -90,11 +93,7 @@ const Sobre = () => {
                         <div className={styles.colunaTexto}>
                             {/* VERSÃO MOBILE */}
                             <p className={styles.textoMobile}>
-                                Olá! Sou o <strong>Daniel Gomes</strong>, engenheiro de software.
-                                <br /><br />
-                                Construo a tecnologia de uma empresa de ponta a ponta: o <strong>site</strong> que traz o cliente, o <strong>sistema</strong> que organiza a operação e os <strong>agentes de IA</strong> que fazem o trabalho repetitivo.
-                                <br /><br />
-                                Sou o desenvolvedor da <strong>GV5 Assessoria</strong> e criei o <strong>Zap CRUD</strong>, atendimento com IA no WhatsApp em produção.
+                                Construo o <strong>site</strong>, o <strong>sistema</strong> e os <strong>agentes de IA</strong> de uma empresa. Desenvolvedor da <strong>GV5 Assessoria</strong> e criador do <strong>Zap CRUD</strong>.
                             </p>
 
                             {/* VERSÃO DESKTOP */}
@@ -136,7 +135,10 @@ const Sobre = () => {
                                     <div className={styles.cardIconWrapper}>
                                         {card.icone}
                                     </div>
-                                    <h3 className={styles.cardTitulo}>{card.titulo}</h3>
+                                    <h3 className={styles.cardTitulo}>
+                                        <span className={styles.tituloLongo}>{card.titulo}</span>
+                                        <span className={styles.tituloCurto}>{card.curto}</span>
+                                    </h3>
                                 </div>
                                 <p className={styles.cardDesc}>{card.desc}</p>
                             </div>

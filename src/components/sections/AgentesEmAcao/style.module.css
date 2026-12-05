@@ -24,7 +24,7 @@
 }
 
 .textoGradiente {
-    background: linear-gradient(to right, #ffb36b, #b49bff);
+    background: var(--gradiente-destaque);
     background-clip: text;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -76,7 +76,7 @@
     font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.4rem);
     font-weight: var(--peso-titulo);
     line-height: 1;
-    background-image: linear-gradient(to right, #ffb36b, #c084fc 55%, #22d3ee);
+    background-image: var(--gradiente-destaque);
     background-clip: text;
     -webkit-background-clip: text;
     color: transparent;
@@ -254,11 +254,11 @@
     align-self: center;
     font-family: var(--fonte-mono);
     font-size: 10.5px;
-    color: #ffb36b;
+    color: var(--cor-destaque-claro);
     padding: 2px 8px;
     border-radius: var(--raio-total);
-    border: 1px dashed rgba(255, 179, 107, 0.45);
-    background: rgba(255, 179, 107, 0.06);
+    border: 1px dashed rgba(180, 155, 255, 0.45);
+    background: rgba(180, 155, 255, 0.06);
     animation: entrar var(--duracao-media) var(--curva-entrada);
 }
 
@@ -449,6 +449,24 @@
 
 .publicado { color: var(--cor-texto) !important; }
 .final { color: var(--cor-sucesso) !important; font-weight: var(--peso-medio); }
+
+/* E-04 · celular: margem de 6 px, números 2 por linha sem o detalhe, demos mais baixas */
+@media (max-width: 767px) {
+    .conteudo { padding: 0 6px; }
+    .barra { margin-bottom: var(--espaco-3); }
+    .subtitulo { font-size: var(--texto-base); margin-bottom: var(--espaco-5); padding: 0 var(--espaco-2); }
+    .numeros { gap: var(--espaco-2); margin-bottom: var(--espaco-5); }
+    .numero { padding: var(--espaco-3); border-radius: 10px; }
+    .numeroRotulo { font-size: 14px; line-height: 1.3; }
+    .numeroDetalhe { display: none; }
+    .demos { gap: var(--espaco-3); }
+    .demoCabeca { padding: var(--espaco-4) var(--espaco-3) var(--espaco-3); }
+    .demoCabeca p { display: none; }
+    .palcoZap, .palcoClaude { padding: 0 var(--espaco-3) var(--espaco-3); gap: var(--espaco-3); }
+    .celular { height: 300px; }
+    .registro { min-height: 170px; }
+    .demoRodape { padding: var(--espaco-2) var(--espaco-3); font-size: 12px; }
+}
 
 @media (prefers-reduced-motion: reduce) {
     .balao, .ferramenta, .tarefa, .registroLista li { animation: none; }

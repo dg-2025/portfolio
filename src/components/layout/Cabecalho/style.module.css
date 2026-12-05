@@ -122,7 +122,7 @@
     left: 0;
     width: 0;
     height: 2px;
-    background: linear-gradient(to right, #7042f8, #ff1cf7);
+    background: var(--gradiente-destaque);
     transition: all 0.3s ease;
 }
 
@@ -244,7 +244,7 @@
 .linkMobile:active, 
 .linkMobile:hover {
     color: transparent;
-    background-image: linear-gradient(to right, #c084fc, #db2777); /* from-purple-400 to-pink-600 */
+    background-image: var(--gradiente-destaque); /* from-purple-400 to-pink-600 */
     background-clip: text;
     -webkit-background-clip: text;
     transform: scale(1.05);

@@ -325,6 +325,12 @@
     letter-spacing: 0.02em;
 }
 
+/* E-04 · celular: os dois botões lado a lado, na zona do polegar */
+@media (max-width: 767px) {
+    .containerBotoes { flex-direction: row; gap: var(--espaco-2); margin-top: var(--espaco-5); }
+    .containerBotoes .botaoVidro { min-width: 0; flex: 1; font-size: 14px; padding-inline: var(--espaco-3); white-space: nowrap; }
+}
+
 .scrollIndicator {
     position: absolute;
     bottom: 1.5rem; 

@@ -41,7 +41,7 @@
 }
 
 .destaqueTech {
-    background: linear-gradient(to right, #b2a8fd, #866ee7);
+    background: var(--gradiente-destaque);
     background-clip: text;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -216,4 +216,11 @@
         transparent 100%
     );
     box-shadow: 0 0 15px rgba(112, 66, 248, 0.6);
+}
+/* E-04 · celular: estante compacta (era quase uma tela inteira só de ícones) */
+@media (max-width: 767px) {
+    .conteudoTech { gap: var(--espaco-5); padding-left: 6px; padding-right: 6px; }
+    .tituloTech { font-size: 1.75rem; line-height: 1.2; margin-bottom: 0; }
+    .estanteContainer { gap: var(--espaco-5); }
+    .iconsRow { gap: 1.25rem; padding-bottom: var(--espaco-2); }
 }

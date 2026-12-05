@@ -2,10 +2,13 @@
 
 import { useEffect } from 'react';
 import anime from 'animejs';
+import { aparelhoLeve } from '@/hooks/useAparelhoLeve';
 
 const TransitionEffects = () => {
   useEffect(() => {
-    
+    // E-04: no celular/aparelho fraco, sem a onda de entrada nem os pontinhos da lateral
+    if (aparelhoLeve()) return;
+
     const setupActiveSectionIndicator = () => {
       const sections = document.querySelectorAll('.secao-snap');
       if (sections.length === 0) return null;

@@ -10,12 +10,12 @@ interface Estrela {
   style: React.CSSProperties;
 }
 
-const EstrelasCadentes = () => {
+const EstrelasCadentes = ({ quantidade = 20 }: { quantidade?: number }) => {
   const [estrelas, setEstrelas] = useState<Estrela[]>([]);
 
   useEffect(() => {
     const gerarEstrelas = () => {
-      const novasEstrelas = Array.from({ length: 20 }).map((_, i) => {
+      const novasEstrelas = Array.from({ length: quantidade }).map((_, i) => {
         return {
           id: i,
           angulo: Math.random() * 360,
@@ -30,7 +30,7 @@ const EstrelasCadentes = () => {
     };
 
     gerarEstrelas();
-  }, []);
+  }, [quantidade]);
 
   return (
     <div className={styles.containerEstrelasCadentes}>

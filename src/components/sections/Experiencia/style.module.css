@@ -25,7 +25,7 @@
 }
 
 .textoGradiente {
-    background: linear-gradient(to right, #b49bff, var(--cor-destaque));
+    background: var(--gradiente-destaque);
     background-clip: text;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -120,7 +120,7 @@
     font-size: var(--texto-pequeno);
     letter-spacing: var(--espaco-letra-rotulo);
     text-transform: uppercase;
-    color: var(--cor-destaque-2);
+    color: var(--cor-destaque-claro);
     margin-bottom: var(--espaco-2);
 }
 
@@ -133,7 +133,7 @@
 
 .lugar {
     font-size: var(--texto-base);
-    color: #b49bff;
+    color: var(--cor-destaque-claro);
     font-weight: var(--peso-medio);
     margin-top: var(--espaco-1);
 }
@@ -178,7 +178,7 @@
 
 .numero strong {
     font-size: var(--texto-grande);
-    background-image: linear-gradient(to right, #c084fc, #22d3ee);
+    background-image: var(--gradiente-destaque);
     background-clip: text;
     -webkit-background-clip: text;
     color: transparent;
@@ -187,6 +187,23 @@
 .numero span {
     font-size: var(--texto-pequeno);
     color: var(--cor-texto-3);
+}
+
+/* E-04 · celular: menos texto (as listas de feitos ficam no computador e nas páginas
+   de projeto), margem de 6 px e números lado a lado */
+@media (max-width: 767px) {
+    .conteudo { padding: 0 6px; }
+    .barra { margin-bottom: var(--espaco-5); }
+    .linha { padding-left: var(--espaco-5); gap: var(--espaco-3); }
+    .ponto { left: calc(var(--espaco-5) * -1 + 1px); top: var(--espaco-4); }
+    .card { padding: var(--espaco-4); }
+    .cabeca { margin-bottom: var(--espaco-2); }
+    .periodo { font-size: 12px; margin-bottom: var(--espaco-1); }
+    .resumo { font-size: 14px; line-height: 1.45; }
+    .feitos { display: none; }
+    .numeros { gap: var(--espaco-2); margin-top: var(--espaco-3); flex-wrap: nowrap; }
+    .numero { flex: 1; flex-direction: column; align-items: flex-start; gap: 0; padding: var(--espaco-2) var(--espaco-3); border-radius: 10px; }
+    .numero span { font-size: 12px; line-height: 1.3; }
 }
 
 @media (prefers-reduced-motion: reduce) {

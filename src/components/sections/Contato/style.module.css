@@ -42,7 +42,7 @@
 }
 
 .destaqueContato {
-    background-image: linear-gradient(to right, #c084fc, #db2777); 
+    background-image: var(--gradiente-destaque); 
     background-clip: text;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -136,6 +136,18 @@
 
 @media (min-width: 768px) {
     .valorContato { font-size: 1rem; }
+}
+
+/* E-04 · celular: os 4 contatos 2 por linha, só ícone e nome (o endereço longo cortava) */
+@media (max-width: 767px) {
+    .conteudoContato { padding-left: 6px; padding-right: 6px; gap: var(--espaco-6); }
+    .gridContato { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--espaco-2); }
+    .cardContato { flex-direction: column; justify-content: center; gap: var(--espaco-2); padding: var(--espaco-4) var(--espaco-2); min-height: 96px; border-radius: 12px; }
+    .iconCircle { width: 2.75rem; height: 2.75rem; }
+    .infoContato { align-items: center; }
+    .labelContato { font-size: 14px; color: var(--cor-texto); text-transform: none; letter-spacing: 0; margin: 0; }
+    .valorContato { display: none; }
+    .footerBottom { margin-top: 0; padding-top: var(--espaco-5); }
 }
 
 .footerBottom {

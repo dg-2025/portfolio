@@ -1,10 +1,25 @@
-/* Tradução literal de "fixed inset-0 bg-black -z-50" */
 .loadingFallback {
     position: fixed;
-    top: 0;
-    right: 0;
-    bottom: 0;
-    left: 0;
+    inset: 0;
     background-color: #000000;
     z-index: -50;
+}
+
+/* Modo leve (E-04): céu parado desenhado só com gradientes, custo quase zero na rolagem */
+.ceuLeve {
+    position: fixed;
+    inset: 0;
+    z-index: -50;
+    pointer-events: none;
+    background-color: #000;
+    background-image:
+        radial-gradient(1px 1px at 12% 18%, rgba(255, 255, 255, 0.8), transparent 50%),
+        radial-gradient(1px 1px at 72% 9%, rgba(255, 255, 255, 0.6), transparent 50%),
+        radial-gradient(1px 1px at 33% 64%, rgba(255, 255, 255, 0.7), transparent 50%),
+        radial-gradient(1px 1px at 86% 42%, rgba(255, 255, 255, 0.5), transparent 50%),
+        radial-gradient(1px 1px at 54% 83%, rgba(255, 255, 255, 0.6), transparent 50%),
+        radial-gradient(1px 1px at 8% 92%, rgba(255, 255, 255, 0.5), transparent 50%),
+        radial-gradient(1.5px 1.5px at 44% 31%, rgba(180, 155, 255, 0.8), transparent 50%),
+        radial-gradient(1.5px 1.5px at 91% 77%, rgba(142, 197, 252, 0.7), transparent 50%);
+    background-size: 220px 220px, 260px 260px, 180px 180px, 300px 300px, 240px 240px, 200px 200px, 340px 340px, 280px 280px;
 }

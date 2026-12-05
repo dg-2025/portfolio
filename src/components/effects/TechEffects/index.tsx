@@ -2,9 +2,12 @@
 
 import { useEffect } from 'react';
 import anime from 'animejs';
+import { aparelhoLeve } from '@/hooks/useAparelhoLeve';
 
 const TechEffects = () => {
   useEffect(() => {
+    // E-04: linhas e energia entre os ícones ficam só no computador
+    if (aparelhoLeve()) return;
     let resizeTimeout: NodeJS.Timeout;
 
     const createConnections = () => {

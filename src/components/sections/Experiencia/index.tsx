@@ -29,7 +29,7 @@ const ITENS: Item[] = [
         ],
         numeros: [
             { valor: "443", rotulo: "commits no sistema" },
-            { valor: "12", rotulo: "artigos publicados pelo agente em 14 min" },
+            { valor: "12", rotulo: "artigos do agente em 14 min" },
         ],
         atual: true,
     },

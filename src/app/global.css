@@ -58,7 +58,7 @@
   --margem-lateral: 5px;
   --largura-max: 1200px;
   --largura-texto: 68ch;
-  --espacamento-secao: clamp(40px, 6vw, 96px);
+  --espacamento-secao: clamp(32px, 6vw, 96px);
   --altura-cabecalho: 65px;
   --alvo-toque: 44px;
 
@@ -92,6 +92,23 @@
 
 @media (min-width: 768px) {
   :root { --margem-lateral: 1.5rem; }
+}
+
+/* E-04: uma cor de destaque só no site inteiro (roxo do buraco negro) */
+:root {
+  --gradiente-destaque: linear-gradient(to right, #b49bff, #7042f8);
+  --cor-destaque-claro: #b49bff;
+}
+
+/* E-04: celular e aparelho fraco. Desfoque de fundo é o que mais pesa na rolagem do celular:
+   sai dos cards (o fundo é preto, quase não aparecia). O vidro líquido dos botões fica. */
+@media (max-width: 767px) {
+  section *:not([data-vidro]),
+  footer *:not([data-vidro]),
+  nav *:not([data-vidro]) {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
 }
 
 /* RESET BÁSICO E OTIMIZAÇÃO GLOBAL DE HARDWARE */
@@ -157,6 +174,14 @@ body {
     flex-direction: column;
     justify-content: center;
     position: relative;
+}
+
+/* E-04 · celular: seção do tamanho do conteúdo (a tela cheia abria buracos pretos) e sem encaixe na rolagem.
+   A margem lateral fica com cada seção (6 px, padrão compacto do Guia). */
+@media (max-width: 767px) {
+    body { scroll-snap-type: none; }
+    .secao-snap { min-height: 0; justify-content: flex-start; }
+    .padding-global { padding-left: 0 !important; padding-right: 0 !important; }
 }
 
 .fonte-cursiva {

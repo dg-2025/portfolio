@@ -2,8 +2,8 @@
 
 | Campo | Valor |
 |---|---|
-| **Versão do documento** | 1.0 |
-| **Data** | 04/12/2026 |
+| **Versão do documento** | 2.2 |
+| **Data** | 05/12/2026 |
 | **Autor(es)** | Claude Code, a pedido do Daniel |
 | **Status** | Em revisão |
 | **Aprovado por** | A confirmar (Daniel) |
@@ -24,6 +24,7 @@
 | 1.9 | 05/12/2026 | Claude Code | Revisão final da E-01: entre 768 e 1024 px o menu de 6 links quebrava "Na prática" em duas linhas e encostava no logo. O hambúrguer passa a valer até 1024 px; entre 1024 e 1280 px o menu fica mais compacto e os links não quebram (RF-04). Testado: tsc, build, CT-002 a 800 px e 1024 px. SQL: nenhum. |
 | 2.0 | 05/12/2026 | Claude Code | E-02/S10 a S12: projetos viram vitrine (4 grandes com print em janela de navegador, números e "Ver como funciona"; grade "Mais projetos" com filtro), cada um com página própria em `/projetos/[slug]` (problema, o que foi construído, como funciona, animação no Zap CRUD e no GV5 Insight, stack, WhatsApp com mensagem citando o projeto, "Copiar link", Open Graph próprio). `/na-pratica` com "Agentes em ação" sozinha. Projetos num arquivo só (`src/conteudo/projetos.ts`); animações em `AgentesEmAcao/Demos.tsx`; links do menu agora `/#secao` para funcionar fora da home. `sitemap.xml` e `robots.txt` (resolve o A-01). Certificados refeitos em lista tipo currículo (D-10). Saiu o card que expandia e a borda elétrica (D-11). Testado: tsc, build (22 páginas estáticas), CT-121, CT-200 a CT-204 a 1440 px e 390 px. SQL: nenhum. |
 | 2.1 | 05/12/2026 | Claude Code | E-03/S13: levantamento de tudo que está no ar (GitHub dg-2025 e gv5-assessoria, Vercel da GV5, pastas do computador; a Vercel pessoal não estava logada). Saíram as imagens geradas por IA e os projetos fora do ar (D-12, D-13). Entraram Direcionado, Animaqui, Estúdio DG e 6 sites feitos na GV5 (D-14), todos com print real; Torda e Estúdio DG com print da janela do app. Logos oficiais em `public/logos/` (D-15). Filtro "Produtos"; celular com um card por linha e botões sem quebrar. Testado: tsc, build (23 páginas), CT-200, CT-201 a 1440 px e 390 px. SQL: nenhum. |
+| 2.2 | 05/12/2026 | Claude Code | E-04/S14: celular refeito no padrão compacto do Guia e do Animaqui (D-16 a D-19). Modo leve para celular e aparelho fraco (`useAparelhoLeve`): sem fundo 3D (céu em CSS no lugar), 6 estrelas cadentes em vez de 20, sem as animações de entrada/rolagem e sem as linhas da Stack; sem desfoque de fundo nos cards. 2 por linha em Mais projetos, Certificados, Contato e Sobre (3 ícones); textos longos escondidos no celular; botões do Hero lado a lado; seções sem altura de tela cheia (`.secao-snap`) e sem encaixe na rolagem. Uma cor de destaque só (`--gradiente-destaque` e `--cor-destaque-claro`); saíram rosa, ciano e o lilás antigo. Página no celular de 17.133 px para 8.634 px. Testado: tsc, build (23 páginas), CT-006, CT-007, CT-200 a 360 px e 1440 px. SQL: nenhum. |
 
 ---
 
@@ -187,6 +188,21 @@ O Daniel pediu: tirar as imagens geradas por IA, usar print do projeto de verdad
 |---|---|---|---|
 | S13 | Levantamento, prints reais, logos, `projetos.ts` refeito, filtro "Produtos", celular com um card por linha | CT-200, CT-201, CT-005 | concluída |
 
+#### E-04 — Celular leve, pouco texto, uma cor só (pedida e concluída em 05/12/2026)
+
+O Daniel disse que o celular não ficou bom: pesado em aparelho fraco, muito texto, cores que mudavam de uma seção para outra, e que eram 2 cards por linha (padrão do Guia, que o Animaqui segue: CSS do celular primeiro).
+
+| ID | Decisão | Bloqueia |
+|---|---|---|
+| D-16 | No celular, 2 por linha (Guia `ui/fundamentos/usabilidade.md`), com 6 px de margem lateral. Substitui o "um card por linha" da E-03. | — |
+| D-17 | Modo leve: largura < 768 px, até 4 núcleos, até 4 GB, economia de dados ou "reduzir movimento". Nesse modo não carrega o fundo 3D (three.js) nem as animações de rolagem e da Stack. | — |
+| D-18 | No celular só fica o essencial: nome, print e número. Descrições, selos, stack e textos de apoio só no computador. | — |
+| D-19 | Uma cor de destaque: roxo `#7042f8` com o lilás `#b49bff` (gradiente `--gradiente-destaque`). | — |
+
+| Sprint | Entrega | Testes | Status |
+|---|---|---|---|
+| S14 | `useAparelhoLeve`, céu em CSS, 2 por linha, textos cortados no celular, cor única, seções sem tela cheia | CT-006, CT-007, CT-200 | concluída |
+
 #### Ideias soltas (ainda sem conversa)
 
 | Ideia | Informado por | Data |
@@ -297,6 +313,8 @@ Nenhum. O site é só front-end estático.
 | RNF-06 | Usabilidade | Com "reduzir movimento" no sistema: sem estrelas cadentes, fundo 3D parado e espiral parada | `EstrelasCadentes/style.module.css`, `FundoEstelar/index.tsx`, `EspiralAcrecao/index.tsx` | Média |
 | RNF-07 | Eficiência | Espiral só anima com a seção visível (IntersectionObserver) | `EspiralAcrecao/index.tsx` | Média |
 | RNF-08 | Eficiência | Animações da seção "Agentes em ação" só andam com a seção visível; com "reduzir movimento" mostram direto o estado final | `AgentesEmAcao/index.tsx` (`usePassos`) | Média |
+| RNF-09 | Eficiência | Modo leve no celular e em aparelho fraco: sem three.js, sem animejs de rolagem, 6 estrelas cadentes, sem `backdrop-filter` nos cards | `src/hooks/useAparelhoLeve.ts`, `BackgroundWrapper/index.tsx`, `global.css` | Alta |
+| RNF-10 | Usabilidade | Celular: 2 por linha, margem de 6 px, texto ≥ 14 px, alvos ≥ 44 px | `@media (max-width: 767px)` no fim de cada `style.module.css` | Alta |
 | RNF-05 | Segurança | Links externos com `rel="noopener noreferrer"` | `src/components/sections/Projetos/index.tsx:179`, `:184` | Média |
 
 ### 4.2 Conformidade com a LGPD
@@ -368,6 +386,7 @@ Sem banco. Os dados são as constantes listadas na 6.1.
     /projetos/[slug]  página de cada projeto + BotaoCompartilhar
     /na-pratica   "Agentes em ação" sozinha
   /conteudo       projetos.ts (fonte única dos projetos)
+  /hooks          useAparelhoLeve (modo leve do celular)
   /components
     /layout       Cabecalho
     /sections     Hero, Sobre, Experiencia, AgentesEmAcao (+ Demos), Tecnologias, Projetos, Certificados, Contato
@@ -406,7 +425,9 @@ Sem banco. Os dados são as constantes listadas na 6.1.
 | CT-110 | RF-58 | Experiência | Rolar até a seção | GV5, Zap CRUD e FATEC na linha do tempo; ponto aceso nos atuais |
 | CT-120 | RF-55 | Tecnologias | Rolar até a seção | 4 prateleiras: IA & Agentes, Front-End & Desktop, Back-End & Dados, Cloud & DevOps |
 | CT-121 | RF-62 | Certificados | Rolar até a seção; clicar em "Verificar" | 8 linhas do mais novo ao mais antigo; "Verificar" abre o Credly |
-| CT-200 | RF-100, RF-101 | Vitrine | Rolar até Projetos; trocar o filtro | 4 projetos grandes com logo; a grade mostra só produtos, sistemas ou sites conforme o filtro; no celular, um card por linha; nenhuma imagem gerada por IA |
+| CT-200 | RF-100, RF-101 | Vitrine | Rolar até Projetos; trocar o filtro | 4 projetos grandes com logo; a grade mostra só produtos, sistemas ou sites conforme o filtro; no celular, 2 cards por linha só com print e nome; nenhuma imagem gerada por IA |
+| CT-006 | RNF-09 | Celular leve | Abrir `/` a 360 px | Céu em CSS (sem canvas 3D); rolagem sem travar |
+| CT-007 | RNF-10, D-19 | Celular compacto | Rolar a home a 360 px | Certificados e Contato 2 por linha; sem buraco preto entre seções; destaque sempre roxo/lilás |
 | CT-201 | RF-102 | Página do projeto | Abrir `/projetos/zap-crud` direto pelo link | Página completa com a animação rodando; título "Zap CRUD \| Daniel Gomes" |
 | CT-202 | RF-103 | Projeto sem link | Abrir `/projetos/torda` | Sem "Ver no ar" nem "Código"; "Copiar link" funciona |
 | CT-203 | RF-102 | Slug errado | Abrir `/projetos/nao-existe` | 404 |
