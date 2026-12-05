@@ -16,6 +16,7 @@
 | 1.1 | 04/12/2026 | Claude Code | E-01/S08: espiral de acreção com a stack atual no lugar da imagem Fibonacci (RF-56); estrelas cadentes em espiral e fundo Three.js puxado para o buraco negro (RF-06, RF-07); coluna de ícones do celular removida (D-07); "reduzir movimento" respeitado. Testado: tsc, build, CT-003, CT-104, CT-105 no navegador (1440 px e 390 px). SQL: nenhum. |
 | 1.2 | 04/12/2026 | Claude Code | E-01/S09: vidro líquido do Guia (`ui/efeitos/vidro-liquido.md`) nos 2 botões do Hero e no menu do computador (RF-08, RF-57), com a variante `elemento="div"` para o menu (links não podem ficar dentro de `<button>`); tokens do Guia no `global.css` com as cores do portfólio. Testado: tsc, build, CT-004, CT-106 a 1440 px. SQL: nenhum. |
 | 1.3 | 04/12/2026 | Claude Code | E-01/S01: Hero com o posicionamento novo (selo "Engenheiro de Software", título "Agentes de IA & Automação", frase D-02) e `metadata` com título, descrição, `metadataBase` e Open Graph (corrige parte do A-01 e o A-03 no Hero). Testado: tsc, CT-100 a 1440 px e 390 px. SQL: nenhum. |
+| 1.4 | 04/12/2026 | Claude Code | E-01/S02: Sobre com a bio nova (GV5, Zap CRUD, funcionário de IA, FATEC), selos "Zap CRUD / GV5 / Agentes" e os cards "Agentes de IA que trabalham", "Sistemas de ponta a ponta" e "Sites que trazem cliente" (resolve o A-03). Testado: tsc, CT-103 a 1440 px e 390 px. SQL: nenhum. |
 
 ---
 
@@ -121,7 +122,7 @@ Sem banco nem analytics no código: não há contagem de uso. Endereço publicad
 
 ### 2.8 Evoluções planejadas
 
-**Em andamento:** E-01, aprovada pelo Daniel em 04/12/2026 com autonomia total ("analisa tudo e dá o seu melhor"). Próxima: S02.
+**Em andamento:** E-01, aprovada pelo Daniel em 04/12/2026 com autonomia total ("analisa tudo e dá o seu melhor"). Próxima: S03.
 
 #### E-01 — Reposicionamento: engenheiro de software com foco em agentes de IA (aprovada em 04/12/2026)
 
@@ -143,7 +144,6 @@ Atualizar o portfólio para contar quem o Daniel é hoje: engenheiro de software
 
 | Sprint | Entrega | Depende de | Testes | Status |
 |---|---|---|---|---|
-| S02 | Sobre: bio nova (GV5, Zap CRUD, IA, FATEC) e 3 cards: Agentes de IA, Sistemas completos, Sites | S01 | CT-103 | pendente |
 | S03 | Seção nova Experiência: GV5 Assessoria (PJ, ago/2026 até hoje) e Zap CRUD (fundador, set/2026 até hoje) | S02 | CT-110 | pendente |
 | S04 | Projetos: Zap CRUD e GV5 Insight no topo com prints reais (D-04), mais o Torda e as automações; antigos abaixo (P-03) | S03, P-03 | CT-201, CT-202 | pendente |
 | S05 | Números reais em destaque (empresas atendidas, pedidos feitos pela IA, tarefas do funcionário Claude) | P-01 | CT-203 | pendente |
@@ -194,7 +194,7 @@ RF, RN e CT da E-01 entram nas seções 3, 5 e 7 quando cada sprint for feita.
 | RF-53 | A espiral do Hero segue o mouse (só acima de 768 px) | Média | `src/components/sections/Hero/index.tsx:36-48` | Implementado |
 | RF-57 | Botões do Hero ("Ver projetos" rola até `#projetos`; "LinkedIn" abre em nova aba) em vidro líquido | Alta | `src/components/sections/Hero/index.tsx`, `src/components/ui/VidroLiquido` | Implementado |
 | RF-56 | Espiral de acreção (só computador, >= 1024 px): espiral áurea girando, 12 ícones da stack atual caindo por ela até um núcleo e renascendo na borda; pausa fora da tela | Média | `src/components/effects/EspiralAcrecao/index.tsx` | Implementado |
-| RF-54 | Sobre com foto, bio em duas versões (celular e computador), 3 selos e 3 cards | Alta | `src/components/sections/Sobre/index.tsx:9-25`, `:85-140` | Implementado |
+| RF-54 | Sobre com foto, bio em duas versões (celular e computador), 3 selos (Zap CRUD, GV5, Agentes) e 3 cards (agentes de IA, sistemas, sites) | Alta | `src/components/sections/Sobre/index.tsx` | Implementado |
 | RF-55 | Tecnologias em 3 prateleiras de ícones | Alta | `src/components/sections/Tecnologias/index.tsx:19-55` | Implementado |
 | RF-100 | Lista "SaaS & Sistemas Completos" | Alta | `src/components/sections/Projetos/index.tsx:10-55` | Implementado |
 | RF-101 | Lista "Landing Pages & Institucionais" | Alta | `src/components/sections/Projetos/index.tsx:57-125` | Implementado |
@@ -423,7 +423,6 @@ Sem banco. Os dados são as constantes listadas na 6.1.
 |---|---|
 | A-01 | Não existem `robots` nem `sitemap` em `src/app` (Open Graph entrou na S01). |
 | A-02 | Tailwind 4 está instalado e ligado no PostCSS (`postcss.config.mjs:3`), mas os estilos são CSS Modules. |
-| A-03 | O Sobre ainda apresenta o foco Next.js + Supabase + Pix, diferente do posicionamento da E-01 (Hero e `metadata` corrigidos na S01). |
 | A-04 | `README.md` é o padrão do `create-next-app`. |
 | A-05 | O card "Portfólio Daniel Gomes" aponta para `portfolio-dg.vercel.app` (`Projetos/index.tsx:77-83`), que em 04/12/2026 abre o site de outra pessoa. O endereço certo é `daniel-gomes.vercel.app`. |
 

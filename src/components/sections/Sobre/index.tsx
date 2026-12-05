@@ -3,24 +3,25 @@
 import React, { useEffect, useRef, memo } from "react";
 import Image from "next/image"; 
 import anime from "animejs";
-import { SiSpring, SiNextdotjs, SiSupabase } from "react-icons/si";
+import { SiClaude, SiNextdotjs } from "react-icons/si";
+import { HiOutlineSparkles } from "react-icons/hi2";
 import styles from "./style.module.css";
 
 const CARDS = [
     {
-        titulo: "Next.js Architecture & UX",
-        desc: "Desenvolvimento de aplicações server-side completas focadas em performance, roteamento dinâmico otimizado, segurança de ponta e interfaces responsivas de altíssima conversão.",
-        icone: <SiNextdotjs size={28} className={styles.iconWhite} />, 
+        titulo: "Agentes de IA que trabalham",
+        desc: "Agentes com ferramentas, memória e regras que executam tarefas reais: atendem no WhatsApp, fecham pedidos, publicam conteúdo e pegam tarefas da fila sozinhos. Não é só um chat: é um funcionário.",
+        icone: <SiClaude size={28} style={{ color: "#D97757" }} />,
     },
     {
-        titulo: "BaaS & Serverless com Supabase",
-        desc: "Domínio na modelagem de bancos relacionais com PostgreSQL, triggers reativos, Row Level Security (RLS) avançado para proteção de dados e autenticação escalável.",
-        icone: <SiSupabase size={28} className={styles.iconSpring} style={{ color: '#3ECF8E' }} />, 
+        titulo: "Sistemas de ponta a ponta",
+        desc: "O sistema inteiro da operação: CRM, financeiro, tarefas, painel do cliente, integrações com Meta, Google e pagamentos. Next.js, Supabase com RLS e Go quando o motor precisa aguentar carga.",
+        icone: <SiNextdotjs size={28} className={styles.iconWhite} />,
     },
     {
-        titulo: "Gateways Financeiros & Pix",
-        desc: "Especialista na integração segura de APIs de pagamento síncronas (Pix/Méliuz/Stripe), arquitetura de webhooks assíncronos e tratamento de concorrência transacional.",
-        icone: <SiSpring size={28} className={styles.iconSpring} />, 
+        titulo: "Sites que trazem cliente",
+        desc: "Landing pages e blogs com SEO, rápidos e com identidade própria, ligados ao painel para o cliente publicar sozinho e receber os contatos na hora.",
+        icone: <HiOutlineSparkles size={28} style={{ color: "#8ec5fc" }} />,
     },
 ];
 
@@ -89,41 +90,41 @@ const Sobre = () => {
                         <div className={styles.colunaTexto}>
                             {/* VERSÃO MOBILE */}
                             <p className={styles.textoMobile}>
-                                Olá! Sou o <strong>Daniel Gomes</strong>.
+                                Olá! Sou o <strong>Daniel Gomes</strong>, engenheiro de software.
                                 <br /><br />
-                                Engenheiro de Software Full Stack especializado em acelerar e otimizar produtos através de arquiteturas modernas baseadas em <strong>Next.js</strong> e <strong>Supabase</strong>.
+                                Construo a tecnologia de uma empresa de ponta a ponta: o <strong>site</strong> que traz o cliente, o <strong>sistema</strong> que organiza a operação e os <strong>agentes de IA</strong> que fazem o trabalho repetitivo.
                                 <br /><br />
-                                Domino a engenharia de ponta a ponta: desde o design do produto e interfaces reativas até a camada crítica de negócios, desenvolvendo automações complexas com <strong>APIs transacionais de Pix</strong> e processamento distribuído.
+                                Sou o desenvolvedor da <strong>GV5 Assessoria</strong> e criei o <strong>Zap CRUD</strong>, atendimento com IA no WhatsApp em produção.
                             </p>
-                            
+
                             {/* VERSÃO DESKTOP */}
                             <div className={styles.textoDesktop}>
                                 <p>
-                                    Olá! Sou o <strong>Daniel Gomes</strong>, Engenheiro de Software focado no desenvolvimento de ecossistemas digitais de alto impacto, combinando foco em produto, engenharia de software e visão orientada a resultados de negócio.
+                                    Olá! Sou o <strong>Daniel Gomes</strong>, engenheiro de software. Construo a tecnologia de uma empresa de ponta a ponta: o site que traz o cliente, o sistema que organiza a operação e os <strong>agentes de IA</strong> que fazem o trabalho repetitivo.
                                 </p>
                                 <br />
                                 <p>
-                                    Minha especialidade técnica está concentrada na criação de aplicações web robustas escaladas através da pilha <strong>Next.js (TypeScript)</strong> e <strong>Supabase</strong>. Construo fluxos reativos em tempo real, combinando segurança de nível corporativo via RLS à automação de fluxos financeiros eficientes com o consumo de <strong>APIs síncronas de Pix</strong>, conciliação bancária automática e disparo assíncrono de Webhooks.
+                                    Hoje sou o desenvolvedor da <strong>GV5 Assessoria</strong>, onde construí sozinho o sistema interno da agência (CRM, comercial, financeiro, tarefas e painel do cliente) e um <strong>funcionário de IA</strong> que pega tarefas da fila e executa sozinho. Também criei o <strong>Zap CRUD</strong>, plataforma de atendimento com agentes de IA no WhatsApp, em produção com empresas reais.
                                 </p>
                                 <br />
                                 <p>
-                                    Atuo ativamente de forma autônoma (Freelancer) materializando ideias de negócio em sistemas estáveis em nuvem, enquanto curso Análise e Desenvolvimento de Sistemas na <strong>FATEC</strong>. Busco somar essa agilidade técnica e maturidade arquitetural a times de desenvolvimento focados na entrega de soluções reais.
+                                    Curso Análise e Desenvolvimento de Sistemas na <strong>FATEC São Caetano do Sul</strong>. Meu foco agora é IA aplicada: agentes que trabalham dentro da empresa, com ferramentas, memória e travas para não inventar nada.
                                 </p>
                             </div>
                         </div>
 
                         <div className={styles.colunaBadges}>
                             <div className={styles.statBox}>
-                                <span className={styles.statNumero}>Next.js</span>
-                                <span className={styles.statLabel}>TypeScript</span>
+                                <span className={styles.statNumero}>Zap CRUD</span>
+                                <span className={styles.statLabel}>SaaS em produção</span>
                             </div>
                             <div className={styles.statBox}>
-                                <span className={styles.statNumero}>Supabase</span>
-                                <span className={styles.statLabel}>PostgreSQL</span>
+                                <span className={styles.statNumero}>GV5</span>
+                                <span className={styles.statLabel}>Sistema da agência</span>
                             </div>
                             <div className={styles.statBox}>
-                                <span className={styles.statNumero}>Pix API</span>
-                                <span className={styles.statLabel}>Fintech Solution</span>
+                                <span className={styles.statNumero}>Agentes</span>
+                                <span className={styles.statLabel}>Claude · OpenAI</span>
                             </div>
                         </div>
                     </div>
