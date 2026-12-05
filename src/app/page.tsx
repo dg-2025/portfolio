@@ -6,6 +6,7 @@ import Experiencia from "@/components/sections/Experiencia";
 import AgentesEmAcao from "@/components/sections/AgentesEmAcao";
 import Tecnologias from "@/components/sections/Tecnologias"; 
 import Projetos from "@/components/sections/Projetos";
+import Certificados from "@/components/sections/Certificados";
 import Contato from "@/components/sections/Contato";
 
 export default function PaginaInicial() {
@@ -19,6 +20,7 @@ export default function PaginaInicial() {
                 <AgentesEmAcao />
                 <Tecnologias />
                 <Projetos />
+                <Certificados />
                 <Contato />
             </div>
         </main>

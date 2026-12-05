@@ -3,41 +3,52 @@
 import React, { useEffect, useRef } from "react";
 import anime from "animejs";
 
-// Corrigido para SiBurpsuite seguindo o padrão nativo do react-icons
-import { 
-  SiReact, SiNextdotjs, SiJavascript, SiTypescript, SiTailwindcss,
-  SiSpring, SiPostgresql, SiSupabase, SiBurpsuite,
-  SiDocker, SiGit, SiGithub, SiLinux,
-  SiDotnet, SiGooglecloud, SiVercel, SiFigma, SiBlender, SiPostman
+import {
+  SiReact, SiNextdotjs, SiTypescript, SiTailwindcss, SiElectron,
+  SiSpring, SiPostgresql, SiSupabase, SiGo, SiPython,
+  SiDocker, SiGit, SiLinux, SiDotnet, SiGooglecloud, SiVercel, SiFigma, SiBlender, SiFlydotio,
+  SiClaude, SiOpenai, SiGooglegemini, SiModelcontextprotocol, SiWhatsapp, SiMeta,
 } from "react-icons/si";
 
-import { FaJava, FaAws, FaFileExcel, FaChartBar, FaWindows } from "react-icons/fa";
+import { FaJava, FaAws, FaChartBar } from "react-icons/fa";
 
 import styles from "./style.module.css";
 import TechEffects from '@/components/effects/TechEffects';
 
 const PRATELEIRAS = [
   {
-    nome: "Front-End & Design",
+    nome: "IA & Agentes",
     icons: [
-      { Component: SiReact, name: "React", color: "#61DAFB" },
-      { Component: SiNextdotjs, name: "Next.js", color: "#FFFFFF" },
-      { Component: SiTypescript, name: "TypeScript", color: "#3178C6" },
-      { Component: SiTailwindcss, name: "Tailwind", color: "#06B6D4" },
-      { Component: SiFigma, name: "Figma", color: "#F24E1E" },
-      { Component: SiBlender, name: "Blender", color: "#E87D0D" },
-      { Component: SiJavascript, name: "JavaScript", color: "#F7DF1E" },
+      { Component: SiClaude, name: "Claude", color: "#D97757" },
+      { Component: SiOpenai, name: "OpenAI", color: "#FFFFFF" },
+      { Component: SiGooglegemini, name: "Gemini", color: "#8E75B2" },
+      { Component: SiModelcontextprotocol, name: "MCP", color: "#FFFFFF" },
+      { Component: SiWhatsapp, name: "WhatsApp API", color: "#25D366" },
+      { Component: SiMeta, name: "Meta API", color: "#0866FF" },
+      { Component: SiPython, name: "Python", color: "#FFD43B" },
     ]
   },
   {
-    nome: "Back-End & Data",
+    nome: "Front-End & Desktop",
     icons: [
-      { Component: FaJava, name: "Java", color: "#ED8B00" },
-      { Component: SiSpring, name: "Spring Boot", color: "#6DB33F" },
+      { Component: SiNextdotjs, name: "Next.js", color: "#FFFFFF" },
+      { Component: SiReact, name: "React", color: "#61DAFB" },
+      { Component: SiTypescript, name: "TypeScript", color: "#3178C6" },
+      { Component: SiElectron, name: "Electron", color: "#9FEAF9" },
+      { Component: SiTailwindcss, name: "Tailwind", color: "#06B6D4" },
+      { Component: SiFigma, name: "Figma", color: "#F24E1E" },
+      { Component: SiBlender, name: "Blender", color: "#E87D0D" },
+    ]
+  },
+  {
+    nome: "Back-End & Dados",
+    icons: [
+      { Component: SiGo, name: "Go", color: "#00ADD8" },
       { Component: SiSupabase, name: "Supabase", color: "#3ECF8E" },
       { Component: SiPostgresql, name: "PostgreSQL", color: "#4169E1" },
+      { Component: FaJava, name: "Java", color: "#ED8B00" },
+      { Component: SiSpring, name: "Spring Boot", color: "#6DB33F" },
       { Component: SiDotnet, name: ".NET", color: "#512BD4" },
-      { Component: FaFileExcel, name: "Excel", color: "#217346" },
       { Component: FaChartBar, name: "Power BI", color: "#F2C811" },
     ]
   },
@@ -45,10 +56,10 @@ const PRATELEIRAS = [
     nome: "Cloud & DevOps",
     icons: [
       { Component: FaAws, name: "AWS", color: "#FF9900" },
-      { Component: SiBurpsuite, name: "Burp Suite", color: "#FF6600" },
-      { Component: SiDocker, name: "Docker", color: "#2496ED" },
+      { Component: SiGooglecloud, name: "Google Cloud", color: "#4285F4" },
       { Component: SiVercel, name: "Vercel", color: "#FFFFFF" },
-      { Component: SiPostman, name: "Postman", color: "#FF6C37" },
+      { Component: SiFlydotio, name: "Fly.io", color: "#8B5CF6" },
+      { Component: SiDocker, name: "Docker", color: "#2496ED" },
       { Component: SiGit, name: "Git", color: "#F05032" },
       { Component: SiLinux, name: "Linux", color: "#FCC624" },
     ]
