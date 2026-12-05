@@ -17,6 +17,7 @@
 | 1.2 | 04/12/2026 | Claude Code | E-01/S09: vidro líquido do Guia (`ui/efeitos/vidro-liquido.md`) nos 2 botões do Hero e no menu do computador (RF-08, RF-57), com a variante `elemento="div"` para o menu (links não podem ficar dentro de `<button>`); tokens do Guia no `global.css` com as cores do portfólio. Testado: tsc, build, CT-004, CT-106 a 1440 px. SQL: nenhum. |
 | 1.3 | 04/12/2026 | Claude Code | E-01/S01: Hero com o posicionamento novo (selo "Engenheiro de Software", título "Agentes de IA & Automação", frase D-02) e `metadata` com título, descrição, `metadataBase` e Open Graph (corrige parte do A-01 e o A-03 no Hero). Testado: tsc, CT-100 a 1440 px e 390 px. SQL: nenhum. |
 | 1.4 | 04/12/2026 | Claude Code | E-01/S02: Sobre com a bio nova (GV5, Zap CRUD, funcionário de IA, FATEC), selos "Zap CRUD / GV5 / Agentes" e os cards "Agentes de IA que trabalham", "Sistemas de ponta a ponta" e "Sites que trazem cliente" (resolve o A-03). Testado: tsc, CT-103 a 1440 px e 390 px. SQL: nenhum. |
+| 1.5 | 04/12/2026 | Claude Code | E-01/S03: seção nova Experiência (`#experiencia`) entre Sobre e Tecnologias, com GV5 Assessoria (ago/2026, PJ), Zap CRUD (set/2026, fundador) e FATEC; link "Experiência" no menu (RF-58). Números tirados do git (443 commits do GV5 Insight; 1.045 do Zap CRUD somando API e painel) e do chat do funcionário Claude (12 artigos entre 18h31 e 18h45 de 02/12/2026). Testado: tsc, CT-110 a 1440 px e 390 px. SQL: nenhum. |
 
 ---
 
@@ -64,6 +65,7 @@ Site de página única (one-page) em **Next.js 16 + React 19**, sem banco e sem 
 | Tecnologias (`#tecnologias`) | Visitante | 3 prateleiras de ícones da stack |
 | Projetos (`#projetos`) | Visitante | Cards de "SaaS & Sistemas Completos" e "Landing Pages & Institucionais", com demo e repositório |
 | Contato (`#contato`) | Visitante | LinkedIn, GitHub, WhatsApp e e-mail |
+| Experiência (`#experiencia`) | Visitante | GV5 Assessoria, Zap CRUD e FATEC em linha do tempo |
 
 #### Dor que resolve
 
@@ -122,7 +124,7 @@ Sem banco nem analytics no código: não há contagem de uso. Endereço publicad
 
 ### 2.8 Evoluções planejadas
 
-**Em andamento:** E-01, aprovada pelo Daniel em 04/12/2026 com autonomia total ("analisa tudo e dá o seu melhor"). Próxima: S03.
+**Em andamento:** E-01, aprovada pelo Daniel em 04/12/2026 com autonomia total ("analisa tudo e dá o seu melhor"). Próxima: S04.
 
 #### E-01 — Reposicionamento: engenheiro de software com foco em agentes de IA (aprovada em 04/12/2026)
 
@@ -144,7 +146,6 @@ Atualizar o portfólio para contar quem o Daniel é hoje: engenheiro de software
 
 | Sprint | Entrega | Depende de | Testes | Status |
 |---|---|---|---|---|
-| S03 | Seção nova Experiência: GV5 Assessoria (PJ, ago/2026 até hoje) e Zap CRUD (fundador, set/2026 até hoje) | S02 | CT-110 | pendente |
 | S04 | Projetos: Zap CRUD e GV5 Insight no topo com prints reais (D-04), mais o Torda e as automações; antigos abaixo (P-03) | S03, P-03 | CT-201, CT-202 | pendente |
 | S05 | Números reais em destaque (empresas atendidas, pedidos feitos pela IA, tarefas do funcionário Claude) | P-01 | CT-203 | pendente |
 | S06 | Animações curtas explicando o que ele faz ("o cliente manda mensagem → a IA fecha o pedido"; "a tarefa entra na fila → o Claude executa") e imagens geradas no Gemini | S04, P-02 | CT-204 | pendente |
@@ -195,6 +196,7 @@ RF, RN e CT da E-01 entram nas seções 3, 5 e 7 quando cada sprint for feita.
 | RF-57 | Botões do Hero ("Ver projetos" rola até `#projetos`; "LinkedIn" abre em nova aba) em vidro líquido | Alta | `src/components/sections/Hero/index.tsx`, `src/components/ui/VidroLiquido` | Implementado |
 | RF-56 | Espiral de acreção (só computador, >= 1024 px): espiral áurea girando, 12 ícones da stack atual caindo por ela até um núcleo e renascendo na borda; pausa fora da tela | Média | `src/components/effects/EspiralAcrecao/index.tsx` | Implementado |
 | RF-54 | Sobre com foto, bio em duas versões (celular e computador), 3 selos (Zap CRUD, GV5, Agentes) e 3 cards (agentes de IA, sistemas, sites) | Alta | `src/components/sections/Sobre/index.tsx` | Implementado |
+| RF-58 | Experiência: linha do tempo com cargo, empresa, período, feitos e números; ponto aceso nos trabalhos atuais | Alta | `src/components/sections/Experiencia/index.tsx` | Implementado |
 | RF-55 | Tecnologias em 3 prateleiras de ícones | Alta | `src/components/sections/Tecnologias/index.tsx:19-55` | Implementado |
 | RF-100 | Lista "SaaS & Sistemas Completos" | Alta | `src/components/sections/Projetos/index.tsx:10-55` | Implementado |
 | RF-101 | Lista "Landing Pages & Institucionais" | Alta | `src/components/sections/Projetos/index.tsx:57-125` | Implementado |
@@ -233,7 +235,7 @@ Nenhum. O site é só front-end estático.
 
 | Rota | Tela |
 |---|---|
-| `/` | Página única com as 5 seções |
+| `/` | Página única com as seções Início, Sobre, Experiência, Tecnologias, Projetos e Contato |
 
 ---
 
@@ -319,7 +321,7 @@ Sem banco. Os dados são as constantes listadas na 6.1.
   /app            layout.tsx, page.tsx, global.css
   /components
     /layout       Cabecalho
-    /sections     Hero, Sobre, Tecnologias, Projetos, Contato
+    /sections     Hero, Sobre, Experiencia, Tecnologias, Projetos, Contato
     /ui           VidroLiquido (do Guia)
     /effects      BackgroundWrapper, FundoEstelar, EstrelasCadentes, EspiralAcrecao, HeroEffects, TechEffects, TransitionEffects
 ```
@@ -351,7 +353,8 @@ Sem banco. Os dados são as constantes listadas na 6.1.
 | CT-101 | RF-52 | Vídeo pausa | Rolar até Projetos | Vídeo do Hero pausado |
 | CT-102 | RF-53 | Mouse no Hero | Mexer o mouse no computador | Imagens se deslocam; no celular não |
 | CT-103 | RF-54 | Bio responsiva | Abrir no celular e no computador | Cada um mostra a sua versão |
-| CT-120 | RF-55 | Tecnologias | Rolar até a seção | 3 prateleiras com ícones |
+| CT-120 | RF-58 | Experiência: linha do tempo com cargo, empresa, período, feitos e números; ponto aceso nos trabalhos atuais | Alta | `src/components/sections/Experiencia/index.tsx` | Implementado |
+| RF-55 | Tecnologias | Rolar até a seção | 3 prateleiras com ícones |
 | CT-200 | RF-100, RF-101 | Listas de projetos | Rolar até Projetos | Duas categorias com todos os cards |
 | CT-201 | RF-102 | Expandir card | Clicar em dois cards seguidos | Só o último fica aberto |
 | CT-202 | RF-103 | Projeto sem repositório | Ver um card com `linkRepo: null` | Sem botão de repositório |
@@ -381,6 +384,8 @@ Sem banco. Os dados são as constantes listadas na 6.1.
 | RF-57 | Botões do Hero ("Ver projetos" rola até `#projetos`; "LinkedIn" abre em nova aba) em vidro líquido | Alta | `src/components/sections/Hero/index.tsx`, `src/components/ui/VidroLiquido` | Implementado |
 | RF-56 | Espiral de acreção (só computador, >= 1024 px): espiral áurea girando, 12 ícones da stack atual caindo por ela até um núcleo e renascendo na borda; pausa fora da tela | Média | `src/components/effects/EspiralAcrecao/index.tsx` | Implementado |
 | RF-54 | Sobre | CT-103 | `src/components/sections/Sobre/index.tsx` | Implementado |
+| RF-58 | Experiência: linha do tempo com cargo, empresa, período, feitos e números; ponto aceso nos trabalhos atuais | Alta | `src/components/sections/Experiencia/index.tsx` | Implementado |
+| RF-58 | Experiência | CT-110 | `src/components/sections/Experiencia` | Implementado |
 | RF-55 | Tecnologias | CT-120 | `src/components/sections/Tecnologias/index.tsx` | Implementado |
 | RF-100 | Lista SaaS | CT-200 | `src/components/sections/Projetos/index.tsx` | Implementado |
 | RF-101 | Lista Landing | CT-200 | `src/components/sections/Projetos/index.tsx` | Implementado |

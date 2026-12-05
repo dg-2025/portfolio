@@ -2,6 +2,7 @@
 
 import Hero from "@/components/sections/Hero";
 import Sobre from "@/components/sections/Sobre";
+import Experiencia from "@/components/sections/Experiencia";
 import Tecnologias from "@/components/sections/Tecnologias"; 
 import Projetos from "@/components/sections/Projetos";
 import Contato from "@/components/sections/Contato";
@@ -13,6 +14,7 @@ export default function PaginaInicial() {
             <div className="padding-global" style={{ display: 'flex', flexDirection: 'column' }}>
                 <Hero />
                 <Sobre />
+                <Experiencia />
                 <Tecnologias />
                 <Projetos />
                 <Contato />
