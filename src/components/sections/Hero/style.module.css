@@ -315,7 +315,14 @@
     transform: translateY(-3px);
 }
 
-.imgBotaoIcone { margin-right: 0.5rem; }
+.imgBotaoIcone { margin-right: 0.5rem; vertical-align: -3px; }
+
+/* Vidro líquido (S09): só ajusta o tamanho para o Hero; o material é o do Guia */
+.botaoVidro {
+    min-width: 200px;
+    font-size: var(--texto-base);
+    letter-spacing: 0.02em;
+}
 
 .scrollIndicator {
     position: absolute;

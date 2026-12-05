@@ -4,7 +4,7 @@ import Cabecalho from "@/components/layout/Cabecalho";
 import TransitionEffects from "@/components/effects/TransitionEffects";
 import BackgroundWrapper from "@/components/effects/BackgroundWrapper";
 
-const inter = Inter({ subsets: ["latin"] });
+const inter = Inter({ subsets: ["latin"], variable: "--fonte-inter" });
 
 export const metadata = {
     title: "Daniel Gomes | Software Engineer & Full Stack Developer",
@@ -26,7 +26,7 @@ export const viewport = {
 export default function LayoutRaiz({ children }: { children: React.ReactNode }) {
     return (
         <html lang="pt-BR" className="barra-rolagem-oculta">
-            <body className={inter.className}>
+            <body className={`${inter.className} ${inter.variable}`}>
                 {/* Background fixo que não renderiza novamente */}
                 <BackgroundWrapper />
                 <TransitionEffects />

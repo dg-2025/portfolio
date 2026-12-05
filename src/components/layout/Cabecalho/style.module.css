@@ -82,18 +82,15 @@
 }
 
 .navVidro {
+    font-size: var(--texto-base);
+}
+
+.navLinks {
+    padding: 0.75rem 2.5rem;
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 2rem; /* gap-8 */
-    padding: 0.75rem 2.5rem; /* py-3 px-10 */
-    border-radius: 9999px;
-    background-color: rgba(3, 0, 20, 0.7); /* bg-[#030014]/70 */
-    backdrop-filter: blur(24px); /* backdrop-blur-xl */
-    -webkit-backdrop-filter: blur(24px);
-    border: 1px solid rgba(112, 66, 248, 0.38); /* border-[#7042f861] */
-    box-shadow: 0 25px 50px -12px rgba(112, 66, 248, 0.2); /* shadow-2xl shadow-[#7042f8]/20 */
-    background: linear-gradient(135deg, rgba(48, 16, 102, 0.7) 0%, rgba(28, 12, 51, 0.8) 100%);
+    gap: 2rem;
 }
 
 .linkNav {

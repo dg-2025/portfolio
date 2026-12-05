@@ -14,6 +14,7 @@
 |---|---|---|---|
 | 1.0 | 04/12/2026 | Claude Code | Criação do documento a partir do código (`main`, `d450aeb`). Plano E-01 (reposicionamento) na 2.8. |
 | 1.1 | 04/12/2026 | Claude Code | E-01/S08: espiral de acreção com a stack atual no lugar da imagem Fibonacci (RF-56); estrelas cadentes em espiral e fundo Three.js puxado para o buraco negro (RF-06, RF-07); coluna de ícones do celular removida (D-07); "reduzir movimento" respeitado. Testado: tsc, build, CT-003, CT-104, CT-105 no navegador (1440 px e 390 px). SQL: nenhum. |
+| 1.2 | 04/12/2026 | Claude Code | E-01/S09: vidro líquido do Guia (`ui/efeitos/vidro-liquido.md`) nos 2 botões do Hero e no menu do computador (RF-08, RF-57), com a variante `elemento="div"` para o menu (links não podem ficar dentro de `<button>`); tokens do Guia no `global.css` com as cores do portfólio. Testado: tsc, build, CT-004, CT-106 a 1440 px. SQL: nenhum. |
 
 ---
 
@@ -119,7 +120,7 @@ Sem banco nem analytics no código: não há contagem de uso. Endereço publicad
 
 ### 2.8 Evoluções planejadas
 
-**Em andamento:** E-01, aprovada pelo Daniel em 04/12/2026 com autonomia total ("analisa tudo e dá o seu melhor"). Próxima: S09.
+**Em andamento:** E-01, aprovada pelo Daniel em 04/12/2026 com autonomia total ("analisa tudo e dá o seu melhor"). Próxima: S01.
 
 #### E-01 — Reposicionamento: engenheiro de software com foco em agentes de IA (aprovada em 04/12/2026)
 
@@ -148,7 +149,6 @@ Atualizar o portfólio para contar quem o Daniel é hoje: engenheiro de software
 | S05 | Números reais em destaque (empresas atendidas, pedidos feitos pela IA, tarefas do funcionário Claude) | P-01 | CT-203 | pendente |
 | S06 | Animações curtas explicando o que ele faz ("o cliente manda mensagem → a IA fecha o pedido"; "a tarefa entra na fila → o Claude executa") e imagens geradas no Gemini | S04, P-02 | CT-204 | pendente |
 | S07 | Tecnologias: entram Go, Claude/OpenAI, MCP, Electron e Python. Seção nova Certificados (D-05) | S01 | CT-120, CT-121 | pendente |
-| S09 | Vidro líquido do Guia (`ui/efeitos/vidro-liquido.md`, exatamente como aprovado) nos botões do Hero e no menu; tokens de `ui/tokens` no `global.css` | S08 | CT-106 | pendente |
 
 RF, RN e CT da E-01 entram nas seções 3, 5 e 7 quando cada sprint for feita.
 
@@ -184,12 +184,14 @@ RF, RN e CT da E-01 entram nas seções 3, 5 e 7 quando cada sprint for feita.
 | RF-03 | Cabeçalho com links de seção e redes, escondendo ao rolar para baixo | Alta | `src/components/layout/Cabecalho/index.tsx:9-29` | Implementado |
 | RF-04 | Menu hambúrguer no celular, fecha ao escolher a seção | Alta | `src/components/layout/Cabecalho/index.tsx:133-160` | Implementado |
 | RF-05 | Rolagem com encaixe no início de cada seção | Média | `src/app/global.css:26`, `:60-61` | Implementado |
+| RF-08 | Menu do computador numa moldura de vidro líquido (lente e ondas ao passar o mouse) | Média | `src/components/layout/Cabecalho/index.tsx`, `src/components/ui/VidroLiquido` | Implementado |
 | RF-06 | Estrelas cadentes entram girando em espiral e encolhem no buraco negro | Média | `src/components/effects/EstrelasCadentes/style.module.css` (`@keyframes sukuna`) | Implementado |
 | RF-07 | Estrelas do fundo 3D escorrem para o alto da tela (buraco negro) e renascem na borda | Média | `src/components/effects/FundoEstelar/index.tsx` (`useFrame`) | Implementado |
 | RF-50 | Hero com selo, nome, título, subtítulo e botões "Ver Portfólio" e LinkedIn | Alta | `src/components/sections/Hero/index.tsx:141-170` | Implementado |
 | RF-51 | Animação de entrada do Hero | Média | `src/components/sections/Hero/index.tsx:15-30` | Implementado |
 | RF-52 | Vídeo de fundo do Hero toca só quando a seção está visível | Média | `src/components/sections/Hero/index.tsx:84-104` | Implementado |
 | RF-53 | A espiral do Hero segue o mouse (só acima de 768 px) | Média | `src/components/sections/Hero/index.tsx:36-48` | Implementado |
+| RF-57 | Botões do Hero ("Ver projetos" rola até `#projetos`; "LinkedIn" abre em nova aba) em vidro líquido | Alta | `src/components/sections/Hero/index.tsx`, `src/components/ui/VidroLiquido` | Implementado |
 | RF-56 | Espiral de acreção (só computador, >= 1024 px): espiral áurea girando, 12 ícones da stack atual caindo por ela até um núcleo e renascendo na borda; pausa fora da tela | Média | `src/components/effects/EspiralAcrecao/index.tsx` | Implementado |
 | RF-54 | Sobre com foto, bio em duas versões (celular e computador), 3 selos e 3 cards | Alta | `src/components/sections/Sobre/index.tsx:9-25`, `:85-140` | Implementado |
 | RF-55 | Tecnologias em 3 prateleiras de ícones | Alta | `src/components/sections/Tecnologias/index.tsx:19-55` | Implementado |
@@ -296,7 +298,7 @@ flowchart TD
 | 3D | three 0.184, @react-three/fiber 9.6, @react-three/drei 10.7, maath 0.10 |
 | Animação | animejs 3.2.2 |
 | Ícones | react-icons 5.6 |
-| Estilo | CSS Modules + `src/app/global.css`; Tailwind 4 instalado no PostCSS (`postcss.config.mjs:3`) |
+| Estilo | CSS Modules + `src/app/global.css` com os tokens do Guia (`ui/tokens`); Tailwind 4 instalado no PostCSS (`postcss.config.mjs:3`) |
 | Fonte | Inter (`next/font/google`) |
 | Hospedagem | Vercel (A confirmar no painel; endereço `portfolio-dg.vercel.app`) |
 
@@ -317,6 +319,7 @@ Sem banco. Os dados são as constantes listadas na 6.1.
   /components
     /layout       Cabecalho
     /sections     Hero, Sobre, Tecnologias, Projetos, Contato
+    /ui           VidroLiquido (do Guia)
     /effects      BackgroundWrapper, FundoEstelar, EstrelasCadentes, EspiralAcrecao, HeroEffects, TechEffects, TransitionEffects
 ```
 
@@ -340,7 +343,8 @@ Sem banco. Os dados são as constantes listadas na 6.1.
 | CT-001 | RF-03 | Navegar pelo cabeçalho | Clicar em cada link | Vai para a seção certa |
 | CT-002 | RF-04 | Menu no celular | Largura < 768 px, abrir menu, escolher seção | Menu fecha e a página vai à seção |
 | CT-003 | RF-06, RF-07 | Estrelas puxadas | Abrir `/` e observar 10 s | Riscos curvam em direção ao buraco negro; pontos do fundo escorrem para o alto |
-| CT-104 | RF-56 | Espiral | Abrir em tela >= 1024 px | Ícones descem pela espiral até o núcleo e renascem na borda |
+| CT-104 | RF-57 | Botões do Hero ("Ver projetos" rola até `#projetos`; "LinkedIn" abre em nova aba) em vidro líquido | Alta | `src/components/sections/Hero/index.tsx`, `src/components/ui/VidroLiquido` | Implementado |
+| RF-56 | Espiral | Abrir em tela >= 1024 px | Ícones descem pela espiral até o núcleo e renascem na borda |
 | CT-105 | RNF-06 | Movimento reduzido | Ligar "reduzir movimento" no sistema e abrir `/` | Sem estrelas cadentes; espiral e fundo parados |
 | CT-100 | RF-50 | Hero carrega | Abrir `/` | Selo, nome, título e botões aparecem animados |
 | CT-101 | RF-52 | Vídeo pausa | Rolar até Projetos | Vídeo do Hero pausado |
@@ -363,13 +367,17 @@ Sem banco. Os dados são as constantes listadas na 6.1.
 | RF-03 | Cabeçalho | CT-001 | `src/components/layout/Cabecalho/index.tsx` | Implementado |
 | RF-04 | Menu celular | CT-002 | `src/components/layout/Cabecalho/index.tsx` | Implementado |
 | RF-05 | Encaixe de rolagem | CT-001 | `src/app/global.css` | Implementado |
+| RF-08 | Menu de vidro | CT-004 | `src/components/layout/Cabecalho`, `src/components/ui/VidroLiquido` | Implementado |
+| RF-57 | Botões de vidro | CT-106 | `src/components/sections/Hero`, `src/components/ui/VidroLiquido` | Implementado |
 | RF-06 | Estrelas em espiral | CT-003 | `src/components/effects/EstrelasCadentes` | Implementado |
 | RF-07 | Fundo puxado | CT-003 | `src/components/effects/FundoEstelar/index.tsx` | Implementado |
+| RF-57 | Botões do Hero ("Ver projetos" rola até `#projetos`; "LinkedIn" abre em nova aba) em vidro líquido | Alta | `src/components/sections/Hero/index.tsx`, `src/components/ui/VidroLiquido` | Implementado |
 | RF-56 | Espiral de acreção | CT-104 | `src/components/effects/EspiralAcrecao` | Implementado |
 | RF-50 | Hero | CT-100 | `src/components/sections/Hero/index.tsx` | Implementado |
 | RF-51 | Animação do Hero | CT-100 | `src/components/sections/Hero/index.tsx` | Implementado |
 | RF-52 | Vídeo visível | CT-101 | `src/components/sections/Hero/index.tsx` | Implementado |
 | RF-53 | Mouse no Hero | CT-102 | `src/components/sections/Hero/index.tsx` | Implementado |
+| RF-57 | Botões do Hero ("Ver projetos" rola até `#projetos`; "LinkedIn" abre em nova aba) em vidro líquido | Alta | `src/components/sections/Hero/index.tsx`, `src/components/ui/VidroLiquido` | Implementado |
 | RF-56 | Espiral de acreção (só computador, >= 1024 px): espiral áurea girando, 12 ícones da stack atual caindo por ela até um núcleo e renascendo na borda; pausa fora da tela | Média | `src/components/effects/EspiralAcrecao/index.tsx` | Implementado |
 | RF-54 | Sobre | CT-103 | `src/components/sections/Sobre/index.tsx` | Implementado |
 | RF-55 | Tecnologias | CT-120 | `src/components/sections/Tecnologias/index.tsx` | Implementado |

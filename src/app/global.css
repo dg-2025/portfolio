@@ -3,6 +3,97 @@
 /* O IMPORT TEM QUE SER A PRIMEIRA COISA DO ARQUIVO */
 @import url("https://fonts.googleapis.com/css2?family=Cedarville+Cursive&display=swap");
 
+
+/* Tokens do Guia (ui/tokens), com as cores do portfólio (E-01/S09). Blocos novos usam só eles. */
+:root {
+  color-scheme: dark;
+  --cor-fundo: #000000;
+  --cor-fundo-2: #05040d;
+  --cor-superficie: #0d0b1c;
+  --cor-superficie-2: #15122b;
+  --cor-texto: #ffffff;
+  --cor-texto-2: #c9c9d6;
+  --cor-texto-3: #8a8a9c;
+  --cor-borda: rgba(255, 255, 255, 0.1);
+  --cor-destaque: #7042f8;
+  --cor-destaque-contraste: #ffffff;
+  --cor-destaque-2: #8ec5fc;
+  --cor-brilho: #ffffff;
+  --cor-sucesso: #22c55e;
+  --cor-alerta: #f59e0b;
+  --cor-erro: #ef4444;
+  --cor-sobreposicao: rgba(3, 0, 20, 0.72);
+  --cor-whatsapp: #25d366;
+  --cor-whatsapp-contraste: #ffffff;
+  --cor-preenchimento: rgba(255, 255, 255, 0.12);
+
+  --fonte-titulo: var(--fonte-inter), system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --fonte-texto: var(--fonte-inter), system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --fonte-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --texto-pequeno: 0.8125rem;
+  --texto-base: 0.9375rem;
+  --texto-grande: 1.125rem;
+  --titulo-3: clamp(1.05rem, 1rem + 0.4vw, 1.25rem);
+  --titulo-2: clamp(1.5rem, 1.2rem + 1.6vw, 2.5rem);
+  --titulo-1: clamp(1.9rem, 1.3rem + 3vw, 3.25rem);
+  --titulo-display: clamp(2.3rem, 1.4rem + 4.5vw, 4.5rem);
+  --peso-normal: 400;
+  --peso-medio: 500;
+  --peso-forte: 700;
+  --peso-titulo: 800;
+  --altura-linha: 1.55;
+  --altura-linha-titulo: 1.1;
+  --espaco-letra-titulo: -0.02em;
+  --espaco-letra-rotulo: 0.12em;
+
+  --espaco-1: 4px;
+  --espaco-2: 8px;
+  --espaco-3: 12px;
+  --espaco-4: 16px;
+  --espaco-5: 24px;
+  --espaco-6: 32px;
+  --espaco-7: 48px;
+  --espaco-8: 64px;
+  --espaco-9: 96px;
+  --margem-lateral: 5px;
+  --largura-max: 1200px;
+  --largura-texto: 68ch;
+  --espacamento-secao: clamp(40px, 6vw, 96px);
+  --altura-cabecalho: 65px;
+  --alvo-toque: 44px;
+
+  --raio-p: 6px;
+  --raio-m: 12px;
+  --raio-g: 20px;
+  --raio-total: 9999px;
+  --sombra-1: 0 1px 2px rgba(0, 0, 0, 0.3), 0 2px 8px rgba(0, 0, 0, 0.2);
+  --sombra-2: 0 8px 24px rgba(0, 0, 0, 0.35);
+  --sombra-3: 0 24px 56px rgba(0, 0, 0, 0.5);
+  --vidro-fundo: rgba(13, 11, 28, 0.55);
+  --vidro-borda: rgba(255, 255, 255, 0.12);
+  --vidro-blur: 14px;
+  --vidro-saturacao: 160%;
+  --espessura-linha: 2px;
+
+  --duracao-rapida: 150ms;
+  --duracao-media: 300ms;
+  --duracao-lenta: 700ms;
+  --duracao-ciclo: 4s;
+  --curva-padrao: cubic-bezier(0.4, 0, 0.2, 1);
+  --curva-entrada: cubic-bezier(0.16, 1, 0.3, 1);
+  --curva-saida: cubic-bezier(0.4, 0, 1, 1);
+  --curva-mola: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  --z-cabecalho: 50;
+  --z-flutuante: 60;
+  --z-menu: 70;
+  --z-modal: 100;
+}
+
+@media (min-width: 768px) {
+  :root { --margem-lateral: 1.5rem; }
+}
+
 /* RESET BÁSICO E OTIMIZAÇÃO GLOBAL DE HARDWARE */
 * {
   box-sizing: border-box;

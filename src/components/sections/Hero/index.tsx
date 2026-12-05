@@ -6,6 +6,7 @@ import anime from "animejs";
 import styles from "./style.module.css";
 import HeroEffects from '@/components/effects/HeroEffects';
 import EspiralAcrecao from '@/components/effects/EspiralAcrecao';
+import VidroLiquido from '@/components/ui/VidroLiquido';
 
 const Hero = () => {
     const containerRef = useRef<HTMLDivElement>(null);
@@ -76,11 +77,6 @@ const Hero = () => {
         };
     }, []);
 
-    const handleButtonHover = (e: React.MouseEvent<HTMLAnchorElement>, scaleVal: number) => {
-        anime.remove(e.currentTarget);
-        anime({ targets: e.currentTarget, scale: scaleVal, duration: 300, easing: 'easeOutQuad' });
-    };
-
     return (
         <div className={`${styles.containerHero} secao-snap`} id="inicio" ref={containerRef}>
             <HeroEffects />
@@ -117,14 +113,20 @@ const Hero = () => {
                 </p>
 
                 <div className={styles.containerBotoes}>
-                    <a href="#projetos" className={`${styles.botaoAnimado} ${styles.botaoGlow} botao-animado hero-anim-item`} style={{ willChange: 'transform, opacity' }} onMouseEnter={(e) => handleButtonHover(e, 1.05)} onMouseLeave={(e) => handleButtonHover(e, 1)}>
-                        <span className={styles.botaoTexto}>Ver Portfólio</span>
-                        <span className={styles.botaoIcone}>→</span>
-                    </a>
-                    <a href="https://www.linkedin.com/in/daniel-gomes-fullstack/" target="_blank" rel="noopener noreferrer" className={`${styles.botaoAnimado} ${styles.botaoGlass} botao-animado hero-anim-item`} style={{ willChange: 'transform, opacity' }} onMouseEnter={(e) => handleButtonHover(e, 1.05)} onMouseLeave={(e) => handleButtonHover(e, 1)}>
-                        <Image src="/icons/linkedin.svg" alt="LinkedIn" width={18} height={18} className={styles.imgBotaoIcone} />
-                        <span>Linkedin</span>
-                    </a>
+                    <VidroLiquido
+                        className={`${styles.botaoVidro} botao-animado hero-anim-item`}
+                        onClick={() => document.getElementById("projetos")?.scrollIntoView({ behavior: "smooth" })}
+                    >
+                        Ver projetos <span aria-hidden="true">→</span>
+                    </VidroLiquido>
+                    <VidroLiquido
+                        className={`${styles.botaoVidro} botao-animado hero-anim-item`}
+                        onClick={() => window.open("https://www.linkedin.com/in/daniel-gomes-fullstack/", "_blank", "noopener,noreferrer")}
+                        aria-label="Abrir o LinkedIn do Daniel em nova aba"
+                    >
+                        <Image src="/icons/linkedin.svg" alt="" width={18} height={18} className={styles.imgBotaoIcone} />
+                        LinkedIn
+                    </VidroLiquido>
                 </div>
 
                 <div className={styles.scrollIndicator}><div className={styles.scrollLine}></div></div>

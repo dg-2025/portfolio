@@ -5,6 +5,7 @@
 import React, { useState, useEffect, useCallback } from "react";
 import Image from "next/image";
 import styles from "./style.module.css";
+import VidroLiquido from "@/components/ui/VidroLiquido";
 
 const REDES_SOCIAIS = [
     {
@@ -91,7 +92,7 @@ const Cabecalho = () => {
 
                 {/* Desktop Nav */}
                 <div className={styles.containerNavegacao}>
-                    <div className={styles.navVidro}>
+                    <VidroLiquido elemento="div" className={styles.navVidro} classeRotulo={styles.navLinks} forca={60} ganho={0.45}>
                         {LINKS_NAV.map((item) => (
                             <a
                                 key={item.nome}
@@ -101,7 +102,7 @@ const Cabecalho = () => {
                                 {item.nome}
                             </a>
                         ))}
-                    </div>
+                    </VidroLiquido>
                 </div>
 
                 {/* Social Desktop */}
