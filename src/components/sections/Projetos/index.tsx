@@ -9,6 +9,40 @@ import styles from "./style.module.css";
 // --- PROJETOS SAAS (Com Banco de Dados) ---
 const PROJETOS_SAAS = [
   {
+    titulo: "Zap CRUD · Atendimento com agentes de IA no WhatsApp",
+    descricao: "Meu produto: plataforma SaaS para várias empresas ao mesmo tempo. Uma equipe de agentes de IA (Claude ou OpenAI) atende no WhatsApp 24 h, monta o pedido, calcula frete, agenda horário, faz orçamento e passa para um humano quando precisa, com travas para nunca inventar preço. Motor em Go com cerca de 38 ferramentas e bateria de testes com IA real; painel em Next.js com pedidos em tempo real, Modo TV, revenda com marca própria, API pública e webhooks. Em produção com pizzarias e indústrias B2B.",
+    tags: ["Go", "Claude", "OpenAI", "Next.js", "Supabase", "WhatsApp", "Multi-tenant", "Fly.io"],
+    linkDemo: "https://www.zapcrud.com.br",
+    linkRepo: null,
+    imagem: "/img-projetos/zap-crud.webp",
+    destaque: true,
+  },
+  {
+    titulo: "GV5 Insight · Sistema da agência com funcionário de IA",
+    descricao: "O sistema inteiro da GV5 Assessoria, feito por mim: CRM e funil, metas com Modo TV, financeiro, tarefas em Kanban com fluxo entre áreas, social media com publicação automática na Meta, coleta de Meta Ads e Google Ads e painel do cliente com blog. Dentro dele trabalha um funcionário de IA (Claude) com conta própria, fila de tarefas, caderno de aprendizados e conector MCP. A imagem é o blog que ele escreve: 12 artigos em 14 minutos.",
+    tags: ["Next.js 16", "React 19", "Supabase", "Claude", "MCP", "Electron", "Meta API", "PWA"],
+    linkDemo: "https://gv5-insight.vercel.app/blog",
+    linkRepo: null,
+    imagem: "/img-projetos/gv5-insight-blog.webp",
+    destaque: true,
+  },
+  {
+    titulo: "Torda · Editor de código que comanda agentes de IA",
+    descricao: "App de desktop que eu uso no dia a dia: a organização do VS Code (pastas, abas, terminal) com o Claude Code dentro, um navegador já logado nas minhas contas que o agente controla, e uma tela para criar vários agentes trabalhando em paralelo, cada um com a sua aba. Este portfólio foi atualizado por ele.",
+    tags: ["Electron", "TypeScript", "Claude Code", "MCP", "Agentes"],
+    linkDemo: null,
+    linkRepo: null,
+    imagem: "/img-projetos/torda.webp",
+  },
+  {
+    titulo: "Leads com dados abertos + Google Maps",
+    descricao: "Automação em Python que cruza a base de CNPJ da Receita Federal (28 GB, Brasil inteiro) com o Google Maps para montar listas de leads com o telefone atual, a nota e o link de pedido de cada empresa. A Receita tem CNPJ e sócios; o Maps tem o contato real. Juntos, viram lista pronta para o comercial.",
+    tags: ["Python", "Dados abertos", "Google Maps", "Docker", "ETL"],
+    linkDemo: null,
+    linkRepo: null,
+    imagem: "/img-projetos/leads.webp",
+  },
+  {
     titulo: "04 Sorteios - Plataforma de Rifas",
     descricao: "Plataforma completa de sorteios e rifas com gestão de campanhas, bilhetes gratuitos, prêmios instantâneos, competições de compras, integração com Mercado Pago via PIX, painel administrativo robusto, autenticação em duas etapas, sistema de ganhadores e distribuição de bilhetes promocionais.",
     tags: ["Next.js", "TypeScript", "Supabase", "Mercado Pago", "PIX", "JWT", "Turnstile", "SWR", "Zod"],
@@ -77,7 +111,7 @@ const PROJETOS_LANDING = [
     titulo: "Portfólio Daniel Gomes",
     descricao: "Portfólio profissional de Daniel Gomes, Desenvolvedor Full Stack com foco em Java (Spring Boot), React, Next.js e AWS. Apresenta projetos em destaque, seção de tecnologias com animações interativas, efeitos visuais imersivos e scroll snap.",
     tags: ["Next.js", "Three.js", "Anime.js", "Spring Boot", "AWS"],
-    linkDemo: "https://portfolio-dg.vercel.app",
+    linkDemo: "https://daniel-gomes.vercel.app",
     linkRepo: "https://github.com/dg-2025/portfolio",
     imagem: "/img-projetos/portfolio-dg.png",
     destaque: true,
@@ -177,12 +211,12 @@ const CardProjeto = ({
             <div className={styles.cardActions}>
               {projeto.linkDemo && (
                 <a href={projeto.linkDemo} target="_blank" rel="noopener noreferrer" className={`${styles.btnAcao} ${styles.btnLive}`}>
-                  Live Demo
+                  Ver no ar
                 </a>
               )}
               {projeto.linkRepo && (
                 <a href={projeto.linkRepo} target="_blank" rel="noopener noreferrer" className={`${styles.btnAcao} ${styles.btnCode}`}>
-                  Code
+                  Código
                 </a>
               )}
             </div>
@@ -260,14 +294,14 @@ const Projetos = () => {
           <h2 className={styles.tituloSecaoProj}>
             Meus <span className={styles.textoGradienteProj}>Projetos</span>
           </h2>
-          <p className={styles.subtituloProj}>De sistemas desktop complexos a web apps modernos</p>
+          <p className={styles.subtituloProj}>Do produto com agentes de IA ao site que traz cliente</p>
         </div>
 
         {/* --- SEÇÃO SAAS --- */}
         <div className={styles.categoriaWrapper}>
           <div className={styles.categoriaHeader}>
             <span className={styles.categoriaIcon}>⚡</span>
-            <h3 className={styles.categoriaTitulo}>SaaS & Sistemas Completos</h3>
+            <h3 className={styles.categoriaTitulo}>Produtos, sistemas e agentes de IA</h3>
             <span className={styles.categoriaBadge}>com banco de dados</span>
           </div>
           <div className={styles.scrollContainer}>

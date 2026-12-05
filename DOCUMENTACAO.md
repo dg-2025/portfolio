@@ -18,6 +18,7 @@
 | 1.3 | 04/12/2026 | Claude Code | E-01/S01: Hero com o posicionamento novo (selo "Engenheiro de Software", título "Agentes de IA & Automação", frase D-02) e `metadata` com título, descrição, `metadataBase` e Open Graph (corrige parte do A-01 e o A-03 no Hero). Testado: tsc, CT-100 a 1440 px e 390 px. SQL: nenhum. |
 | 1.4 | 04/12/2026 | Claude Code | E-01/S02: Sobre com a bio nova (GV5, Zap CRUD, funcionário de IA, FATEC), selos "Zap CRUD / GV5 / Agentes" e os cards "Agentes de IA que trabalham", "Sistemas de ponta a ponta" e "Sites que trazem cliente" (resolve o A-03). Testado: tsc, CT-103 a 1440 px e 390 px. SQL: nenhum. |
 | 1.5 | 04/12/2026 | Claude Code | E-01/S03: seção nova Experiência (`#experiencia`) entre Sobre e Tecnologias, com GV5 Assessoria (ago/2026, PJ), Zap CRUD (set/2026, fundador) e FATEC; link "Experiência" no menu (RF-58). Números tirados do git (443 commits do GV5 Insight; 1.045 do Zap CRUD somando API e painel) e do chat do funcionário Claude (12 artigos entre 18h31 e 18h45 de 02/12/2026). Testado: tsc, CT-110 a 1440 px e 390 px. SQL: nenhum. |
+| 1.6 | 05/12/2026 | Claude Code | E-01/S04: Projetos com 4 cards novos no topo da primeira categoria, agora "Produtos, sistemas e agentes de IA": Zap CRUD (print do site público), GV5 Insight (print do blog público, escrito pelo agente), Torda e Leads Receita + Maps (capas geradas no Gemini); link do card do portfólio corrigido para `daniel-gomes.vercel.app` (resolve o A-05); botões "Ver no ar" e "Código". Todos os projetos antigos ficaram (P-03). Nenhum print do painel interno (D-04: dados da GV5 e de clientes não saem). Testado: tsc, CT-200 a CT-202 a 1440 px e 390 px. SQL: nenhum. |
 
 ---
 
@@ -124,7 +125,7 @@ Sem banco nem analytics no código: não há contagem de uso. Endereço publicad
 
 ### 2.8 Evoluções planejadas
 
-**Em andamento:** E-01, aprovada pelo Daniel em 04/12/2026 com autonomia total ("analisa tudo e dá o seu melhor"). Próxima: S04.
+**Em andamento:** E-01, aprovada pelo Daniel em 04/12/2026 com autonomia total ("analisa tudo e dá o seu melhor"). Próxima: S05.
 
 #### E-01 — Reposicionamento: engenheiro de software com foco em agentes de IA (aprovada em 04/12/2026)
 
@@ -142,11 +143,10 @@ Atualizar o portfólio para contar quem o Daniel é hoje: engenheiro de software
 | D-05 | Certificados que entram: Desenvolvedor Front-end, Desenvolvedor Back-end, AWS Cloud Practitioner Foundational, Google Cloud Foundations e Power BI. O de Eletricista Instalador Predial fica fora. | — |
 | P-01 | Números do Zap CRUD (pedidos, conversas, empresas): ler o banco de produção só com contagens agregadas, depois do `npx supabase login` e `link` do Daniel. | S05 |
 | P-02 | Animações: componente animado dentro do site (Remotion Player) ou vídeo curto renderizado (`.webm`, como o do Hero). | S06 |
-| P-03 | Projetos antigos (Burger Lab, DG-Drop, 04 Sorteios...): ficam todos, abaixo dos novos, ou alguns saem. | S04 |
+| P-03 | Resolvida em 05/12/2026: todos os projetos antigos ficam, abaixo dos novos. | — |
 
 | Sprint | Entrega | Depende de | Testes | Status |
 |---|---|---|---|---|
-| S04 | Projetos: Zap CRUD e GV5 Insight no topo com prints reais (D-04), mais o Torda e as automações; antigos abaixo (P-03) | S03, P-03 | CT-201, CT-202 | pendente |
 | S05 | Números reais em destaque (empresas atendidas, pedidos feitos pela IA, tarefas do funcionário Claude) | P-01 | CT-203 | pendente |
 | S06 | Animações curtas explicando o que ele faz ("o cliente manda mensagem → a IA fecha o pedido"; "a tarefa entra na fila → o Claude executa") e imagens geradas no Gemini | S04, P-02 | CT-204 | pendente |
 | S07 | Tecnologias: entram Go, Claude/OpenAI, MCP, Electron e Python. Seção nova Certificados (D-05) | S01 | CT-120, CT-121 | pendente |
@@ -198,7 +198,7 @@ RF, RN e CT da E-01 entram nas seções 3, 5 e 7 quando cada sprint for feita.
 | RF-54 | Sobre com foto, bio em duas versões (celular e computador), 3 selos (Zap CRUD, GV5, Agentes) e 3 cards (agentes de IA, sistemas, sites) | Alta | `src/components/sections/Sobre/index.tsx` | Implementado |
 | RF-58 | Experiência: linha do tempo com cargo, empresa, período, feitos e números; ponto aceso nos trabalhos atuais | Alta | `src/components/sections/Experiencia/index.tsx` | Implementado |
 | RF-55 | Tecnologias em 3 prateleiras de ícones | Alta | `src/components/sections/Tecnologias/index.tsx:19-55` | Implementado |
-| RF-100 | Lista "SaaS & Sistemas Completos" | Alta | `src/components/sections/Projetos/index.tsx:10-55` | Implementado |
+| RF-100 | Lista "Produtos, sistemas e agentes de IA", começando por Zap CRUD, GV5 Insight, Torda e Leads | Alta | `src/components/sections/Projetos/index.tsx` (`PROJETOS_SAAS`) | Implementado |
 | RF-101 | Lista "Landing Pages & Institucionais" | Alta | `src/components/sections/Projetos/index.tsx:57-125` | Implementado |
 | RF-102 | Card expande ao clicar na imagem; um aberto por vez; ★ em destaque | Média | `src/components/sections/Projetos/index.tsx:154-163`, `:198` | Implementado |
 | RF-103 | Botões de demo e repositório só quando o link existe | Alta | `src/components/sections/Projetos/index.tsx:178-188` | Implementado |
@@ -429,7 +429,6 @@ Sem banco. Os dados são as constantes listadas na 6.1.
 | A-01 | Não existem `robots` nem `sitemap` em `src/app` (Open Graph entrou na S01). |
 | A-02 | Tailwind 4 está instalado e ligado no PostCSS (`postcss.config.mjs:3`), mas os estilos são CSS Modules. |
 | A-04 | `README.md` é o padrão do `create-next-app`. |
-| A-05 | O card "Portfólio Daniel Gomes" aponta para `portfolio-dg.vercel.app` (`Projetos/index.tsx:77-83`), que em 04/12/2026 abre o site de outra pessoa. O endereço certo é `daniel-gomes.vercel.app`. |
 
 ### 10.5 Como este documento foi levantado
 
