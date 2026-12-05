@@ -3,6 +3,7 @@
 import Hero from "@/components/sections/Hero";
 import Sobre from "@/components/sections/Sobre";
 import Experiencia from "@/components/sections/Experiencia";
+import AgentesEmAcao from "@/components/sections/AgentesEmAcao";
 import Tecnologias from "@/components/sections/Tecnologias"; 
 import Projetos from "@/components/sections/Projetos";
 import Contato from "@/components/sections/Contato";
@@ -15,6 +16,7 @@ export default function PaginaInicial() {
                 <Hero />
                 <Sobre />
                 <Experiencia />
+                <AgentesEmAcao />
                 <Tecnologias />
                 <Projetos />
                 <Contato />

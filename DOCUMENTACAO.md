@@ -19,6 +19,7 @@
 | 1.4 | 04/12/2026 | Claude Code | E-01/S02: Sobre com a bio nova (GV5, Zap CRUD, funcionário de IA, FATEC), selos "Zap CRUD / GV5 / Agentes" e os cards "Agentes de IA que trabalham", "Sistemas de ponta a ponta" e "Sites que trazem cliente" (resolve o A-03). Testado: tsc, CT-103 a 1440 px e 390 px. SQL: nenhum. |
 | 1.5 | 04/12/2026 | Claude Code | E-01/S03: seção nova Experiência (`#experiencia`) entre Sobre e Tecnologias, com GV5 Assessoria (ago/2026, PJ), Zap CRUD (set/2026, fundador) e FATEC; link "Experiência" no menu (RF-58). Números tirados do git (443 commits do GV5 Insight; 1.045 do Zap CRUD somando API e painel) e do chat do funcionário Claude (12 artigos entre 18h31 e 18h45 de 02/12/2026). Testado: tsc, CT-110 a 1440 px e 390 px. SQL: nenhum. |
 | 1.6 | 05/12/2026 | Claude Code | E-01/S04: Projetos com 4 cards novos no topo da primeira categoria, agora "Produtos, sistemas e agentes de IA": Zap CRUD (print do site público), GV5 Insight (print do blog público, escrito pelo agente), Torda e Leads Receita + Maps (capas geradas no Gemini); link do card do portfólio corrigido para `daniel-gomes.vercel.app` (resolve o A-05); botões "Ver no ar" e "Código". Todos os projetos antigos ficaram (P-03). Nenhum print do painel interno (D-04: dados da GV5 e de clientes não saem). Testado: tsc, CT-200 a CT-202 a 1440 px e 390 px. SQL: nenhum. |
+| 1.7 | 05/12/2026 | Claude Code | E-01/S05 e S06: seção nova "Agentes em ação" (`#na-pratica`, link "Na prática" no menu; "Início" saiu do menu porque o logo já leva ao topo). Números que contam ao aparecer (RF-59) e duas animações em React/CSS, sem biblioteca nova (P-02): atendimento do Zap CRUD com as ferramentas da IA e o pedido caindo no painel (RF-60), e o funcionário Claude movendo a tarefa no quadro e publicando os 12 artigos, com a conversa real de 02/12/2026 resumida (RF-61). Números vêm do git e dos registros (P-01: o CLI do Supabase não tem acesso ao banco do Zap CRUD, então não há contagem de pedidos). Testado: tsc, CT-210 a CT-212 a 1440 px e 390 px. SQL: nenhum. |
 
 ---
 
@@ -125,7 +126,7 @@ Sem banco nem analytics no código: não há contagem de uso. Endereço publicad
 
 ### 2.8 Evoluções planejadas
 
-**Em andamento:** E-01, aprovada pelo Daniel em 04/12/2026 com autonomia total ("analisa tudo e dá o seu melhor"). Próxima: S05.
+**Em andamento:** E-01, aprovada pelo Daniel em 04/12/2026 com autonomia total ("analisa tudo e dá o seu melhor"). Próxima: S07.
 
 #### E-01 — Reposicionamento: engenheiro de software com foco em agentes de IA (aprovada em 04/12/2026)
 
@@ -141,14 +142,12 @@ Atualizar o portfólio para contar quem o Daniel é hoje: engenheiro de software
 | D-07 | Celular: a coluna de ícones flutuantes do Hero sai (sobrepõe o menu e corta o texto; print do Daniel, 04/12/2026). | — |
 | D-08 | Botões e menu usam o vidro líquido salvo no Guia, no lugar do vidro fosco atual. O Guia limita a 1 ou 2 por tela. | — |
 | D-05 | Certificados que entram: Desenvolvedor Front-end, Desenvolvedor Back-end, AWS Cloud Practitioner Foundational, Google Cloud Foundations e Power BI. O de Eletricista Instalador Predial fica fora. | — |
-| P-01 | Números do Zap CRUD (pedidos, conversas, empresas): ler o banco de produção só com contagens agregadas, depois do `npx supabase login` e `link` do Daniel. | S05 |
-| P-02 | Animações: componente animado dentro do site (Remotion Player) ou vídeo curto renderizado (`.webm`, como o do Hero). | S06 |
+| P-01 | Contagem de pedidos do Zap CRUD: o CLI do Supabase logado não enxerga o projeto do Zap CRUD (05/12/2026). Os números da S05 saíram do git e da documentação. Para mostrar pedidos, o Daniel precisa dar acesso ao projeto no CLI. | — |
+| P-02 | Resolvida em 05/12/2026: animação dentro do site em React/CSS (sem Remotion nem vídeo): mais leve, nítida em qualquer tela e fácil de atualizar. | — |
 | P-03 | Resolvida em 05/12/2026: todos os projetos antigos ficam, abaixo dos novos. | — |
 
 | Sprint | Entrega | Depende de | Testes | Status |
 |---|---|---|---|---|
-| S05 | Números reais em destaque (empresas atendidas, pedidos feitos pela IA, tarefas do funcionário Claude) | P-01 | CT-203 | pendente |
-| S06 | Animações curtas explicando o que ele faz ("o cliente manda mensagem → a IA fecha o pedido"; "a tarefa entra na fila → o Claude executa") e imagens geradas no Gemini | S04, P-02 | CT-204 | pendente |
 | S07 | Tecnologias: entram Go, Claude/OpenAI, MCP, Electron e Python. Seção nova Certificados (D-05) | S01 | CT-120, CT-121 | pendente |
 
 RF, RN e CT da E-01 entram nas seções 3, 5 e 7 quando cada sprint for feita.
@@ -198,6 +197,9 @@ RF, RN e CT da E-01 entram nas seções 3, 5 e 7 quando cada sprint for feita.
 | RF-54 | Sobre com foto, bio em duas versões (celular e computador), 3 selos (Zap CRUD, GV5, Agentes) e 3 cards (agentes de IA, sistemas, sites) | Alta | `src/components/sections/Sobre/index.tsx` | Implementado |
 | RF-58 | Experiência: linha do tempo com cargo, empresa, período, feitos e números; ponto aceso nos trabalhos atuais | Alta | `src/components/sections/Experiencia/index.tsx` | Implementado |
 | RF-55 | Tecnologias em 3 prateleiras de ícones | Alta | `src/components/sections/Tecnologias/index.tsx:19-55` | Implementado |
+| RF-59 | Números reais com contagem animada ao aparecer: 1.536 commits em 3 meses, 135 mil linhas de Go, 6 empresas atendidas por IA, 12 artigos em 14 min | Alta | `src/components/sections/AgentesEmAcao/index.tsx` (`NUMEROS`) | Implementado |
+| RF-60 | Animação do Zap CRUD: conversa de WhatsApp com as ferramentas da IA aparecendo e o pedido entrando no painel, em loop | Alta | `src/components/sections/AgentesEmAcao/index.tsx` (`ZAP`) | Implementado |
+| RF-61 | Animação do funcionário Claude: tarefa da fila para "Fazendo" e "Feito", barra de progresso e registro com os 12 artigos publicados | Alta | `src/components/sections/AgentesEmAcao/index.tsx` (`ARTIGOS`) | Implementado |
 | RF-100 | Lista "Produtos, sistemas e agentes de IA", começando por Zap CRUD, GV5 Insight, Torda e Leads | Alta | `src/components/sections/Projetos/index.tsx` (`PROJETOS_SAAS`) | Implementado |
 | RF-101 | Lista "Landing Pages & Institucionais" | Alta | `src/components/sections/Projetos/index.tsx:57-125` | Implementado |
 | RF-102 | Card expande ao clicar na imagem; um aberto por vez; ★ em destaque | Média | `src/components/sections/Projetos/index.tsx:154-163`, `:198` | Implementado |
@@ -235,7 +237,7 @@ Nenhum. O site é só front-end estático.
 
 | Rota | Tela |
 |---|---|
-| `/` | Página única com as seções Início, Sobre, Experiência, Tecnologias, Projetos e Contato |
+| `/` | Página única com as seções Início, Sobre, Experiência, Agentes em ação, Tecnologias, Projetos e Contato |
 
 ---
 
@@ -251,6 +253,7 @@ Nenhum. O site é só front-end estático.
 | RNF-04 | Compatibilidade | Bio e ícones com versão própria para celular | `src/components/sections/Sobre/index.tsx:92-115`; `Hero/index.tsx:186-195` | Alta |
 | RNF-06 | Usabilidade | Com "reduzir movimento" no sistema: sem estrelas cadentes, fundo 3D parado e espiral parada | `EstrelasCadentes/style.module.css`, `FundoEstelar/index.tsx`, `EspiralAcrecao/index.tsx` | Média |
 | RNF-07 | Eficiência | Espiral só anima com a seção visível (IntersectionObserver) | `EspiralAcrecao/index.tsx` | Média |
+| RNF-08 | Eficiência | Animações da seção "Agentes em ação" só andam com a seção visível; com "reduzir movimento" mostram direto o estado final | `AgentesEmAcao/index.tsx` (`usePassos`) | Média |
 | RNF-05 | Segurança | Links externos com `rel="noopener noreferrer"` | `src/components/sections/Projetos/index.tsx:179`, `:184` | Média |
 
 ### 4.2 Conformidade com a LGPD
@@ -321,7 +324,7 @@ Sem banco. Os dados são as constantes listadas na 6.1.
   /app            layout.tsx, page.tsx, global.css
   /components
     /layout       Cabecalho
-    /sections     Hero, Sobre, Experiencia, Tecnologias, Projetos, Contato
+    /sections     Hero, Sobre, Experiencia, AgentesEmAcao, Tecnologias, Projetos, Contato
     /ui           VidroLiquido (do Guia)
     /effects      BackgroundWrapper, FundoEstelar, EstrelasCadentes, EspiralAcrecao, HeroEffects, TechEffects, TransitionEffects
 ```
@@ -358,6 +361,9 @@ Sem banco. Os dados são as constantes listadas na 6.1.
 | CT-200 | RF-100, RF-101 | Listas de projetos | Rolar até Projetos | Duas categorias com todos os cards |
 | CT-201 | RF-102 | Expandir card | Clicar em dois cards seguidos | Só o último fica aberto |
 | CT-202 | RF-103 | Projeto sem repositório | Ver um card com `linkRepo: null` | Sem botão de repositório |
+| CT-210 | RF-59 | Números | Rolar até "Agentes em ação" | Os 4 números sobem do zero até o valor |
+| CT-211 | RF-60 | Zap CRUD | Esperar a conversa terminar | O pedido #128 entra na coluna "Novos" e o ciclo recomeça |
+| CT-212 | RF-61 | Funcionário Claude | Observar o quadro | A tarefa vai de Fila para Fazendo, a barra enche até 12/12 e a tarefa vai para Feito |
 | CT-300 | RF-150 | Contato | Clicar em cada cartão | Abre LinkedIn, GitHub, WhatsApp e e-mail |
 
 ---
@@ -387,6 +393,12 @@ Sem banco. Os dados são as constantes listadas na 6.1.
 | RF-58 | Experiência: linha do tempo com cargo, empresa, período, feitos e números; ponto aceso nos trabalhos atuais | Alta | `src/components/sections/Experiencia/index.tsx` | Implementado |
 | RF-58 | Experiência | CT-110 | `src/components/sections/Experiencia` | Implementado |
 | RF-55 | Tecnologias | CT-120 | `src/components/sections/Tecnologias/index.tsx` | Implementado |
+| RF-59 | Números reais com contagem animada ao aparecer: 1.536 commits em 3 meses, 135 mil linhas de Go, 6 empresas atendidas por IA, 12 artigos em 14 min | Alta | `src/components/sections/AgentesEmAcao/index.tsx` (`NUMEROS`) | Implementado |
+| RF-60 | Animação do Zap CRUD: conversa de WhatsApp com as ferramentas da IA aparecendo e o pedido entrando no painel, em loop | Alta | `src/components/sections/AgentesEmAcao/index.tsx` (`ZAP`) | Implementado |
+| RF-61 | Animação do funcionário Claude: tarefa da fila para "Fazendo" e "Feito", barra de progresso e registro com os 12 artigos publicados | Alta | `src/components/sections/AgentesEmAcao/index.tsx` (`ARTIGOS`) | Implementado |
+| RF-59 | Números | CT-210 | `src/components/sections/AgentesEmAcao` | Implementado |
+| RF-60 | Demo Zap CRUD | CT-211 | `src/components/sections/AgentesEmAcao` | Implementado |
+| RF-61 | Demo funcionário Claude | CT-212 | `src/components/sections/AgentesEmAcao` | Implementado |
 | RF-100 | Lista SaaS | CT-200 | `src/components/sections/Projetos/index.tsx` | Implementado |
 | RF-101 | Lista Landing | CT-200 | `src/components/sections/Projetos/index.tsx` | Implementado |
 | RF-102 | Expandir card | CT-201 | `src/components/sections/Projetos/index.tsx` | Implementado |

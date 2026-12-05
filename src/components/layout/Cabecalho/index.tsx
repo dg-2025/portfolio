@@ -21,9 +21,9 @@ const REDES_SOCIAIS = [
 ];
 
 const LINKS_NAV = [
-    { nome: "Início", href: "#inicio" },
     { nome: "Sobre", href: "#sobre" },
     { nome: "Experiência", href: "#experiencia" },
+    { nome: "Na prática", href: "#na-pratica" },
     { nome: "Stack", href: "#tecnologias" },
     { nome: "Projetos", href: "#projetos" },
     { nome: "Contato", href: "#contato" },
