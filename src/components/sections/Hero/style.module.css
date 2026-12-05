@@ -166,6 +166,7 @@
 .tituloDestaque {
     margin-top: 0.5rem; 
     display: inline-block;
+    font-size: 0.72em;
 }
 
 .gradienteMetalico {

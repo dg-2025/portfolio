@@ -95,7 +95,7 @@ const Hero = () => {
             <div className={styles.conteudoHeroBody}>
                 <div className={`${styles.badgeContainer} badge-container hero-anim-item`} style={{ willChange: 'transform, opacity' }}>
                     <div className={styles.badgeGlass}>
-                        <span className={styles.badgeText}>FULL STACK DEVELOPER</span>
+                        <span className={styles.badgeText}>ENGENHEIRO DE SOFTWARE</span>
                     </div>
                 </div>
 
@@ -103,13 +103,13 @@ const Hero = () => {
                     <span>
                         Daniel Gomes<br />
                         <span className={styles.tituloDestaque}>
-                            <span className={`${styles.gradienteMetalico} gradiente-metalico`}>Solution Engineer</span>
+                            <span className={`${styles.gradienteMetalico} gradiente-metalico`}>Agentes de IA & Automação</span>
                         </span>
                     </span>
                 </div>
 
                 <p className={`${styles.subtitulo} subtitulo hero-anim-item`} style={{ willChange: 'transform, opacity' }}>
-                    Especialista em arquitetar aplicações modernas com <span className={styles.textoDestaque}>Next.js</span> e <span className={styles.textoDestaque}>Supabase</span>, implementando fluxos financeiros complexos como <span className={styles.textoDestaque}>integração automatizada de APIs de Pix</span>, webhooks em tempo real e microsserviços corporativos com Java e AWS.
+                    Entendo o problema da empresa e construo a solução completa: o <span className={styles.textoDestaque}>sistema</span>, as <span className={styles.textoDestaque}>integrações</span> e os <span className={styles.textoDestaque}>agentes de IA</span> que executam o trabalho.
                 </p>
 
                 <div className={styles.containerBotoes}>

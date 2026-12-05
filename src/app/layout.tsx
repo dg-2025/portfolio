@@ -7,8 +7,16 @@ import BackgroundWrapper from "@/components/effects/BackgroundWrapper";
 const inter = Inter({ subsets: ["latin"], variable: "--fonte-inter" });
 
 export const metadata = {
-    title: "Daniel Gomes | Software Engineer & Full Stack Developer",
-    description: "Portfólio profissional de Daniel Gomes. Engenheiro de Software especializado no desenvolvimento de soluções digitais escaláveis, seguras e orientadas a resultados.",
+    title: "Daniel Gomes | Engenheiro de Software · Agentes de IA e Automação",
+    description: "Daniel Gomes, engenheiro de software. Construo o sistema completo de uma empresa e coloco agentes de IA trabalhando dentro dele: atendimento no WhatsApp, tarefas, conteúdo e operação. Criador do Zap CRUD.",
+    metadataBase: new URL("https://daniel-gomes.vercel.app"),
+    openGraph: {
+        title: "Daniel Gomes | Engenheiro de Software · Agentes de IA e Automação",
+        description: "Sistemas completos e agentes de IA que executam o trabalho. Criador do Zap CRUD.",
+        url: "https://daniel-gomes.vercel.app",
+        locale: "pt_BR",
+        type: "website",
+    },
     icons: {
         icon: '/icons/portfolio.png',      
     },
