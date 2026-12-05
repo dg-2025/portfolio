@@ -21,12 +21,12 @@ const REDES_SOCIAIS = [
 ];
 
 const LINKS_NAV = [
-    { nome: "Sobre", href: "#sobre" },
-    { nome: "Experiência", href: "#experiencia" },
-    { nome: "Na prática", href: "#na-pratica" },
-    { nome: "Stack", href: "#tecnologias" },
-    { nome: "Projetos", href: "#projetos" },
-    { nome: "Contato", href: "#contato" },
+    { nome: "Sobre", href: "/#sobre" },
+    { nome: "Experiência", href: "/#experiencia" },
+    { nome: "Na prática", href: "/#na-pratica" },
+    { nome: "Stack", href: "/#tecnologias" },
+    { nome: "Projetos", href: "/#projetos" },
+    { nome: "Contato", href: "/#contato" },
 ];
 
 const Cabecalho = () => {
@@ -84,7 +84,7 @@ const Cabecalho = () => {
                 
                 {/* Logo */}
                 <div className={`${styles.areaLateral} ${styles.areaEsquerda}`}>
-                    <a href="#inicio" className={styles.containerLogo} onClick={fecharMenu}>
+                    <a href="/#inicio" className={styles.containerLogo} onClick={fecharMenu}>
                         <span className={styles.logoTexto} style={{ marginLeft: 0 }}>
                             Daniel Gomes
                         </span>

@@ -22,6 +22,7 @@
 | 1.7 | 05/12/2026 | Claude Code | E-01/S05 e S06: seção nova "Agentes em ação" (`#na-pratica`, link "Na prática" no menu; "Início" saiu do menu porque o logo já leva ao topo). Números que contam ao aparecer (RF-59) e duas animações em React/CSS, sem biblioteca nova (P-02): atendimento do Zap CRUD com as ferramentas da IA e o pedido caindo no painel (RF-60), e o funcionário Claude movendo a tarefa no quadro e publicando os 12 artigos, com a conversa real de 02/12/2026 resumida (RF-61). Números vêm do git e dos registros (P-01: o CLI do Supabase não tem acesso ao banco do Zap CRUD, então não há contagem de pedidos). Testado: tsc, CT-210 a CT-212 a 1440 px e 390 px. SQL: nenhum. |
 | 1.8 | 05/12/2026 | Claude Code | E-01/S07: Tecnologias em 4 prateleiras (IA & Agentes; Front-End & Desktop; Back-End & Dados; Cloud & DevOps), com Claude, OpenAI, Gemini, MCP, WhatsApp/Meta API, Python, Electron, Go, Supabase, Fly.io e Google Cloud; saíram Burp Suite, Postman, Excel e JavaScript (RF-55). Seção nova Certificados (`#certificados`, entre Projetos e Contato) com 8 certificados: SENAI (Back-end, Front-end, Google Cloud, AWS, Power BI), AWS Academy (com link do Credly) e Cisco (RF-62, D-05). Corrigidas linhas trocadas nas tabelas de testes e na matriz. E-01 concluída. Testado: tsc, build, CT-120, CT-121 a 1440 px e 390 px. SQL: nenhum. |
 | 1.9 | 05/12/2026 | Claude Code | Revisão final da E-01: entre 768 e 1024 px o menu de 6 links quebrava "Na prática" em duas linhas e encostava no logo. O hambúrguer passa a valer até 1024 px; entre 1024 e 1280 px o menu fica mais compacto e os links não quebram (RF-04). Testado: tsc, build, CT-002 a 800 px e 1024 px. SQL: nenhum. |
+| 2.0 | 05/12/2026 | Claude Code | E-02/S10 a S12: projetos viram vitrine (4 grandes com print em janela de navegador, números e "Ver como funciona"; grade "Mais projetos" com filtro), cada um com página própria em `/projetos/[slug]` (problema, o que foi construído, como funciona, animação no Zap CRUD e no GV5 Insight, stack, WhatsApp com mensagem citando o projeto, "Copiar link", Open Graph próprio). `/na-pratica` com "Agentes em ação" sozinha. Projetos num arquivo só (`src/conteudo/projetos.ts`); animações em `AgentesEmAcao/Demos.tsx`; links do menu agora `/#secao` para funcionar fora da home. `sitemap.xml` e `robots.txt` (resolve o A-01). Certificados refeitos em lista tipo currículo (D-10). Saiu o card que expandia e a borda elétrica (D-11). Testado: tsc, build (22 páginas estáticas), CT-121, CT-200 a CT-204 a 1440 px e 390 px. SQL: nenhum. |
 
 ---
 
@@ -69,8 +70,10 @@ Site de página única (one-page) em **Next.js 16 + React 19**, sem banco e sem 
 | Experiência (`#experiencia`) | Visitante | GV5 Assessoria, Zap CRUD e FATEC em linha do tempo |
 | Agentes em ação (`#na-pratica`) | Visitante | Números reais e as animações do Zap CRUD e do funcionário Claude |
 | Tecnologias (`#tecnologias`) | Visitante | 4 prateleiras de ícones da stack |
-| Projetos (`#projetos`) | Visitante | Cards de "Produtos, sistemas e agentes de IA" e "Landing Pages & Institucionais", com demo e repositório |
-| Certificados (`#certificados`) | Visitante | 8 certificados (SENAI, AWS Academy, Cisco) |
+| Projetos (`#projetos`) | Visitante | Vitrine: 4 projetos grandes e a grade "Mais projetos" com filtro; cada um leva à sua página |
+| Página do projeto (`/projetos/[slug]`) | Quem recebe o link | Problema, o que foi feito, como funciona, animação, stack e WhatsApp |
+| Na prática (`/na-pratica`) | Quem recebe o link | Só os números e as animações dos agentes |
+| Certificados (`#certificados`) | Visitante | Lista de 8 certificados (SENAI, AWS Academy, Cisco) |
 | Contato (`#contato`) | Visitante | LinkedIn, GitHub, WhatsApp e e-mail |
 
 #### Dor que resolve
@@ -152,6 +155,22 @@ Atualizar o portfólio para contar quem o Daniel é hoje: engenheiro de software
 
 Todas as sprints (S01 a S09) concluídas em 05/12/2026; o registro de cada uma está no Histórico de Revisões.
 
+#### E-02 — Vitrine de projetos com link próprio (pedida e concluída em 05/12/2026)
+
+O Daniel achou a seção de projetos feia e os certificados "com cara de IA", e pediu: "é a minha vitrine do que eu faço", com links separados para mandar uma parte só ("dá uma olhada no meu projeto, vê como funciona").
+
+| ID | Decisão | Bloqueia |
+|---|---|---|
+| D-09 | Cada projeto ganha página própria (`/projetos/[slug]`), não modal: dá para mandar o link e aparece no Google. | — |
+| D-10 | Visual sóbrio na vitrine e nos certificados: sem borda elétrica, brilho, ícone colorido nem estrela de destaque. Print grande, texto curto, números. | — |
+| D-11 | O card antigo que expandia ao clicar sai (a página do projeto faz esse papel). Todos os projetos continuam (P-03). | — |
+
+| Sprint | Entrega | Testes | Status |
+|---|---|---|---|
+| S10 | Vitrine na home + `src/conteudo/projetos.ts` + `MolduraNavegador` | CT-200 | concluída |
+| S11 | `/projetos/[slug]`, `/na-pratica`, animações reaproveitadas, menu com `/#secao`, sitemap e robots | CT-201 a CT-204, CT-005 | concluída |
+| S12 | Certificados em lista tipo currículo | CT-121 | concluída |
+
 #### Ideias soltas (ainda sem conversa)
 
 | Ideia | Informado por | Data |
@@ -171,7 +190,7 @@ Todas as sprints (S01 a S09) concluídas em 05/12/2026; o registro de cada uma e
 
 **2. Apresentação.** O Hero entra com animação em sequência (selo, título, subtítulo, botões), tem vídeo de fundo que só toca visível e imagens que seguem o mouse no computador. O Sobre e as Tecnologias animam quando entram na tela.
 
-**3. Projetos.** Duas listas em constantes, cada projeto com imagem, descrição, tags, demo e repositório. Clicar na imagem expande o card; só um card fica aberto por vez.
+**3. Projetos.** Vitrine: os projetos moram num arquivo só (`src/conteudo/projetos.ts`). Na home, os 4 principais aparecem grandes (print numa janela de navegador, números, stack) e o resto numa grade com filtro Todos/Sistemas/Sites. Cada projeto tem página própria em `/projetos/[slug]` (problema, o que foi construído, como funciona, animação quando existe, stack, chamada para o WhatsApp), feita para o Daniel mandar o link. A seção "Agentes em ação" também tem página própria, `/na-pratica`.
 
 **4. Contato.** Quatro cartões com link direto, animados ao entrar na tela.
 
@@ -197,14 +216,16 @@ Todas as sprints (S01 a S09) concluídas em 05/12/2026; o registro de cada uma e
 | RF-54 | Sobre com foto, bio em duas versões (celular e computador), 3 selos (Zap CRUD, GV5, Agentes) e 3 cards (agentes de IA, sistemas, sites) | Alta | `src/components/sections/Sobre/index.tsx` | Implementado |
 | RF-58 | Experiência: linha do tempo com cargo, empresa, período, feitos e números; ponto aceso nos trabalhos atuais | Alta | `src/components/sections/Experiencia/index.tsx` | Implementado |
 | RF-55 | Tecnologias em 4 prateleiras de ícones: IA & Agentes (Claude, OpenAI, Gemini, MCP, WhatsApp API, Meta API, Python), Front-End & Desktop, Back-End & Dados (com Go e Supabase) e Cloud & DevOps | Alta | `src/components/sections/Tecnologias/index.tsx` (`PRATELEIRAS`) | Implementado |
-| RF-62 | Certificados: 8 cards com emissor, carga horária e ano; o da AWS Academy leva ao Credly (D-05) | Média | `src/components/sections/Certificados/index.tsx` (`CERTIFICADOS`) | Implementado |
+| RF-62 | Certificados: lista tipo currículo (ano, nome, emissor e carga horária), do mais novo ao mais antigo, sem ícone nem brilho; o da AWS Academy tem "Verificar" para o Credly (D-05) | Média | `src/components/sections/Certificados/index.tsx` (`CERTIFICADOS`) | Implementado |
 | RF-59 | Números reais com contagem animada ao aparecer: 1.536 commits em 3 meses, 135 mil linhas de Go, 6 empresas atendidas por IA, 12 artigos em 14 min | Alta | `src/components/sections/AgentesEmAcao/index.tsx` (`NUMEROS`) | Implementado |
 | RF-60 | Animação do Zap CRUD: conversa de WhatsApp com as ferramentas da IA aparecendo e o pedido entrando no painel, em loop | Alta | `src/components/sections/AgentesEmAcao/index.tsx` (`ZAP`) | Implementado |
 | RF-61 | Animação do funcionário Claude: tarefa da fila para "Fazendo" e "Feito", barra de progresso e registro com os 12 artigos publicados | Alta | `src/components/sections/AgentesEmAcao/index.tsx` (`ARTIGOS`) | Implementado |
-| RF-100 | Lista "Produtos, sistemas e agentes de IA", começando por Zap CRUD, GV5 Insight, Torda e Leads | Alta | `src/components/sections/Projetos/index.tsx` (`PROJETOS_SAAS`) | Implementado |
-| RF-101 | Lista "Landing Pages & Institucionais" | Alta | `src/components/sections/Projetos/index.tsx:57-125` | Implementado |
-| RF-102 | Card expande ao clicar na imagem; um aberto por vez; ★ em destaque | Média | `src/components/sections/Projetos/index.tsx:154-163`, `:198` | Implementado |
-| RF-103 | Botões de demo e repositório só quando o link existe | Alta | `src/components/sections/Projetos/index.tsx:178-188` | Implementado |
+| RF-100 | Vitrine: Zap CRUD, GV5 Insight, Torda e Leads grandes, alternando lado, com print em moldura de navegador, números, stack e os botões "Ver como funciona" e "Ver no ar" | Alta | `src/components/sections/Projetos/index.tsx`, `src/conteudo/projetos.ts` (`principal: true`) | Implementado |
+| RF-101 | "Mais projetos": grade com filtro Todos / Sistemas / Sites; o card inteiro leva à página do projeto | Alta | `src/components/sections/Projetos/index.tsx` (`FILTROS`) | Implementado |
+| RF-102 | Página própria de cada projeto em `/projetos/[slug]`: selo, nome, resumo, print, números, problema, o que foi construído, como funciona, animação (Zap CRUD e GV5 Insight), stack, chamada para o WhatsApp com mensagem citando o projeto e 3 outros projetos. Título, descrição e Open Graph próprios | Alta | `src/app/projetos/[slug]/page.tsx` | Implementado |
+| RF-103 | Botões "Ver no ar" e "Código" só quando o link existe; "Copiar link" usa o menu de compartilhar do celular ou copia o endereço | Alta | `src/app/projetos/[slug]/page.tsx`, `BotaoCompartilhar.tsx` | Implementado |
+| RF-104 | `/na-pratica`: a seção "Agentes em ação" sozinha, com título e Open Graph próprios, para mandar por link | Média | `src/app/na-pratica/page.tsx` | Implementado |
+| RF-10 | `sitemap.xml` (home, `/na-pratica` e cada projeto) e `robots.txt` | Média | `src/app/sitemap.ts`, `src/app/robots.ts` | Implementado |
 | RF-150 | Cartões de LinkedIn, GitHub, WhatsApp e e-mail | Alta | `src/components/sections/Contato/index.tsx:12-40`, `:88-95` | Implementado |
 
 ### 3.3 Detalhamento dos Requisitos
@@ -212,7 +233,7 @@ Todas as sprints (S01 a S09) concluídas em 05/12/2026; o registro de cada uma e
 #### RF-03 — Cabeçalho que esconde ao rolar
 - **Ator:** visitante.
 - **Fluxo principal:** 1. Rola para baixo → cabeçalho some. 2. Rola para cima → volta. 3. Clica num link → vai à âncora da seção.
-- **Critérios de aceite:** [ ] os 5 links levam às âncoras `#inicio`, `#sobre`, `#tecnologias`, `#projetos`, `#contato`.
+- **Critérios de aceite:** [ ] os 6 links levam a `/#sobre`, `/#experiencia`, `/#na-pratica`, `/#tecnologias`, `/#projetos`, `/#contato`, inclusive a partir das páginas de projeto.
 - **Fonte:** `src/components/layout/Cabecalho/index.tsx:22-29`, `:31`
 
 #### RF-52 — Vídeo do Hero só visível
@@ -221,14 +242,16 @@ Todas as sprints (S01 a S09) concluídas em 05/12/2026; o registro de cada uma e
 - **Requisitos relacionados:** RNF-01, RN-02
 - **Fonte:** `src/components/sections/Hero/index.tsx:84-104`
 
-#### RF-102 — Expandir card de projeto
-- **Fluxo principal:** 1. Clica na imagem → o card abre. 2. Clica em outro → o anterior fecha.
-- **Critérios de aceite:** [ ] nunca há dois cards abertos.
-- **Fonte:** `src/components/sections/Projetos/index.tsx:198`
+#### RF-102 — Página do projeto
+- **Ator:** quem recebeu o link do Daniel, ou quem clicou na vitrine.
+- **Fluxo principal:** 1. Abre `/projetos/zap-crud`. 2. Lê o problema, o que foi feito e como funciona. 3. Vê a animação rodando. 4. Fala no WhatsApp ou vai para outro projeto.
+- **Fluxo alternativo:** slug que não existe → 404 (`dynamicParams = false`).
+- **Critérios de aceite:** [ ] cada página tem título e imagem próprios ao compartilhar; [ ] as páginas são geradas no build.
+- **Fonte:** `src/app/projetos/[slug]/page.tsx`
 
 #### RF-103 — Links do projeto
-- **Fluxo alternativo:** `linkDemo` ou `linkRepo` nulo → o botão não aparece.
-- **Fonte:** `src/components/sections/Projetos/index.tsx:178-188`
+- **Fluxo alternativo:** `linkNoAr` ou `linkCodigo` ausente → o botão não aparece.
+- **Fonte:** `src/app/projetos/[slug]/page.tsx`, `src/components/sections/Projetos/index.tsx`
 
 ### 3.4 Endpoints e Server Actions
 
@@ -238,7 +261,10 @@ Nenhum. O site é só front-end estático.
 
 | Rota | Tela |
 |---|---|
-| `/` | Página única com as seções Início, Sobre, Experiência, Agentes em ação, Tecnologias, Projetos e Contato |
+| `/` | Página única com as seções Início, Sobre, Experiência, Agentes em ação, Tecnologias, Projetos, Certificados e Contato |
+| `/projetos/[slug]` | Página de um projeto (16, geradas no build a partir de `src/conteudo/projetos.ts`) |
+| `/na-pratica` | Só a seção "Agentes em ação" |
+| `/sitemap.xml`, `/robots.txt` | Para o Google |
 
 ---
 
@@ -271,8 +297,8 @@ O site não coleta dado pessoal (sem formulário, cookie ou analytics no código
 |---|---|---|
 | RN-01 | O efeito de mouse do Hero não roda em telas com menos de 768 px (`Hero/index.tsx:65`) | RF-53 |
 | RN-02 | O vídeo do Hero toca com 10% da seção visível (`Hero/index.tsx:99`) | RF-52 |
-| RN-03 | Projeto sem `linkDemo`/`linkRepo` não mostra o botão correspondente (`Projetos/index.tsx:178-188`) | RF-103 |
-| RN-04 | Só um card de projeto aberto por vez (`Projetos/index.tsx:198`) | RF-102 |
+| RN-03 | Projeto sem `linkNoAr`/`linkCodigo` não mostra o botão correspondente | RF-103 |
+| RN-04 | Projeto com `principal: true` vai para o topo da vitrine; os outros vão para a grade com filtro | RF-100, RF-101 |
 
 ---
 
@@ -280,7 +306,7 @@ O site não coleta dado pessoal (sem formulário, cookie ou analytics no código
 
 ### 6.1 Visão arquitetural
 
-Next.js App Router com uma rota só. Componentes separados em `layout`, `sections` e `effects`, cada um com `index.tsx` + `style.module.css`. Conteúdo em constantes no topo de cada seção (`CARDS`, `PRATELEIRAS`, `PROJETOS_SAAS`, `PROJETOS_LANDING`, `contatos`).
+Next.js App Router: a home (`/`), uma página por projeto (`/projetos/[slug]`, estática) e `/na-pratica`. Componentes separados em `layout`, `sections`, `ui` e `effects`, cada um com `index.tsx` + `style.module.css`. Os projetos ficam em `src/conteudo/projetos.ts` (usado pela vitrine, pelas páginas e pelo sitemap); o resto do conteúdo fica em constantes no topo de cada seção (`CARDS`, `PRATELEIRAS`, `CERTIFICADOS`, `contatos`). As animações do Zap CRUD e do funcionário Claude ficam em `AgentesEmAcao/Demos.tsx` e aparecem na home e nas páginas dos dois projetos.
 
 ### 6.2 Diagrama de arquitetura
 
@@ -322,11 +348,14 @@ Sem banco. Os dados são as constantes listadas na 6.1.
   /img-projetos   imagem de cada projeto
   /videos         blackhole.webm (Hero)
 /src
-  /app            layout.tsx, page.tsx, global.css
+  /app            layout.tsx, page.tsx, global.css, sitemap.ts, robots.ts
+    /projetos/[slug]  página de cada projeto + BotaoCompartilhar
+    /na-pratica   "Agentes em ação" sozinha
+  /conteudo       projetos.ts (fonte única dos projetos)
   /components
     /layout       Cabecalho
-    /sections     Hero, Sobre, Experiencia, AgentesEmAcao, Tecnologias, Projetos, Contato
-    /ui           VidroLiquido (do Guia)
+    /sections     Hero, Sobre, Experiencia, AgentesEmAcao (+ Demos), Tecnologias, Projetos, Certificados, Contato
+    /ui           VidroLiquido (do Guia), MolduraNavegador
     /effects      BackgroundWrapper, FundoEstelar, EstrelasCadentes, EspiralAcrecao, HeroEffects, TechEffects, TransitionEffects
 ```
 
@@ -360,10 +389,13 @@ Sem banco. Os dados são as constantes listadas na 6.1.
 | CT-103 | RF-54 | Bio responsiva | Abrir no celular e no computador | Cada um mostra a sua versão |
 | CT-110 | RF-58 | Experiência | Rolar até a seção | GV5, Zap CRUD e FATEC na linha do tempo; ponto aceso nos atuais |
 | CT-120 | RF-55 | Tecnologias | Rolar até a seção | 4 prateleiras: IA & Agentes, Front-End & Desktop, Back-End & Dados, Cloud & DevOps |
-| CT-121 | RF-62 | Certificados | Rolar até a seção; clicar no da AWS Academy | 8 cards (1 coluna no celular, 4 no computador); o da AWS Academy abre o Credly |
-| CT-200 | RF-100, RF-101 | Listas de projetos | Rolar até Projetos | Duas categorias com todos os cards |
-| CT-201 | RF-102 | Expandir card | Clicar em dois cards seguidos | Só o último fica aberto |
-| CT-202 | RF-103 | Projeto sem repositório | Ver um card com `linkRepo: null` | Sem botão de repositório |
+| CT-121 | RF-62 | Certificados | Rolar até a seção; clicar em "Verificar" | 8 linhas do mais novo ao mais antigo; "Verificar" abre o Credly |
+| CT-200 | RF-100, RF-101 | Vitrine | Rolar até Projetos; trocar o filtro | 4 projetos grandes; a grade mostra só sistemas ou só sites conforme o filtro |
+| CT-201 | RF-102 | Página do projeto | Abrir `/projetos/zap-crud` direto pelo link | Página completa com a animação rodando; título "Zap CRUD \| Daniel Gomes" |
+| CT-202 | RF-103 | Projeto sem link | Abrir `/projetos/torda` | Sem "Ver no ar" nem "Código"; "Copiar link" funciona |
+| CT-203 | RF-102 | Slug errado | Abrir `/projetos/nao-existe` | 404 |
+| CT-204 | RF-104 | Na prática | Abrir `/na-pratica` | Números e as duas animações; menu leva de volta às seções da home |
+| CT-005 | RF-10 | Sitemap | Abrir `/sitemap.xml` | Home, `/na-pratica` e as 16 páginas de projeto |
 | CT-210 | RF-59 | Números | Rolar até "Agentes em ação" | Os 4 números sobem do zero até o valor |
 | CT-211 | RF-60 | Zap CRUD | Esperar a conversa terminar | O pedido #128 entra na coluna "Novos" e o ciclo recomeça |
 | CT-212 | RF-61 | Funcionário Claude | Observar o quadro | A tarefa vai de Fila para Fazendo, a barra enche até 12/12 e a tarefa vai para Feito |
@@ -396,10 +428,12 @@ Sem banco. Os dados são as constantes listadas na 6.1.
 | RF-59 | Números | CT-210 | `src/components/sections/AgentesEmAcao` | Implementado |
 | RF-60 | Demo Zap CRUD | CT-211 | `src/components/sections/AgentesEmAcao` | Implementado |
 | RF-61 | Demo funcionário Claude | CT-212 | `src/components/sections/AgentesEmAcao` | Implementado |
-| RF-100 | Lista SaaS | CT-200 | `src/components/sections/Projetos/index.tsx` | Implementado |
-| RF-101 | Lista Landing | CT-200 | `src/components/sections/Projetos/index.tsx` | Implementado |
-| RF-102 | Expandir card | CT-201 | `src/components/sections/Projetos/index.tsx` | Implementado |
-| RF-103 | Links do projeto | CT-202 | `src/components/sections/Projetos/index.tsx` | Implementado |
+| RF-100 | Vitrine principais | CT-200 | `src/components/sections/Projetos/index.tsx` | Implementado |
+| RF-101 | Grade com filtro | CT-200 | `src/components/sections/Projetos/index.tsx` | Implementado |
+| RF-102 | Página do projeto | CT-201, CT-203 | `src/app/projetos/[slug]` | Implementado |
+| RF-103 | Links do projeto | CT-202 | `src/app/projetos/[slug]` | Implementado |
+| RF-104 | Na prática | CT-204 | `src/app/na-pratica/page.tsx` | Implementado |
+| RF-10 | Sitemap e robots | CT-005 | `src/app/sitemap.ts`, `src/app/robots.ts` | Implementado |
 | RF-150 | Contato | CT-300 | `src/components/sections/Contato/index.tsx` | Implementado |
 
 ---
@@ -435,7 +469,6 @@ Sem banco. Os dados são as constantes listadas na 6.1.
 
 | ID | Achado |
 |---|---|
-| A-01 | Não existem `robots` nem `sitemap` em `src/app` (Open Graph entrou na S01). |
 | A-02 | Tailwind 4 está instalado e ligado no PostCSS (`postcss.config.mjs:3`), mas os estilos são CSS Modules. |
 | A-04 | `README.md` é o padrão do `create-next-app`. |
 
