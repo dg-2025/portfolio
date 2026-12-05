@@ -326,7 +326,6 @@ export const PROJETOS: Projeto[] = [
         selo: "Site institucional",
         imagem: "/img-projetos/hesperides.webp",
         linkNoAr: "https://hesperides-three.vercel.app",
-        linkCodigo: "https://github.com/dg-2025/Hesperides",
         stack: ["Next.js", "Anime.js", "YouTube"],
         problema: "Indústria com 50 anos de história e nenhuma presença que mostrasse isso.",
         construi: ["História, serviços e portfólio industrial.", "Vídeos, mapa, formulário e WhatsApp."],
