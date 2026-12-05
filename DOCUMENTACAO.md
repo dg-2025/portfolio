@@ -1,0 +1,423 @@
+# Documentação do Software — Portfólio Daniel Gomes
+
+| Campo | Valor |
+|---|---|
+| **Versão do documento** | 1.0 |
+| **Data** | 04/12/2026 |
+| **Autor(es)** | Claude Code, a pedido do Daniel |
+| **Status** | Em revisão |
+| **Aprovado por** | A confirmar (Daniel) |
+
+## Histórico de Revisões
+
+| Versão | Data | Autor | Descrição da alteração |
+|---|---|---|---|
+| 1.0 | 04/12/2026 | Claude Code | Criação do documento a partir do código (`main`, `d450aeb`). Plano E-01 (reposicionamento) na 2.8. |
+| 1.1 | 04/12/2026 | Claude Code | E-01/S08: espiral de acreção com a stack atual no lugar da imagem Fibonacci (RF-56); estrelas cadentes em espiral e fundo Three.js puxado para o buraco negro (RF-06, RF-07); coluna de ícones do celular removida (D-07); "reduzir movimento" respeitado. Testado: tsc, build, CT-003, CT-104, CT-105 no navegador (1440 px e 390 px). SQL: nenhum. |
+
+---
+
+## Sumário
+
+1. [Visão Geral](#1-visão-geral)
+2. [Escopo do Projeto](#2-escopo-do-projeto)
+3. [Requisitos Funcionais](#3-requisitos-funcionais)
+4. [Requisitos Não Funcionais](#4-requisitos-não-funcionais)
+5. [Regras de Negócio](#5-regras-de-negócio)
+6. [Projeto e Arquitetura do Software](#6-projeto-e-arquitetura-do-software)
+7. [Plano e Casos de Teste](#7-plano-e-casos-de-teste)
+8. [Matriz de Rastreabilidade](#8-matriz-de-rastreabilidade)
+9. [Glossário](#9-glossário)
+10. [Anexos e Referências](#10-anexos-e-referências)
+
+---
+
+## 1. Visão Geral
+
+### 1.1 Propósito do documento
+
+Único documento do projeto: diz o que o portfólio faz hoje (a partir do código) e, na 2.8, o que vai ser feito. Qualquer pessoa ou IA que for mexer no site começa por aqui.
+
+**Fonte da verdade:** o código da `main`, commit `d450aeb` (15/07/2026), lido em 04/12/2026. Onde o texto do site e este documento divergirem, vale o código.
+
+**Como ler:**
+
+| Domínio | O que cobre | RF, RN | CT |
+|---|---|---|---|
+| 1. Estrutura e navegação | Layout raiz, cabeçalho, rolagem por seção, fundos e transições | 01–49 | 001–099 |
+| 2. Apresentação | Hero, Sobre e Tecnologias | 50–99 | 100–199 |
+| 3. Projetos | Vitrine de projetos em duas categorias | 100–149 | 200–299 |
+| 4. Contato | Canais de contato | 150–199 | 300–399 |
+| RNF | Desempenho, compatibilidade, acessibilidade | RNF-01… | 400–449 |
+
+### 1.2 Descrição resumida do sistema
+
+Site de página única (one-page) em **Next.js 16 + React 19**, sem banco e sem login, que apresenta o Daniel Gomes como profissional de software: quem ele é, a stack, os projetos e como falar com ele. O visual é escuro, com fundo estelar em 3D (Three.js), vídeo de buraco negro no topo e animações com Anime.js.
+
+| Parte | Quem usa | O que faz |
+|---|---|---|
+| Hero (`#inicio`) | Visitante | Nome, título, frase de apresentação, botões "Ver Portfólio" e LinkedIn |
+| Sobre (`#sobre`) | Visitante | Foto, bio (versão celular e computador), 3 selos e 3 cards de especialidade |
+| Tecnologias (`#tecnologias`) | Visitante | 3 prateleiras de ícones da stack |
+| Projetos (`#projetos`) | Visitante | Cards de "SaaS & Sistemas Completos" e "Landing Pages & Institucionais", com demo e repositório |
+| Contato (`#contato`) | Visitante | LinkedIn, GitHub, WhatsApp e e-mail |
+
+#### Dor que resolve
+
+- Mostrar num lugar só o trabalho do Daniel, com link para o sistema rodando e para o código (`src/components/sections/Projetos/index.tsx:10-125`).
+
+#### Uso em produção
+
+Sem banco nem analytics no código: não há contagem de uso. Endereço publicado: `daniel-gomes.vercel.app` (informado pelo Daniel e conferido em 04/12/2026). O card do próprio portfólio aponta para outro endereço (A-05).
+
+#### Público e papéis
+
+| Público | Papel no sistema | Como usa |
+|---|---|---|
+| Visitante (recrutador, cliente, colega) | Sem login | Rola as seções, abre demos e repositórios, chama no contato |
+| Daniel | Dono | Edita o conteúdo direto no código (as listas ficam em constantes dentro de cada seção) |
+
+### 1.3 Stakeholders
+
+| Nome / Papel | Responsabilidade | Contato |
+|---|---|---|
+| Daniel Gomes | Dono, conteúdo e aprovação do plano | Os do próprio site (seção Contato) |
+
+---
+
+## 2. Escopo do Projeto
+
+### 2.1 Objetivos do projeto
+
+- Apresentar o Daniel profissionalmente e levar o visitante aos projetos e ao contato (botões do Hero e do Contato).
+
+### 2.2 In Scope (Dentro do escopo)
+
+- As 5 seções da 1.2, o cabeçalho com menu e os efeitos visuais de fundo.
+
+### 2.3 Out of Scope (Fora do escopo)
+
+- Banco de dados, login, formulário e blog: não existem no código. Público-alvo específico (emprego ou cliente) ficou para depois (Daniel, 04/12/2026).
+
+### 2.4 Premissas
+
+- As imagens dos projetos ficam em `public/img-projetos/` e os ícones em `public/icons/`.
+
+### 2.5 Restrições
+
+- Conteúdo fixo no código: trocar texto ou projeto exige editar o componente e publicar de novo.
+
+### 2.6 Riscos identificados
+
+| ID | Risco | Probabilidade | Impacto | Mitigação |
+|---|---|---|---|---|
+| R-01 | Prints de sistemas reais (GV5, Zap CRUD) mostrarem dado de cliente | Média | Alto | D-04 da E-01: dado sensível borrado ou trocado antes de publicar |
+
+### 2.7 Entregáveis
+
+- O site em `src/`, os arquivos de `public/` e este documento.
+
+### 2.8 Evoluções planejadas
+
+**Em andamento:** E-01, aprovada pelo Daniel em 04/12/2026 com autonomia total ("analisa tudo e dá o seu melhor"). Próxima: S09.
+
+#### E-01 — Reposicionamento: engenheiro de software com foco em agentes de IA (aprovada em 04/12/2026)
+
+Atualizar o portfólio para contar quem o Daniel é hoje: engenheiro de software que constrói o sistema inteiro de uma empresa e coloca agentes de IA trabalhando dentro dele. Provas principais: o sistema da GV5 Assessoria (com o funcionário Claude) e o Zap CRUD (SaaS de atendimento com IA no WhatsApp, em produção). Entra também material visual: prints reais, números e pequenas animações explicando o que ele faz.
+
+| ID | Decisão / Pendência | Bloqueia |
+|---|---|---|
+| D-01 | Título: "Engenheiro de Software \| Agentes de IA e Automação". Sai "Solution Engineer" (no mercado é cargo de pré-venda) e "Analista de Sistemas". | — |
+| D-02 | Frase de apresentação: "Entendo o problema da empresa e construo a solução completa: o sistema, as integrações e os agentes de IA que executam o trabalho." | — |
+| D-03 | O portfólio não fala com um público específico por enquanto (nem só recrutador, nem só cliente). | — |
+| D-04 | Print de sistema real só com nome, telefone, e-mail e valor de cliente borrados ou trocados. | — |
+| D-06 | A identidade visual fica: buraco negro no topo encaixado no cabeçalho, estrelas sendo puxadas para ele, fundo estelar. As mudanças são de conteúdo; melhoria visual só refinando esse conceito, nunca trocando. | — |
+| D-07 | Celular: a coluna de ícones flutuantes do Hero sai (sobrepõe o menu e corta o texto; print do Daniel, 04/12/2026). | — |
+| D-08 | Botões e menu usam o vidro líquido salvo no Guia, no lugar do vidro fosco atual. O Guia limita a 1 ou 2 por tela. | — |
+| D-05 | Certificados que entram: Desenvolvedor Front-end, Desenvolvedor Back-end, AWS Cloud Practitioner Foundational, Google Cloud Foundations e Power BI. O de Eletricista Instalador Predial fica fora. | — |
+| P-01 | Números do Zap CRUD (pedidos, conversas, empresas): ler o banco de produção só com contagens agregadas, depois do `npx supabase login` e `link` do Daniel. | S05 |
+| P-02 | Animações: componente animado dentro do site (Remotion Player) ou vídeo curto renderizado (`.webm`, como o do Hero). | S06 |
+| P-03 | Projetos antigos (Burger Lab, DG-Drop, 04 Sorteios...): ficam todos, abaixo dos novos, ou alguns saem. | S04 |
+
+| Sprint | Entrega | Depende de | Testes | Status |
+|---|---|---|---|---|
+| S01 | Hero e metadados: título, frase e `metadata` do layout com o posicionamento novo (D-01, D-02) | — | CT-101, CT-102 | pendente |
+| S02 | Sobre: bio nova (GV5, Zap CRUD, IA, FATEC) e 3 cards: Agentes de IA, Sistemas completos, Sites | S01 | CT-103 | pendente |
+| S03 | Seção nova Experiência: GV5 Assessoria (PJ, ago/2026 até hoje) e Zap CRUD (fundador, set/2026 até hoje) | S02 | CT-110 | pendente |
+| S04 | Projetos: Zap CRUD e GV5 Insight no topo com prints reais (D-04), mais o Torda e as automações; antigos abaixo (P-03) | S03, P-03 | CT-201, CT-202 | pendente |
+| S05 | Números reais em destaque (empresas atendidas, pedidos feitos pela IA, tarefas do funcionário Claude) | P-01 | CT-203 | pendente |
+| S06 | Animações curtas explicando o que ele faz ("o cliente manda mensagem → a IA fecha o pedido"; "a tarefa entra na fila → o Claude executa") e imagens geradas no Gemini | S04, P-02 | CT-204 | pendente |
+| S07 | Tecnologias: entram Go, Claude/OpenAI, MCP, Electron e Python. Seção nova Certificados (D-05) | S01 | CT-120, CT-121 | pendente |
+| S09 | Vidro líquido do Guia (`ui/efeitos/vidro-liquido.md`, exatamente como aprovado) nos botões do Hero e no menu; tokens de `ui/tokens` no `global.css` | S08 | CT-106 | pendente |
+
+RF, RN e CT da E-01 entram nas seções 3, 5 e 7 quando cada sprint for feita.
+
+#### Ideias soltas (ainda sem conversa)
+
+| Ideia | Informado por | Data |
+|---|---|---|
+| Atualizar currículo e LinkedIn no mesmo posicionamento depois do portfólio | Daniel | 04/12/2026 |
+
+---
+
+## 3. Requisitos Funcionais
+
+### Convenção de ID
+`RF-XX`, faixa por domínio (tabela da 1.1). Prioridade: **Alta** = sem ela o site não cumpre o objetivo da 2.1 (apresentar e levar ao contato); **Média** = melhora a experiência.
+
+### 3.1 Visão funcional por domínio
+
+**1. Estrutura e navegação.** O layout raiz monta, uma vez só, o fundo estelar, as transições entre seções e o cabeçalho fixo; a página empilha as 5 seções. A rolagem encaixa no começo de cada seção (`scroll-snap`). O cabeçalho some ao rolar para baixo, volta ao rolar para cima e vira menu hambúrguer no celular.
+
+**2. Apresentação.** O Hero entra com animação em sequência (selo, título, subtítulo, botões), tem vídeo de fundo que só toca visível e imagens que seguem o mouse no computador. O Sobre e as Tecnologias animam quando entram na tela.
+
+**3. Projetos.** Duas listas em constantes, cada projeto com imagem, descrição, tags, demo e repositório. Clicar na imagem expande o card; só um card fica aberto por vez.
+
+**4. Contato.** Quatro cartões com link direto, animados ao entrar na tela.
+
+### 3.2 Lista de Requisitos Funcionais
+
+| ID | Descrição | Prioridade | Origem | Status |
+|---|---|---|---|---|
+| RF-01 | Layout raiz com fundo estelar 3D, transições e cabeçalho fixos | Média | `src/app/layout.tsx:26-36` | Implementado |
+| RF-02 | Página única com as 5 seções em ordem | Alta | `src/app/page.tsx:9-20` | Implementado |
+| RF-03 | Cabeçalho com links de seção e redes, escondendo ao rolar para baixo | Alta | `src/components/layout/Cabecalho/index.tsx:9-29` | Implementado |
+| RF-04 | Menu hambúrguer no celular, fecha ao escolher a seção | Alta | `src/components/layout/Cabecalho/index.tsx:133-160` | Implementado |
+| RF-05 | Rolagem com encaixe no início de cada seção | Média | `src/app/global.css:26`, `:60-61` | Implementado |
+| RF-06 | Estrelas cadentes entram girando em espiral e encolhem no buraco negro | Média | `src/components/effects/EstrelasCadentes/style.module.css` (`@keyframes sukuna`) | Implementado |
+| RF-07 | Estrelas do fundo 3D escorrem para o alto da tela (buraco negro) e renascem na borda | Média | `src/components/effects/FundoEstelar/index.tsx` (`useFrame`) | Implementado |
+| RF-50 | Hero com selo, nome, título, subtítulo e botões "Ver Portfólio" e LinkedIn | Alta | `src/components/sections/Hero/index.tsx:141-170` | Implementado |
+| RF-51 | Animação de entrada do Hero | Média | `src/components/sections/Hero/index.tsx:15-30` | Implementado |
+| RF-52 | Vídeo de fundo do Hero toca só quando a seção está visível | Média | `src/components/sections/Hero/index.tsx:84-104` | Implementado |
+| RF-53 | A espiral do Hero segue o mouse (só acima de 768 px) | Média | `src/components/sections/Hero/index.tsx:36-48` | Implementado |
+| RF-56 | Espiral de acreção (só computador, >= 1024 px): espiral áurea girando, 12 ícones da stack atual caindo por ela até um núcleo e renascendo na borda; pausa fora da tela | Média | `src/components/effects/EspiralAcrecao/index.tsx` | Implementado |
+| RF-54 | Sobre com foto, bio em duas versões (celular e computador), 3 selos e 3 cards | Alta | `src/components/sections/Sobre/index.tsx:9-25`, `:85-140` | Implementado |
+| RF-55 | Tecnologias em 3 prateleiras de ícones | Alta | `src/components/sections/Tecnologias/index.tsx:19-55` | Implementado |
+| RF-100 | Lista "SaaS & Sistemas Completos" | Alta | `src/components/sections/Projetos/index.tsx:10-55` | Implementado |
+| RF-101 | Lista "Landing Pages & Institucionais" | Alta | `src/components/sections/Projetos/index.tsx:57-125` | Implementado |
+| RF-102 | Card expande ao clicar na imagem; um aberto por vez; ★ em destaque | Média | `src/components/sections/Projetos/index.tsx:154-163`, `:198` | Implementado |
+| RF-103 | Botões de demo e repositório só quando o link existe | Alta | `src/components/sections/Projetos/index.tsx:178-188` | Implementado |
+| RF-150 | Cartões de LinkedIn, GitHub, WhatsApp e e-mail | Alta | `src/components/sections/Contato/index.tsx:12-40`, `:88-95` | Implementado |
+
+### 3.3 Detalhamento dos Requisitos
+
+#### RF-03 — Cabeçalho que esconde ao rolar
+- **Ator:** visitante.
+- **Fluxo principal:** 1. Rola para baixo → cabeçalho some. 2. Rola para cima → volta. 3. Clica num link → vai à âncora da seção.
+- **Critérios de aceite:** [ ] os 5 links levam às âncoras `#inicio`, `#sobre`, `#tecnologias`, `#projetos`, `#contato`.
+- **Fonte:** `src/components/layout/Cabecalho/index.tsx:22-29`, `:31`
+
+#### RF-52 — Vídeo do Hero só visível
+- **Fluxo principal:** 1. Seção com 10% visível → `play()`. 2. Saiu da tela → `pause()`.
+- **Critérios de aceite:** [ ] fora do Hero, o vídeo fica pausado.
+- **Requisitos relacionados:** RNF-01, RN-02
+- **Fonte:** `src/components/sections/Hero/index.tsx:84-104`
+
+#### RF-102 — Expandir card de projeto
+- **Fluxo principal:** 1. Clica na imagem → o card abre. 2. Clica em outro → o anterior fecha.
+- **Critérios de aceite:** [ ] nunca há dois cards abertos.
+- **Fonte:** `src/components/sections/Projetos/index.tsx:198`
+
+#### RF-103 — Links do projeto
+- **Fluxo alternativo:** `linkDemo` ou `linkRepo` nulo → o botão não aparece.
+- **Fonte:** `src/components/sections/Projetos/index.tsx:178-188`
+
+### 3.4 Endpoints e Server Actions
+
+Nenhum. O site é só front-end estático.
+
+### 3.5 Telas
+
+| Rota | Tela |
+|---|---|
+| `/` | Página única com as 5 seções |
+
+---
+
+## 4. Requisitos Não Funcionais
+
+### 4.1 Lista de Requisitos Não Funcionais (ISO 25010)
+
+| ID | Característica | Descrição | Critério de Aceite / Métrica | Prioridade |
+|---|---|---|---|---|
+| RNF-01 | Eficiência | Vídeo do Hero pausado fora da tela | `threshold: 0.1`, `src/components/sections/Hero/index.tsx:99` | Média |
+| RNF-02 | Eficiência | Movimento do mouse limitado a 1 cálculo a cada 40 ms, listener `passive` | `src/components/sections/Hero/index.tsx:66-68`, `:82` | Média |
+| RNF-03 | Eficiência | Animações de seção rodam uma vez (observer desligado depois) | `src/components/sections/Sobre/index.tsx:50` | Média |
+| RNF-04 | Compatibilidade | Bio e ícones com versão própria para celular | `src/components/sections/Sobre/index.tsx:92-115`; `Hero/index.tsx:186-195` | Alta |
+| RNF-06 | Usabilidade | Com "reduzir movimento" no sistema: sem estrelas cadentes, fundo 3D parado e espiral parada | `EstrelasCadentes/style.module.css`, `FundoEstelar/index.tsx`, `EspiralAcrecao/index.tsx` | Média |
+| RNF-07 | Eficiência | Espiral só anima com a seção visível (IntersectionObserver) | `EspiralAcrecao/index.tsx` | Média |
+| RNF-05 | Segurança | Links externos com `rel="noopener noreferrer"` | `src/components/sections/Projetos/index.tsx:179`, `:184` | Média |
+
+### 4.2 Conformidade com a LGPD
+
+O site não coleta dado pessoal (sem formulário, cookie ou analytics no código). Nenhum princípio tem implementação própria.
+
+---
+
+## 5. Regras de Negócio
+
+### 5.1 Lista de Regras de Negócio
+
+| ID | Descrição | Requisitos Relacionados |
+|---|---|---|
+| RN-01 | O efeito de mouse do Hero não roda em telas com menos de 768 px (`Hero/index.tsx:65`) | RF-53 |
+| RN-02 | O vídeo do Hero toca com 10% da seção visível (`Hero/index.tsx:99`) | RF-52 |
+| RN-03 | Projeto sem `linkDemo`/`linkRepo` não mostra o botão correspondente (`Projetos/index.tsx:178-188`) | RF-103 |
+| RN-04 | Só um card de projeto aberto por vez (`Projetos/index.tsx:198`) | RF-102 |
+
+---
+
+## 6. Projeto e Arquitetura do Software
+
+### 6.1 Visão arquitetural
+
+Next.js App Router com uma rota só. Componentes separados em `layout`, `sections` e `effects`, cada um com `index.tsx` + `style.module.css`. Conteúdo em constantes no topo de cada seção (`CARDS`, `PRATELEIRAS`, `PROJETOS_SAAS`, `PROJETOS_LANDING`, `contatos`).
+
+### 6.2 Diagrama de arquitetura
+
+```mermaid
+flowchart TD
+    L[layout.tsx] --> BG[BackgroundWrapper / FundoEstelar 3D]
+    L --> TR[TransitionEffects]
+    L --> CB[Cabecalho]
+    L --> P[page.tsx]
+    P --> H[Hero + HeroEffects]
+    P --> S[Sobre]
+    P --> T[Tecnologias + TechEffects]
+    P --> PR[Projetos]
+    P --> C[Contato]
+```
+
+### 6.3 Stack Tecnológica
+
+| Camada | Tecnologia |
+|---|---|
+| Framework | Next.js 16.2.5, React 19.2.4, TypeScript 5 |
+| 3D | three 0.184, @react-three/fiber 9.6, @react-three/drei 10.7, maath 0.10 |
+| Animação | animejs 3.2.2 |
+| Ícones | react-icons 5.6 |
+| Estilo | CSS Modules + `src/app/global.css`; Tailwind 4 instalado no PostCSS (`postcss.config.mjs:3`) |
+| Fonte | Inter (`next/font/google`) |
+| Hospedagem | Vercel (A confirmar no painel; endereço `portfolio-dg.vercel.app`) |
+
+### 6.4 Modelo de Dados
+
+Sem banco. Os dados são as constantes listadas na 6.1.
+
+### 6.5 Estrutura de Pastas do Projeto
+
+```text
+/public
+  /icons          ícones e logo
+  /imagens        foto de perfil e artes do Hero
+  /img-projetos   imagem de cada projeto
+  /videos         blackhole.webm (Hero)
+/src
+  /app            layout.tsx, page.tsx, global.css
+  /components
+    /layout       Cabecalho
+    /sections     Hero, Sobre, Tecnologias, Projetos, Contato
+    /effects      BackgroundWrapper, FundoEstelar, EstrelasCadentes, EspiralAcrecao, HeroEffects, TechEffects, TransitionEffects
+```
+
+### 6.6 Infraestrutura e como rodar
+
+- `npm install` → `npm run dev` (local), `npm run build` (produção). Sem variáveis de ambiente.
+
+---
+
+## 7. Plano e Casos de Teste
+
+### 7.1 Estratégia e Ambientes
+
+- **Estratégia:** casos derivados do código; não há teste automatizado. Critério de pronto: `npx tsc --noEmit` e `npm run build` sem erro, e conferência visual no navegador (computador e celular).
+- **Ambientes:** local (`npm run dev`) e produção na Vercel.
+
+### 7.2 Casos de Teste
+
+| ID | Ref. | Cenário | Passos | Resultado Esperado |
+|---|---|---|---|---|
+| CT-001 | RF-03 | Navegar pelo cabeçalho | Clicar em cada link | Vai para a seção certa |
+| CT-002 | RF-04 | Menu no celular | Largura < 768 px, abrir menu, escolher seção | Menu fecha e a página vai à seção |
+| CT-003 | RF-06, RF-07 | Estrelas puxadas | Abrir `/` e observar 10 s | Riscos curvam em direção ao buraco negro; pontos do fundo escorrem para o alto |
+| CT-104 | RF-56 | Espiral | Abrir em tela >= 1024 px | Ícones descem pela espiral até o núcleo e renascem na borda |
+| CT-105 | RNF-06 | Movimento reduzido | Ligar "reduzir movimento" no sistema e abrir `/` | Sem estrelas cadentes; espiral e fundo parados |
+| CT-100 | RF-50 | Hero carrega | Abrir `/` | Selo, nome, título e botões aparecem animados |
+| CT-101 | RF-52 | Vídeo pausa | Rolar até Projetos | Vídeo do Hero pausado |
+| CT-102 | RF-53 | Mouse no Hero | Mexer o mouse no computador | Imagens se deslocam; no celular não |
+| CT-103 | RF-54 | Bio responsiva | Abrir no celular e no computador | Cada um mostra a sua versão |
+| CT-120 | RF-55 | Tecnologias | Rolar até a seção | 3 prateleiras com ícones |
+| CT-200 | RF-100, RF-101 | Listas de projetos | Rolar até Projetos | Duas categorias com todos os cards |
+| CT-201 | RF-102 | Expandir card | Clicar em dois cards seguidos | Só o último fica aberto |
+| CT-202 | RF-103 | Projeto sem repositório | Ver um card com `linkRepo: null` | Sem botão de repositório |
+| CT-300 | RF-150 | Contato | Clicar em cada cartão | Abre LinkedIn, GitHub, WhatsApp e e-mail |
+
+---
+
+## 8. Matriz de Rastreabilidade
+
+| Requisito | Descrição | Caso(s) de Teste | Localização no Código | Status |
+|---|---|---|---|---|
+| RF-01 | Layout raiz | CT-100 | `src/app/layout.tsx` | Implementado |
+| RF-02 | Página única | CT-200 | `src/app/page.tsx` | Implementado |
+| RF-03 | Cabeçalho | CT-001 | `src/components/layout/Cabecalho/index.tsx` | Implementado |
+| RF-04 | Menu celular | CT-002 | `src/components/layout/Cabecalho/index.tsx` | Implementado |
+| RF-05 | Encaixe de rolagem | CT-001 | `src/app/global.css` | Implementado |
+| RF-06 | Estrelas em espiral | CT-003 | `src/components/effects/EstrelasCadentes` | Implementado |
+| RF-07 | Fundo puxado | CT-003 | `src/components/effects/FundoEstelar/index.tsx` | Implementado |
+| RF-56 | Espiral de acreção | CT-104 | `src/components/effects/EspiralAcrecao` | Implementado |
+| RF-50 | Hero | CT-100 | `src/components/sections/Hero/index.tsx` | Implementado |
+| RF-51 | Animação do Hero | CT-100 | `src/components/sections/Hero/index.tsx` | Implementado |
+| RF-52 | Vídeo visível | CT-101 | `src/components/sections/Hero/index.tsx` | Implementado |
+| RF-53 | Mouse no Hero | CT-102 | `src/components/sections/Hero/index.tsx` | Implementado |
+| RF-56 | Espiral de acreção (só computador, >= 1024 px): espiral áurea girando, 12 ícones da stack atual caindo por ela até um núcleo e renascendo na borda; pausa fora da tela | Média | `src/components/effects/EspiralAcrecao/index.tsx` | Implementado |
+| RF-54 | Sobre | CT-103 | `src/components/sections/Sobre/index.tsx` | Implementado |
+| RF-55 | Tecnologias | CT-120 | `src/components/sections/Tecnologias/index.tsx` | Implementado |
+| RF-100 | Lista SaaS | CT-200 | `src/components/sections/Projetos/index.tsx` | Implementado |
+| RF-101 | Lista Landing | CT-200 | `src/components/sections/Projetos/index.tsx` | Implementado |
+| RF-102 | Expandir card | CT-201 | `src/components/sections/Projetos/index.tsx` | Implementado |
+| RF-103 | Links do projeto | CT-202 | `src/components/sections/Projetos/index.tsx` | Implementado |
+| RF-150 | Contato | CT-300 | `src/components/sections/Contato/index.tsx` | Implementado |
+
+---
+
+## 9. Glossário
+
+| Termo | Definição |
+|---|---|
+| Seção snap | Seção com a classe `.secao-snap`, onde a rolagem encaixa |
+| Prateleira | Grupo de ícones da seção Tecnologias |
+| Destaque (★) | Projeto com `destaque: true` |
+| Zap CRUD | SaaS de atendimento com IA no WhatsApp criado pelo Daniel (E-01) |
+| GV5 Insight | Sistema interno da GV5 Assessoria feito pelo Daniel (E-01) |
+
+---
+
+## 10. Anexos e Referências
+
+### 10.1 Referências
+
+- Repositório: `https://github.com/dg-2025/portfolio`
+- Guia do Daniel: `Cerebro/Guia/conhecimento/arquitetura/landing-page.md`
+
+### 10.2 Histórico do projeto
+
+12 commits, de 22/01/2026 (`e52162b`, "deploy inicial") a 15/07/2026 (`d450aeb`, "ajustes no css"). Últimas mudanças de conteúdo: "atualizando projetos" (`c8dbc4c`, 15/07/2026).
+
+### 10.3 Pendências
+
+- O projeto não tem `CLAUDE.md` (o Guia pede o modelo de landing page na raiz).
+
+### 10.4 Achados
+
+| ID | Achado |
+|---|---|
+| A-01 | Não existem `robots`, `sitemap` nem metadados Open Graph em `src/app`. |
+| A-02 | Tailwind 4 está instalado e ligado no PostCSS (`postcss.config.mjs:3`), mas os estilos são CSS Modules. |
+| A-03 | O texto do site (Hero, Sobre, `metadata`) ainda apresenta "Solution Engineer" e o foco Next.js + Supabase + Pix (`Hero/index.tsx:151-157`, `layout.tsx:10-11`), diferente do posicionamento da E-01. |
+| A-04 | `README.md` é o padrão do `create-next-app`. |
+| A-05 | O card "Portfólio Daniel Gomes" aponta para `portfolio-dg.vercel.app` (`Projetos/index.tsx:77-83`), que em 04/12/2026 abre o site de outra pessoa. O endereço certo é `daniel-gomes.vercel.app`. |
+
+### 10.5 Como este documento foi levantado
+
+Leitura do código da `main` (`d450aeb`), do `package.json` e do histórico do git em 04/12/2026. Sem banco.

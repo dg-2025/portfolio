@@ -30,12 +30,39 @@ const Estrelas = (props: any) => {
         return positions;
     }, []);
 
+    // E-01/S08: as estrelas escorrem para o buraco negro (alto da tela) e renascem na borda da esfera.
+    const atrator = useMemo(() => new THREE.Vector3(), []);
+    const reduzido = useMemo(
+        () => typeof window !== "undefined" && matchMedia("(prefers-reduced-motion: reduce)").matches,
+        []
+    );
+
     useFrame((state, delta) => {
-        if (referencia.current) {
-            const dt = Math.min(delta, 0.1);
-            referencia.current.rotation.x -= dt / 10;
-            referencia.current.rotation.y -= dt / 15;
+        const pontos = referencia.current;
+        if (!pontos || reduzido) return;
+        const dt = Math.min(delta, 0.1);
+        pontos.rotation.x -= dt / 10;
+        pontos.rotation.y -= dt / 15;
+
+        // o buraco negro fica no alto da tela; levado para o espaço local (que gira) a cada quadro
+        atrator.set(0, 0.55, 0);
+        pontos.worldToLocal(atrator);
+        const pos = pontos.geometry.attributes.position as THREE.BufferAttribute;
+        const arr = pos.array as Float32Array;
+        for (let i = 0; i < arr.length; i += 3) {
+            const dx = atrator.x - arr[i], dy = atrator.y - arr[i + 1], dz = atrator.z - arr[i + 2];
+            const d = Math.sqrt(dx * dx + dy * dy + dz * dz);
+            if (d < 0.04) {
+                // caiu: renasce num ponto aleatório da casca da esfera
+                const u = Math.random() * 2 - 1, a = Math.random() * Math.PI * 2, s = Math.sqrt(1 - u * u);
+                arr[i] = s * Math.cos(a) * 1.2; arr[i + 1] = s * Math.sin(a) * 1.2; arr[i + 2] = u * 1.2;
+                continue;
+            }
+            // gravidade fraca: mais rápido perto do centro, com teto
+            const v = Math.min(0.012 / (d * d), 0.25) * dt;
+            arr[i] += (dx / d) * v; arr[i + 1] += (dy / d) * v; arr[i + 2] += (dz / d) * v;
         }
+        pos.needsUpdate = true;
     });
 
     return (

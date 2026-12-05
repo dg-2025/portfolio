@@ -3,15 +3,13 @@
 import React, { useEffect, useRef, memo } from "react";
 import Image from "next/image";
 import anime from "animejs";
-import { FaReact, FaJs, FaHtml5, FaCss3, FaNodeJs, FaAws, FaJava } from "react-icons/fa";
-import { SiNextdotjs, SiTailwindcss, SiTypescript, SiSupabase } from "react-icons/si";
 import styles from "./style.module.css";
 import HeroEffects from '@/components/effects/HeroEffects';
+import EspiralAcrecao from '@/components/effects/EspiralAcrecao';
 
 const Hero = () => {
     const containerRef = useRef<HTMLDivElement>(null);
-    const fibonacciRef = useRef<HTMLImageElement>(null);
-    const iconsHeroRef = useRef<HTMLImageElement>(null);
+    const espiralRef = useRef<HTMLDivElement>(null);
     const videoRef = useRef<HTMLVideoElement>(null);
 
     useEffect(() => {
@@ -21,7 +19,6 @@ const Hero = () => {
         anime.set('.botao-animado', {
             translateY: 40, opacity: 0, scale: 0.8
         });
-        anime.set('.icone-mobile', { scale: 0, opacity: 0 });
 
         const tl = anime.timeline({
             easing: 'easeOutCubic',
@@ -35,38 +32,6 @@ const Hero = () => {
             .add({ targets: '.subtitulo', translateY: 0, opacity: 1, filter: 'blur(0px)', duration: 1000 }, '-=900')
             .add({ targets: '.botao-animado', translateY: 0, opacity: 1, scale: 1, duration: 1000, delay: anime.stagger(100) }, '-=600');
 
-        anime({
-            targets: '.icone-mobile',
-            scale: [0, 1],
-            opacity: [0, 1],
-            translateY: [50, 0],
-            duration: 1000,
-            delay: anime.stagger(100, { start: 500 }),
-            complete: () => { iniciarFlutuacao(); }
-        });
-
-        function iniciarFlutuacao() {
-            anime({
-                targets: '.icone-mobile',
-                translateY: () => anime.random(-10, 10),
-                translateX: () => anime.random(-5, 5),
-                duration: () => anime.random(3000, 5000),
-                direction: 'alternate',
-                loop: true,
-                easing: 'easeInOutSine'
-            });
-        }
-
-        anime({
-            targets: ['.imagem-fibonacci', '.imagem-icons-hero'],
-            marginTop: [
-                { value: -15, duration: 6000, easing: 'easeInOutSine' },
-                { value: 15, duration: 7000, easing: 'easeInOutSine' }
-            ],
-            loop: true,
-            direction: 'alternate'
-        });
-
         let lastTime = 0;
         const handleMouseMove = (e: MouseEvent) => {
             if (window.innerWidth < 768) return;
@@ -77,11 +42,8 @@ const Hero = () => {
             const x = (e.clientX / window.innerWidth - 0.5) * 2;
             const y = (e.clientY / window.innerHeight - 0.5) * 2;
 
-            if (fibonacciRef.current) {
-                fibonacciRef.current.style.transform = `translate3d(${x * 15}px, ${y * 15}px, 0)`;
-            }
-            if (iconsHeroRef.current) {
-                iconsHeroRef.current.style.transform = `translate3d(calc(-50% + ${x * -35}px), calc(-50% + ${y * -35}px), 0)`;
+            if (espiralRef.current) {
+                espiralRef.current.style.transform = `translate3d(${x * -18}px, ${y * -18}px, 0)`;
             }
         };
 
@@ -111,9 +73,6 @@ const Hero = () => {
             if (containerRef.current) observerVideo.unobserve(containerRef.current);
             anime.remove('.hero-anim-item');
             anime.remove('.botao-animado');
-            anime.remove('.imagem-fibonacci');
-            anime.remove('.imagem-icons-hero');
-            anime.remove('.icone-mobile');
         };
     }, []);
 
@@ -172,38 +131,8 @@ const Hero = () => {
             </div>
 
             <div className={styles.containerVisualDireito}>
-                <div className={styles.wrapperFibonacci}>
-                    <Image
-                        src="/imagens/Fibonacci.png"
-                        alt="Fibonacci Spiral"
-                        width={800}
-                        height={800}
-                        className={`${styles.imagemFibonacci} imagem-fibonacci`}
-                        priority
-                        ref={fibonacciRef}
-                        style={{ willChange: 'transform' }}
-                    />
-                </div>
-                <Image
-                    src="/icons/icons.png"
-                    alt="Tech Icons"
-                    width={650}
-                    height={650}
-                    className={`${styles.imagemIconsHero} imagem-icons-hero`}
-                    priority
-                    ref={iconsHeroRef}
-                    style={{ willChange: 'transform' }}
-                />
-
-                <div className={styles.areaIconesMobile}>
-                    <div className={`${styles.iconeMobile} ${styles.neonBlue} ${styles.icReact} icone-mobile ic-react`}><FaReact /></div>
-                    <div className={`${styles.iconeMobile} ${styles.neonYellow} ${styles.icJs} icone-mobile ic-js`}><FaJs /></div>
-                    <div className={`${styles.iconeMobile} ${styles.neonWhite} ${styles.icNext} icone-mobile ic-next`}><SiNextdotjs /></div>
-                    <div className={`${styles.iconeMobile} ${styles.neonBlueDark} ${styles.icTs} icone-mobile ic-ts`}><SiTypescript /></div>
-                    <div className={`${styles.iconeMobile} ${styles.neonOrange} ${styles.icJava} icone-mobile ic-java`}><FaJava /></div>
-                    <div className={`${styles.iconeMobile} ${styles.neonGold} ${styles.icAws} icone-mobile ic-aws`}><FaAws /></div>
-                    <div className={`${styles.iconeMobile} ${styles.neonGreen} ${styles.icNode} icone-mobile ic-node`}><SiSupabase /></div>
-                    <div className={`${styles.iconeMobile} ${styles.neonCyan} ${styles.icTailwind} icone-mobile ic-tailwind`}><SiTailwindcss /></div>
+                <div className={styles.wrapperEspiral} ref={espiralRef}>
+                    <EspiralAcrecao />
                 </div>
             </div>
         </div>

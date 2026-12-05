@@ -1,0 +1,91 @@
+.espiral {
+    position: relative;
+    width: 400px;
+    height: 400px;
+    pointer-events: none;
+}
+
+@media (min-width: 1280px) {
+    .espiral {
+        width: 520px;
+        height: 520px;
+    }
+}
+
+.linhas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+.giro {
+    transform-origin: 50% 50%;
+    animation: girar 140s linear infinite;
+}
+
+@keyframes girar {
+    to { transform: rotate(-360deg); }
+}
+
+.aro {
+    fill: none;
+    stroke: rgba(255, 255, 255, 0.28);
+    stroke-width: 1;
+}
+
+.aroFraco {
+    fill: none;
+    stroke: rgba(255, 255, 255, 0.1);
+    stroke-width: 1;
+}
+
+.braco {
+    fill: none;
+    stroke: rgba(255, 255, 255, 0.45);
+    stroke-width: 1.2;
+    filter: drop-shadow(0 0 6px rgba(112, 66, 248, 0.6));
+}
+
+.bracoFraco {
+    fill: none;
+    stroke: rgba(255, 174, 0, 0.22);
+    stroke-width: 1;
+}
+
+.numeros {
+    fill: rgba(255, 255, 255, 0.35);
+    font-size: 9px;
+    letter-spacing: 0.12em;
+}
+
+.nucleo {
+    filter: drop-shadow(0 0 14px rgba(255, 154, 60, 0.7));
+}
+
+/* Ícone: a posição vem do JS a partir do centro; o centro do ícone fica no ponto da espiral */
+.icone {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 46px;
+    height: 46px;
+    margin: -23px 0 0 -23px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    font-size: 22px;
+    color: var(--cor);
+    background: rgba(8, 6, 20, 0.6);
+    border: 1px solid color-mix(in srgb, var(--cor) 45%, transparent);
+    box-shadow: 0 0 14px color-mix(in srgb, var(--cor) 45%, transparent),
+        inset 0 0 6px color-mix(in srgb, var(--cor) 25%, transparent);
+    opacity: 0;
+    will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .giro { animation: none; }
+}

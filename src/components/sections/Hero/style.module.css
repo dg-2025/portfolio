@@ -17,8 +17,8 @@
     align-items: flex-start;
     padding-top: 100px;
     padding-bottom: 80px;
-    padding-left: 1.5rem; 
-    padding-right: 80px; 
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
     z-index: 30; 
 }
 
@@ -94,131 +94,14 @@
     }
 }
 
-.wrapperFibonacci {
-    position: relative;
+.wrapperEspiral {
     display: none;
+    transition: transform 0.6s ease-out;
 }
 
 @media (min-width: 1024px) {
-    .wrapperFibonacci { display: block; }
+    .wrapperEspiral { display: block; }
 }
-
-.imagemFibonacci {
-    display: none;
-    object-fit: contain;
-    animation: spin-fibonacci 120s linear infinite;
-    mix-blend-mode: screen;
-    opacity: 0.6;
-}
-
-@media (min-width: 768px) {
-    .imagemFibonacci {
-        display: block;
-        width: 400px;
-        height: 400px;
-    }
-}
-
-@media (min-width: 1280px) {
-    .imagemFibonacci {
-        width: 520px;
-        height: 520px;
-    }
-}
-
-@keyframes spin-fibonacci { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-
-.imagemIconsHero {
-    display: none;
-    object-fit: contain;
-    opacity: 1;
-    filter: drop-shadow(0 0 15px rgba(255, 255, 255, 0.15)) saturate(1.4) brightness(1.1);
-    z-index: 2;
-}
-
-@media (min-width: 1024px) {
-    .imagemIconsHero { display: block; }
-}
-
-@media (min-width: 768px) {
-    .imagemIconsHero {
-        position: absolute;
-        top: 50%;
-        left: 50%;
-        width: 300px;
-        height: 300px;
-        transform: translate(-50%, -50%);
-    }
-}
-
-@media (min-width: 1280px) {
-    .imagemIconsHero {
-        width: 550px;
-        height: 550px;
-    }
-}
-
-.areaIconesMobile {
-    position: relative;
-    width: 100%; 
-    max-width: 120px;
-    height: 520px;
-    margin-right: 0px;
-    display: block;
-}
-
-@media (min-width: 1024px) {
-    .areaIconesMobile { display: none; }
-}
-
-.iconeMobile {
-    position: absolute;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 50%;
-    background: rgba(10, 10, 25, 0.4); 
-    backdrop-filter: blur(4px);
-    -webkit-backdrop-filter: blur(4px);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    z-index: 5; 
-    animation: hyperNeon 3s infinite ease-in-out alternate;
-    transform: translateZ(0);
-    will-change: transform;
-}
-
-@keyframes hyperNeon {
-    0% {
-        box-shadow: 0 0 8px var(--glow-color), inset 0 0 2px var(--glow-color);
-        border-color: rgba(255, 255, 255, 0.2);
-        transform: scale(1);
-        filter: hue-rotate(0deg);
-    }
-    100% {
-        box-shadow: 0 0 15px var(--glow-color), inset 0 0 5px var(--glow-color); 
-        border-color: var(--glow-color);
-        transform: scale(1.05); 
-        filter: hue-rotate(15deg) brightness(1.1); 
-    }
-}
-
-.neonBlue      { --glow-color: #00d2ff; color: #00d2ff; }
-.neonYellow    { --glow-color: #f9e324; color: #f9e324; }
-.neonWhite     { --glow-color: #ffffff; color: #ffffff; }
-.neonBlueDark  { --glow-color: #3178C6; color: #3178C6; }
-.neonOrange    { --glow-color: #ff9100; color: #ff9100; }
-.neonGold      { --glow-color: #FF9900; color: #FF9900; }
-.neonGreen     { --glow-color: #25d366; color: #25d366; }
-.neonCyan      { --glow-color: #06B6D4; color: #06B6D4; }
-
-.icNode { width: 38px; height: 38px; font-size: 20px; top: 2%; right: 5px; }
-.icJs { width: 48px; height: 48px; font-size: 26px; top: 12%; right: 40px; } 
-.icNext { width: 42px; height: 42px; font-size: 24px; top: 25%; right: 5px; }
-.icReact { width: 65px; height: 65px; font-size: 38px; top: 40%; right: 10px; transform: translateY(-50%); z-index: 6; } 
-.icJava { width: 40px; height: 40px; font-size: 22px; top: 58%; right: 45px; } 
-.icTs { width: 44px; height: 44px; font-size: 24px; top: 70%; right: 5px; }
-.icAws { width: 50px; height: 50px; font-size: 28px; top: 82%; right: 20px; } 
-.icTailwind { width: 36px; height: 36px; font-size: 18px; top: 95%; right: 10px; }
 
 .badgeContainer {
     position: relative;

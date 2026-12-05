@@ -51,6 +51,8 @@
   );
   border-radius: 100%;
   filter: drop-shadow(0 0 5px rgba(255, 174, 0, 0.4));
+  transform-origin: right center;
+  transform: rotate(-14deg);
 }
 
 .nucleo {
@@ -76,15 +78,22 @@
   .estrelaCorpo { animation-name: sukunaMobile; }
 }
 
+/* E-01/S08: a estrela entra girando (rotate antes do translate = órbita) e acelera perto do centro */
 @keyframes sukuna {
-  0% { transform: translateX(60vw) scale(1); opacity: 0; }
-  20% { opacity: 1; }
-  80% { opacity: 1; }
-  100% { transform: translateX(0px) scale(0.1); opacity: 0; }
+  0% { transform: rotate(0deg) translateX(60vw) scale(1); opacity: 0; }
+  15% { opacity: 1; }
+  60% { transform: rotate(28deg) translateX(30vw) scale(0.8); }
+  85% { opacity: 1; }
+  100% { transform: rotate(95deg) translateX(0px) scale(0.1); opacity: 0; }
 }
 
 @keyframes sukunaMobile {
-  0% { transform: translateX(45vw) scale(0.8); opacity: 0; }
-  20% { opacity: 1; }
-  100% { transform: translateX(0px) scale(0.1); opacity: 0; }
+  0% { transform: rotate(0deg) translateX(45vw) scale(0.8); opacity: 0; }
+  15% { opacity: 1; }
+  60% { transform: rotate(28deg) translateX(22vw) scale(0.6); }
+  100% { transform: rotate(95deg) translateX(0px) scale(0.1); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .containerEstrelasCadentes { display: none; }
 }
