@@ -223,6 +223,23 @@
     max-width: 720px;
 }
 
+/* E-05: vídeos gravados lado a lado (2 por linha também no celular) e demos empilhadas */
+.videos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--espaco-5);
+}
+
+@media (max-width: 767px) {
+    .videos { gap: var(--espaco-2); }
+}
+
+.demos {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espaco-5);
+}
+
 .stack {
     list-style: none;
     display: flex;

@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 |---|---|
-| **Versão do documento** | 2.2 |
+| **Versão do documento** | 2.3 |
 | **Data** | 05/12/2026 |
 | **Autor(es)** | Claude Code, a pedido do Daniel |
 | **Status** | Em revisão |
@@ -25,6 +25,7 @@
 | 2.0 | 05/12/2026 | Claude Code | E-02/S10 a S12: projetos viram vitrine (4 grandes com print em janela de navegador, números e "Ver como funciona"; grade "Mais projetos" com filtro), cada um com página própria em `/projetos/[slug]` (problema, o que foi construído, como funciona, animação no Zap CRUD e no GV5 Insight, stack, WhatsApp com mensagem citando o projeto, "Copiar link", Open Graph próprio). `/na-pratica` com "Agentes em ação" sozinha. Projetos num arquivo só (`src/conteudo/projetos.ts`); animações em `AgentesEmAcao/Demos.tsx`; links do menu agora `/#secao` para funcionar fora da home. `sitemap.xml` e `robots.txt` (resolve o A-01). Certificados refeitos em lista tipo currículo (D-10). Saiu o card que expandia e a borda elétrica (D-11). Testado: tsc, build (22 páginas estáticas), CT-121, CT-200 a CT-204 a 1440 px e 390 px. SQL: nenhum. |
 | 2.1 | 05/12/2026 | Claude Code | E-03/S13: levantamento de tudo que está no ar (GitHub dg-2025 e gv5-assessoria, Vercel da GV5, pastas do computador; a Vercel pessoal não estava logada). Saíram as imagens geradas por IA e os projetos fora do ar (D-12, D-13). Entraram Direcionado, Animaqui, Estúdio DG e 6 sites feitos na GV5 (D-14), todos com print real; Torda e Estúdio DG com print da janela do app. Logos oficiais em `public/logos/` (D-15). Filtro "Produtos"; celular com um card por linha e botões sem quebrar. Testado: tsc, build (23 páginas), CT-200, CT-201 a 1440 px e 390 px. SQL: nenhum. |
 | 2.2 | 05/12/2026 | Claude Code | E-04/S14: celular refeito no padrão compacto do Guia e do Animaqui (D-16 a D-19). Modo leve para celular e aparelho fraco (`useAparelhoLeve`): sem fundo 3D (céu em CSS no lugar), 6 estrelas cadentes em vez de 20, sem as animações de entrada/rolagem e sem as linhas da Stack; sem desfoque de fundo nos cards. 2 por linha em Mais projetos, Certificados, Contato e Sobre (3 ícones); textos longos escondidos no celular; botões do Hero lado a lado; seções sem altura de tela cheia (`.secao-snap`) e sem encaixe na rolagem. Uma cor de destaque só (`--gradiente-destaque` e `--cor-destaque-claro`); saíram rosa, ciano e o lilás antigo. Página no celular de 17.133 px para 8.634 px. Testado: tsc, build (23 páginas), CT-006, CT-007, CT-200 a 360 px e 1440 px. SQL: nenhum. |
+| 2.3 | 05/12/2026 | Claude Code | E-05/S15: páginas do Zap CRUD, GV5 Insight e Direcionado reescritas a partir do código de cada projeto (estudo por 3 agentes, só leitura), corrigindo o que estava errado: no Zap CRUD a IA só preenche a ficha e o código calcula preço, taxa e total (não é "equipe de agentes com 38 ferramentas"); a prospecção do GV5 parte de CSV e o Claude investiga Maps, site, Instagram e deliveries; o Direcionado não usa banco. Dois vídeos reais do Direcionado no ar gravados com navegador automatizado (`public/videos`, ~500 KB cada), na moldura de celular `VideoCelular` que só baixa e toca na tela (RF-105). Demo nova "Claude prospectando" (LDR) na home e na página do GV5 (RF-106). Fundo 3D de volta no celular com 900 estrelas e resolução 1x (D-20; muda a D-17). Hero do celular em tela cheia, buraco negro grande em cima e botões de 48 px (antes 88 px). Testado: tsc, build (23 páginas), CT-205, CT-206, CT-007 a 360 px, 390×844 e 412×915. SQL: nenhum. |
 
 ---
 
@@ -154,6 +155,8 @@ Atualizar o portfólio para contar quem o Daniel é hoje: engenheiro de software
 | P-01 | Contagem de pedidos do Zap CRUD: o CLI do Supabase logado não enxerga o projeto do Zap CRUD (05/12/2026). Os números da S05 saíram do git e da documentação. Para mostrar pedidos, o Daniel precisa dar acesso ao projeto no CLI. | — |
 | P-02 | Resolvida em 05/12/2026: animação dentro do site em React/CSS (sem Remotion nem vídeo): mais leve, nítida em qualquer tela e fácil de atualizar. | — |
 | P-03 | Resolvida em 05/12/2026: todos os projetos antigos ficam, abaixo dos novos. | — |
+| P-04 | Vídeo real do Zap CRUD: dá para gravar o Simulador do painel no ar (não grava pedido), mas precisa de uma conta que só enxergue uma empresa de demonstração (há `vitrine/zapcrud-pizza.json` para importar). Importar mexe em produção: só com o OK do Daniel, fora de 18h–00h30. | Daniel |
+| P-05 | Vídeo real do funcionário Claude no GV5: não existe banco de desenvolvimento nem modo demo, e o painel local usa o banco oficial (gravar criaria lead, post e tarefa reais). Precisa do banco de dev com dados fictícios (`docs/roteiro-banco-dev.md` do GV5 Insight) e do conector apontando para ele. | Daniel |
 
 Todas as sprints (S01 a S09) concluídas em 05/12/2026; o registro de cada uma está no Histórico de Revisões.
 
@@ -202,6 +205,20 @@ O Daniel disse que o celular não ficou bom: pesado em aparelho fraco, muito tex
 | Sprint | Entrega | Testes | Status |
 |---|---|---|---|
 | S14 | `useAparelhoLeve`, céu em CSS, 2 por linha, textos cortados no celular, cor única, seções sem tela cheia | CT-006, CT-007, CT-200 | concluída |
+
+#### E-05 — Mostrar os sistemas trabalhando de verdade (pedida em 05/12/2026)
+
+O Daniel pediu vídeo do Claude trabalhando sozinho como funcionário (prospectar, escrever o blog), do Zap CRUD e do Direcionado abrindo as provas e mostrando a conta; que eu lesse os projetos a fundo (os textos estavam genéricos); o fundo de estrelas voando de volta no celular; e o Hero do Android sem o vazio e com botões menores.
+
+| ID | Decisão | Bloqueia |
+|---|---|---|
+| D-20 | O fundo 3D volta no celular, mais leve (900 estrelas, resolução 1x). Só some com "reduzir movimento" ou economia de dados. Substitui a parte da D-17 que tirava o three.js do celular. | — |
+| D-21 | Vídeo só do que é público e sem dado de cliente. Direcionado: gravado no ar. Zap CRUD e GV5 Insight: animação com nomes fictícios, marcada como demonstração, até haver ambiente de demonstração (P-04, P-05). | — |
+| D-22 | Texto de projeto só com fato tirado do código, do git ou de relatório; número de cliente sem o nome da loja e sem valor em reais. | — |
+
+| Sprint | Entrega | Testes | Status |
+|---|---|---|---|
+| S15 | Textos dos 3 projetos refeitos, vídeos do Direcionado, demo da prospecção, fundo 3D no celular, Hero do Android | CT-205, CT-206, CT-007 | concluída |
 
 #### Ideias soltas (ainda sem conversa)
 
@@ -257,6 +274,8 @@ O Daniel disse que o celular não ficou bom: pesado em aparelho fraco, muito tex
 | RF-102 | Página própria de cada projeto em `/projetos/[slug]`: selo, nome, resumo, print, números, problema, o que foi construído, como funciona, animação (Zap CRUD e GV5 Insight), stack, chamada para o WhatsApp com mensagem citando o projeto e 3 outros projetos. Título, descrição e Open Graph próprios | Alta | `src/app/projetos/[slug]/page.tsx` | Implementado |
 | RF-103 | Botões "Ver no ar" e "Código" só quando o link existe; "Copiar link" usa o menu de compartilhar do celular ou copia o endereço | Alta | `src/app/projetos/[slug]/page.tsx`, `BotaoCompartilhar.tsx` | Implementado |
 | RF-104 | `/na-pratica`: a seção "Agentes em ação" sozinha, com título e Open Graph próprios, para mandar por link | Média | `src/app/na-pratica/page.tsx` | Implementado |
+| RF-105 | Vídeos gravados do projeto no ar, em moldura de celular, que só baixam e tocam quando aparecem na tela | Média | `src/components/ui/VideoCelular`, campo `videos` em `projetos.ts` | Implementado |
+| RF-106 | Animação da prospecção do GV5 (Maps, site, Instagram, deliveries → card com prioridade, pontos e gancho) | Média | `DemoLdr` em `AgentesEmAcao/Demos.tsx` | Implementado |
 | RF-10 | `sitemap.xml` (home, `/na-pratica` e cada projeto) e `robots.txt` | Média | `src/app/sitemap.ts`, `src/app/robots.ts` | Implementado |
 | RF-150 | Cartões de LinkedIn, GitHub, WhatsApp e e-mail | Alta | `src/components/sections/Contato/index.tsx:12-40`, `:88-95` | Implementado |
 
@@ -431,7 +450,9 @@ Sem banco. Os dados são as constantes listadas na 6.1.
 | CT-201 | RF-102 | Página do projeto | Abrir `/projetos/zap-crud` direto pelo link | Página completa com a animação rodando; título "Zap CRUD \| Daniel Gomes" |
 | CT-202 | RF-103 | Projeto sem link | Abrir `/projetos/torda` | Sem "Ver no ar" nem "Código"; "Copiar link" funciona |
 | CT-203 | RF-102 | Slug errado | Abrir `/projetos/nao-existe` | 404 |
-| CT-204 | RF-104 | Na prática | Abrir `/na-pratica` | Números e as duas animações; menu leva de volta às seções da home |
+| CT-204 | RF-104 | Na prática | Abrir `/na-pratica` | Números e as três animações; menu leva de volta às seções da home |
+| CT-205 | RF-105 | Vídeos do Direcionado | Abrir `/projetos/direcionado` e rolar até "Gravado no ar" | Os 2 vídeos aparecem lado a lado e tocam sozinhos, sem som; fora da tela param |
+| CT-206 | RF-106 | Prospecção | Rolar até "Claude prospectando" | As etapas acendem uma a uma e o card do lead aparece com prioridade, pontos e gancho |
 | CT-005 | RF-10 | Sitemap | Abrir `/sitemap.xml` | Home, `/na-pratica` e as 17 páginas de projeto |
 | CT-210 | RF-59 | Números | Rolar até "Agentes em ação" | Os 4 números sobem do zero até o valor |
 | CT-211 | RF-60 | Zap CRUD | Esperar a conversa terminar | O pedido #128 entra na coluna "Novos" e o ciclo recomeça |
@@ -470,6 +491,8 @@ Sem banco. Os dados são as constantes listadas na 6.1.
 | RF-102 | Página do projeto | CT-201, CT-203 | `src/app/projetos/[slug]` | Implementado |
 | RF-103 | Links do projeto | CT-202 | `src/app/projetos/[slug]` | Implementado |
 | RF-104 | Na prática | CT-204 | `src/app/na-pratica/page.tsx` | Implementado |
+| RF-105 | Vídeos | CT-205 | `src/components/ui/VideoCelular` | Implementado |
+| RF-106 | Prospecção | CT-206 | `AgentesEmAcao/Demos.tsx` | Implementado |
 | RF-10 | Sitemap e robots | CT-005 | `src/app/sitemap.ts`, `src/app/robots.ts` | Implementado |
 | RF-150 | Contato | CT-300 | `src/components/sections/Contato/index.tsx` | Implementado |
 

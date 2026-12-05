@@ -18,6 +18,13 @@ export function aparelhoLeve(): boolean {
     );
 }
 
+/** E-05: só aqui o fundo 3D some de vez (pedido do sistema ou economia de dados). */
+export function semMovimento(): boolean {
+    if (typeof window === "undefined") return true;
+    const n = navigator as Navegador;
+    return n.connection?.saveData === true || matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
 /** Começa como `null` (ainda não sabe) para não carregar nada pesado antes da hora. */
 export function useAparelhoLeve(): boolean | null {
     const [leve, setLeve] = useState<boolean | null>(null);

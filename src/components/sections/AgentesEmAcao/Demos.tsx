@@ -3,7 +3,7 @@
 // As duas animações de "Agentes em ação", separadas para aparecer também na página de cada projeto (E-02/S11).
 // Cada uma só anda quando está na tela.
 import React, { useEffect, useRef, useState } from "react";
-import { SiWhatsapp, SiClaude } from "react-icons/si";
+import { SiWhatsapp, SiClaude, SiGooglemaps } from "react-icons/si";
 import styles from "./style.module.css";
 
 /* ---------- Dados ---------- */
@@ -14,12 +14,12 @@ type PassoZap =
 
 const ZAP: PassoZap[] = [
     { tipo: "cliente", texto: "boa noite! quero uma grande meio calabresa meio frango com catupiry", hora: "20:14" },
-    { tipo: "ferramenta", texto: "consultar_cardapio" },
-    { tipo: "ferramenta", texto: "adicionar_ao_carrinho · ½ + ½" },
+    { tipo: "ferramenta", texto: "IA leu: 1 grande · ½ calabresa ½ frango c/ catupiry" },
+    { tipo: "ferramenta", texto: "código conferiu no cardápio · R$ 64,90" },
     { tipo: "ia", texto: "Grande ½ Calabresa + ½ Frango c/ Catupiry: R$ 64,90. Quer borda ou bebida?", hora: "20:14" },
     { tipo: "cliente", texto: "só isso. entrega no Jardim das Flores, pago no pix", hora: "20:15" },
-    { tipo: "ferramenta", texto: "calcular_frete · Jardim das Flores" },
-    { tipo: "ferramenta", texto: "finalizar_pedido · Pix" },
+    { tipo: "ferramenta", texto: "IA leu: entrega · Jardim das Flores · Pix" },
+    { tipo: "ferramenta", texto: "código: taxa do bairro R$ 6,00 · total R$ 70,90" },
     { tipo: "ia", texto: "Taxa R$ 6,00 · Total R$ 70,90 no Pix. Pedido confirmado! Chega em 40 a 50 min.", hora: "20:15" },
 ];
 
@@ -81,7 +81,7 @@ export function DemoZap() {
                 <span className={styles.demoIcone} style={{ color: "#25D366" }}><SiWhatsapp /></span>
                 <div>
                     <h3>Zap CRUD atendendo</h3>
-                    <p>A IA conversa, usa as ferramentas e o pedido cai no painel. Sem inventar preço.</p>
+                    <p>A IA entende o cliente. Preço, taxa e total quem calcula é o código, nunca a IA.</p>
                 </div>
             </header>
 
@@ -126,7 +126,7 @@ export function DemoZap() {
                     </div>
                 </div>
             </div>
-            <footer className={styles.demoRodape}>Exemplo de atendimento, igual ao do site do Zap CRUD.</footer>
+            <footer className={styles.demoRodape}>Demonstração com loja fictícia. O caminho é o do motor do Zap CRUD.</footer>
         </article>
     );
 }
@@ -187,6 +187,61 @@ export function DemoClaude() {
                 </div>
             </div>
             <footer className={styles.demoRodape}>Conversa real de 02/12/2026, resumida. Os artigos estão no ar no blog da GV5.</footer>
+        </article>
+    );
+}
+
+/* ---------- Prospecção (LDR) do GV5 Insight ---------- */
+
+const ETAPAS_LDR = [
+    { nome: "Google Maps", achou: "4,6 ★ · 312 avaliações · aberto" },
+    { nome: "Site", achou: "sem cardápio on-line" },
+    { nome: "Instagram", achou: "2,1 mil seguidores · último post há 40 dias" },
+    { nome: "iFood · 99Food · Keeta", achou: "só no iFood, nota 4,4, sem combo" },
+    { nome: "Cruzando", achou: "Maps forte, Instagram parado" },
+    { nome: "Escrevendo e revisando", achou: "card pronto" },
+];
+
+export function DemoLdr() {
+    const { ref, naTela, reduzido } = useNaTela<HTMLElement>();
+    const passo = usePassos(ETAPAS_LDR.length + 1, 1300, 5200, naTela, reduzido);
+    const pronto = passo > ETAPAS_LDR.length;
+
+    return (
+        <article ref={ref} className={styles.demo}>
+            <header className={styles.demoCabeca}>
+                <span className={styles.demoIcone} style={{ color: "#D97757" }}><SiClaude /></span>
+                <div>
+                    <h3>Claude prospectando</h3>
+                    <p>Para cada restaurante da lista, investiga e entrega um card. A vendedora só aborda.</p>
+                </div>
+            </header>
+
+            <div className={styles.palcoLdr}>
+                <div className={styles.etapas}>
+                    <div className={styles.registroTopo}>
+                        <span className={styles.ponto} /> Cantina Exemplo <small>3 de 60</small>
+                    </div>
+                    <ol>
+                        {ETAPAS_LDR.map((e, i) => (
+                            <li key={e.nome} className={i < passo ? styles.etapaFeita : i === passo ? styles.etapaAtual : ""}>
+                                <strong>{i === 0 && <SiGooglemaps aria-hidden="true" />} {e.nome}</strong>
+                                {i < passo && <span>{e.achou}</span>}
+                            </li>
+                        ))}
+                    </ol>
+                </div>
+
+                <div className={`${styles.cardLead} ${pronto ? styles.cardLeadPronto : ""}`}>
+                    <span className={styles.colunaNome}>Social Selling · leads de entrada</span>
+                    <strong>Cantina Exemplo</strong>
+                    <b className={styles.prioridade}>Prioridade alta</b>
+                    <p><em>Forte:</em> 4,6 no Maps com 312 avaliações.</p>
+                    <p><em>Fraco:</em> Instagram parado há 40 dias; fora do 99Food e do Keeta.</p>
+                    <p><em>Gancho:</em> &ldquo;Vocês têm 4,6 no Google, mas quem procura no Instagram vê o último post de outubro.&rdquo;</p>
+                </div>
+            </div>
+            <footer className={styles.demoRodape}>Demonstração com restaurante fictício. As etapas e o card são os do sistema.</footer>
         </article>
     );
 }

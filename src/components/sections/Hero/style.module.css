@@ -328,7 +328,14 @@
 /* E-04 · celular: os dois botões lado a lado, na zona do polegar */
 @media (max-width: 767px) {
     .containerBotoes { flex-direction: row; gap: var(--espaco-2); margin-top: var(--espaco-5); }
-    .containerBotoes .botaoVidro { min-width: 0; flex: 1; font-size: 14px; padding-inline: var(--espaco-3); white-space: nowrap; }
+    /* E-05: tela cheia em qualquer celular (Android é mais alto e sobrava preto embaixo):
+       buraco negro grande em cima, texto e botões embaixo */
+    .containerHero { min-height: 100svh; }
+    .conteudoHeroBody { flex: 1; justify-content: flex-end; padding-top: 0; padding-bottom: 56px; }
+    /* o anel fica no meio do vídeo: centro ≈ 100 + margem + h/2 − 2,2·h/2 → ~200 px do topo */
+    .videoFundo { margin-top: 240px; transform: scale(2.2) translateY(-50%) rotate(180deg); }
+    /* E-05: o vidro tem 88 px de altura mínima; no celular fica no alvo de toque (48 px) */
+    .containerBotoes .botaoVidro { min-width: 0; min-height: 48px; flex: 1; font-size: 14px; padding-inline: var(--espaco-3); white-space: nowrap; }
 }
 
 .scrollIndicator {

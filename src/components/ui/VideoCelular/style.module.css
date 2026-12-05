@@ -1,0 +1,46 @@
+.figura {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--espaco-3);
+    margin: 0;
+}
+
+.celular {
+    width: 100%;
+    max-width: 280px;
+    aspect-ratio: 390 / 844;
+    padding: 8px;
+    border-radius: 34px;
+    background: #111;
+    border: 1px solid var(--cor-borda);
+    box-shadow: 0 20px 60px rgba(112, 66, 248, 0.18);
+}
+
+.celular video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 26px;
+    background: #fff;
+}
+
+.figura figcaption {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    max-width: 300px;
+    text-align: center;
+}
+
+.figura strong { color: var(--cor-texto); font-size: var(--texto-base); }
+.figura span { color: var(--cor-texto-2); font-size: var(--texto-pequeno); line-height: 1.45; }
+
+/* celular: dois lado a lado, sem legenda longa */
+@media (max-width: 767px) {
+    .celular { padding: 5px; border-radius: 22px; }
+    .celular video { border-radius: 17px; }
+    .figura span { display: none; }
+    .figura strong { font-size: 14px; }
+}

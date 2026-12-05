@@ -19,11 +19,11 @@ declare global {
   }
 }
 
-const Estrelas = (props: any) => {
+const Estrelas = ({ quantidade = 1800, ...props }: any) => {
     const referencia = useRef<THREE.Points>(null);
     
     const esfera = useMemo(() => {
-        const positions = random.inSphere(new Float32Array(1800 * 3), { radius: 1.2 }) as Float32Array;
+        const positions = random.inSphere(new Float32Array(quantidade * 3), { radius: 1.2 }) as Float32Array;
         for (let i = 0; i < positions.length; i++) {
             if (isNaN(positions[i])) positions[i] = 0;
         }
@@ -89,11 +89,12 @@ const Estrelas = (props: any) => {
 
 const CAMERA_SETTINGS = { position: [0, 0, 1] as const };
 
-const FundoEstelar = () => (
+// E-05: no celular volta o fundo 3D (o Daniel gosta dele), com metade das estrelas e resolução 1x.
+const FundoEstelar = ({ leve = false }: { leve?: boolean }) => (
     <div className={styles.containerCanvasEstelar}>
         <Canvas 
             camera={CAMERA_SETTINGS} 
-            dpr={[1, 1.5]}
+            dpr={leve ? 1 : [1, 1.5]}
             gl={{ 
                 antialias: false, 
                 powerPreference: "high-performance",
@@ -102,7 +103,7 @@ const FundoEstelar = () => (
             }}
         >
             <Suspense fallback={null}>
-                <Estrelas />
+                <Estrelas quantidade={leve ? 900 : 1800} />
             </Suspense>
         </Canvas>
     </div>

@@ -4,7 +4,7 @@
 // As animações moram em Demos.tsx para aparecer também em /projetos/zap-crud e /projetos/gv5-insight (E-02/S11).
 // A seção inteira também tem página própria, /na-pratica, para mandar por link.
 import React, { memo, useEffect, useRef, useState } from "react";
-import { DemoZap, DemoClaude } from "./Demos";
+import { DemoZap, DemoClaude, DemoLdr } from "./Demos";
 import styles from "./style.module.css";
 
 /* ---------- Números (git e registros dos projetos, 04/12/2026) ---------- */
@@ -12,7 +12,7 @@ import styles from "./style.module.css";
 const NUMEROS = [
     { valor: 1536, sufixo: "", rotulo: "commits em 3 meses", detalhe: "Zap CRUD, GV5 Insight e app de desktop" },
     { valor: 135, sufixo: " mil", rotulo: "linhas de Go", detalhe: "no motor de atendimento do Zap CRUD" },
-    { valor: 6, sufixo: "", rotulo: "empresas atendidas por IA", detalhe: "pizzarias e indústrias B2B no Zap CRUD" },
+    { valor: 52, sufixo: "", rotulo: "pedidos numa noite pelo robô", detalhe: "numa pizzaria com o Zap CRUD, resposta em 1,2 s" },
     { valor: 14, sufixo: " min", rotulo: "para 12 artigos de SEO", detalhe: "escritos e publicados pelo agente na GV5" },
 ];
 
@@ -57,7 +57,7 @@ const AgentesEmAcao = () => {
                 </h2>
                 <div className={styles.barra} />
                 <p className={styles.subtitulo}>
-                    Não é slide: é o que está rodando hoje, em empresas de verdade.
+                    O caminho que os sistemas fazem hoje, com nomes fictícios.
                 </p>
 
                 <div className={styles.numeros}>
@@ -73,6 +73,7 @@ const AgentesEmAcao = () => {
                 <div className={styles.demos}>
                     <DemoZap />
                     <DemoClaude />
+                    <div className={styles.demoLarga}><DemoLdr /></div>
                 </div>
             </div>
         </section>

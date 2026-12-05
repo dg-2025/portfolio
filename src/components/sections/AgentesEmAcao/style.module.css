@@ -106,6 +106,7 @@
 
 @media (min-width: 1024px) {
     .demos { grid-template-columns: 1fr 1fr; }
+    .demoLarga { grid-column: 1 / -1; }
 }
 
 .demo {
@@ -450,6 +451,100 @@
 .publicado { color: var(--cor-texto) !important; }
 .final { color: var(--cor-sucesso) !important; font-weight: var(--peso-medio); }
 
+/* ---------- Prospecção (LDR) do GV5 · E-05 ---------- */
+
+.palcoLdr {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--espaco-4);
+    padding: 0 var(--espaco-5) var(--espaco-5);
+}
+
+@media (min-width: 900px) {
+    .palcoLdr { grid-template-columns: 1.1fr 1fr; align-items: start; }
+}
+
+.etapas {
+    border-radius: var(--raio-m);
+    border: 1px solid var(--cor-borda);
+    background: rgba(0, 0, 0, 0.35);
+}
+
+.etapas ol {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: var(--espaco-3);
+}
+
+.etapas li {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding-left: 18px;
+    position: relative;
+    font-size: 12.5px;
+    color: var(--cor-texto-3);
+}
+
+.etapas li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 5px;
+    width: 8px;
+    height: 8px;
+    border-radius: var(--raio-total);
+    border: 1px solid var(--cor-texto-3);
+}
+
+.etapas li strong { display: flex; align-items: center; gap: 6px; font-weight: var(--peso-medio); }
+.etapas li span { color: var(--cor-texto-2); animation: entrar var(--duracao-media) var(--curva-entrada); }
+
+.etapaFeita { color: var(--cor-texto) !important; }
+.etapaFeita::before { background: var(--cor-sucesso); border-color: var(--cor-sucesso) !important; }
+.etapaAtual { color: var(--cor-texto) !important; }
+.etapaAtual::before { border-color: #D97757 !important; box-shadow: 0 0 8px #D97757; animation: piscar 1s ease-in-out infinite; }
+
+@keyframes piscar { 50% { opacity: 0.3; } }
+
+.cardLead {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: var(--espaco-4);
+    border-radius: var(--raio-m);
+    border: 1px dashed var(--cor-borda);
+    font-size: 12.5px;
+    line-height: 1.45;
+    color: var(--cor-texto-2);
+    opacity: 0.25;
+    transform: translateY(8px);
+    transition: opacity var(--duracao-lenta) var(--curva-entrada), transform var(--duracao-lenta) var(--curva-entrada), border-color var(--duracao-lenta);
+}
+
+.cardLeadPronto {
+    opacity: 1;
+    transform: none;
+    border-style: solid;
+    border-color: rgba(112, 66, 248, 0.6);
+    background: rgba(112, 66, 248, 0.08);
+}
+
+.cardLead strong { color: var(--cor-texto); font-size: var(--texto-base); }
+.cardLead em { font-style: normal; color: var(--cor-destaque-claro); font-weight: var(--peso-medio); }
+
+.prioridade {
+    align-self: flex-start;
+    padding: 2px 8px;
+    border-radius: var(--raio-total);
+    background: rgba(248, 113, 113, 0.15);
+    color: #fca5a5;
+    font-size: 11px;
+    font-weight: var(--peso-medio);
+}
+
 /* E-04 · celular: margem de 6 px, números 2 por linha sem o detalhe, demos mais baixas */
 @media (max-width: 767px) {
     .conteudo { padding: 0 6px; }
@@ -462,13 +557,14 @@
     .demos { gap: var(--espaco-3); }
     .demoCabeca { padding: var(--espaco-4) var(--espaco-3) var(--espaco-3); }
     .demoCabeca p { display: none; }
-    .palcoZap, .palcoClaude { padding: 0 var(--espaco-3) var(--espaco-3); gap: var(--espaco-3); }
+    .palcoZap, .palcoClaude, .palcoLdr { padding: 0 var(--espaco-3) var(--espaco-3); gap: var(--espaco-3); }
     .celular { height: 300px; }
     .registro { min-height: 170px; }
     .demoRodape { padding: var(--espaco-2) var(--espaco-3); font-size: 12px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .balao, .ferramenta, .tarefa, .registroLista li { animation: none; }
+    .balao, .ferramenta, .tarefa, .registroLista li, .etapas li span, .etapaAtual::before { animation: none; }
+    .cardLead { transition: none; }
     .ticket { transition: none; }
 }
