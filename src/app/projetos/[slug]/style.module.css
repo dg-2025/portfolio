@@ -45,7 +45,20 @@
     margin-bottom: var(--espaco-3);
 }
 
+.logo {
+    width: clamp(44px, 6vw, 64px);
+    height: clamp(44px, 6vw, 64px);
+    border-radius: var(--raio-m);
+    object-fit: contain;
+    background: rgba(255, 255, 255, 0.06);
+    padding: 6px;
+    flex-shrink: 0;
+}
+
 .nome {
+    display: flex;
+    align-items: center;
+    gap: var(--espaco-4);
     font-size: var(--titulo-display);
     font-weight: var(--peso-titulo);
     letter-spacing: var(--espaco-letra-titulo);

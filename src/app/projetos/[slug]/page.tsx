@@ -1,6 +1,7 @@
 // Página de um projeto (E-02/S11): link próprio para mandar ("olha como funciona o Zap CRUD").
 // Gerada no build a partir de src/conteudo/projetos.ts; slug que não existe dá 404.
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PROJETOS, buscarProjeto } from "@/conteudo/projetos";
@@ -53,7 +54,10 @@ export default async function PaginaProjeto({ params }: Props) {
 
                 <header className={styles.cabeca}>
                     <span className={styles.selo}>{projeto.selo}</span>
-                    <h1 className={styles.nome}>{projeto.nome}</h1>
+                    <h1 className={styles.nome}>
+                        {projeto.logo && <Image src={projeto.logo} alt="" width={64} height={64} className={styles.logo} priority />}
+                        {projeto.nome}
+                    </h1>
                     <p className={styles.resumo}>{projeto.resumo}</p>
                     <div className={styles.acoes}>
                         {projeto.linkNoAr && (

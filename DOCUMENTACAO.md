@@ -23,6 +23,7 @@
 | 1.8 | 05/12/2026 | Claude Code | E-01/S07: Tecnologias em 4 prateleiras (IA & Agentes; Front-End & Desktop; Back-End & Dados; Cloud & DevOps), com Claude, OpenAI, Gemini, MCP, WhatsApp/Meta API, Python, Electron, Go, Supabase, Fly.io e Google Cloud; saíram Burp Suite, Postman, Excel e JavaScript (RF-55). Seção nova Certificados (`#certificados`, entre Projetos e Contato) com 8 certificados: SENAI (Back-end, Front-end, Google Cloud, AWS, Power BI), AWS Academy (com link do Credly) e Cisco (RF-62, D-05). Corrigidas linhas trocadas nas tabelas de testes e na matriz. E-01 concluída. Testado: tsc, build, CT-120, CT-121 a 1440 px e 390 px. SQL: nenhum. |
 | 1.9 | 05/12/2026 | Claude Code | Revisão final da E-01: entre 768 e 1024 px o menu de 6 links quebrava "Na prática" em duas linhas e encostava no logo. O hambúrguer passa a valer até 1024 px; entre 1024 e 1280 px o menu fica mais compacto e os links não quebram (RF-04). Testado: tsc, build, CT-002 a 800 px e 1024 px. SQL: nenhum. |
 | 2.0 | 05/12/2026 | Claude Code | E-02/S10 a S12: projetos viram vitrine (4 grandes com print em janela de navegador, números e "Ver como funciona"; grade "Mais projetos" com filtro), cada um com página própria em `/projetos/[slug]` (problema, o que foi construído, como funciona, animação no Zap CRUD e no GV5 Insight, stack, WhatsApp com mensagem citando o projeto, "Copiar link", Open Graph próprio). `/na-pratica` com "Agentes em ação" sozinha. Projetos num arquivo só (`src/conteudo/projetos.ts`); animações em `AgentesEmAcao/Demos.tsx`; links do menu agora `/#secao` para funcionar fora da home. `sitemap.xml` e `robots.txt` (resolve o A-01). Certificados refeitos em lista tipo currículo (D-10). Saiu o card que expandia e a borda elétrica (D-11). Testado: tsc, build (22 páginas estáticas), CT-121, CT-200 a CT-204 a 1440 px e 390 px. SQL: nenhum. |
+| 2.1 | 05/12/2026 | Claude Code | E-03/S13: levantamento de tudo que está no ar (GitHub dg-2025 e gv5-assessoria, Vercel da GV5, pastas do computador; a Vercel pessoal não estava logada). Saíram as imagens geradas por IA e os projetos fora do ar (D-12, D-13). Entraram Direcionado, Animaqui, Estúdio DG e 6 sites feitos na GV5 (D-14), todos com print real; Torda e Estúdio DG com print da janela do app. Logos oficiais em `public/logos/` (D-15). Filtro "Produtos"; celular com um card por linha e botões sem quebrar. Testado: tsc, build (23 páginas), CT-200, CT-201 a 1440 px e 390 px. SQL: nenhum. |
 
 ---
 
@@ -171,6 +172,21 @@ O Daniel achou a seção de projetos feia e os certificados "com cara de IA", e 
 | S11 | `/projetos/[slug]`, `/na-pratica`, animações reaproveitadas, menu com `/#secao`, sitemap e robots | CT-201 a CT-204, CT-005 | concluída |
 | S12 | Certificados em lista tipo currículo | CT-121 | concluída |
 
+#### E-03 — Só projeto real, com print real (pedida e concluída em 05/12/2026)
+
+O Daniel pediu: tirar as imagens geradas por IA, usar print do projeto de verdade e a logo de cada um, fazer o levantamento de tudo que está no ar (GitHub, Vercel dele e da GV5, pastas do computador) e melhorar o celular ("dois cards por linha").
+
+| ID | Decisão | Bloqueia |
+|---|---|---|
+| D-12 | Nenhuma imagem gerada por IA nos projetos. Site → print do site no ar (Edge sem janela, 1600×900, clicando no aviso de idade ou de cookies antes). App de desktop → print da janela real (Torda e Estúdio DG). Site feito para celular (04 Sorteios) → print do celular. | — |
+| D-13 | Sai da vitrine o que saiu do ar ou não é mais do Daniel: DG-Drop, Matos, Mecânico Baldez e Sistemas Acoplados (404), Burger Lab (`bg-lab` virou site de outra pessoa), Corrente do Agasalho (app de desktop parado), Leads Receita + Maps (sem tela) e o card do próprio portfólio. AgendaFlow fica fora (assinado por outra pessoa). Muda a P-03. | — |
+| D-14 | Entram Direcionado (agora entre os 4 grandes, no lugar de Leads), Animaqui, Estúdio DG e os sites feitos na GV5: GV5 Assessoria, Clube Vida de Cão, Stillus Car, Marmoraria Elson, Vila Focinho e La Voiture. | — |
+| D-15 | Logo oficial de cada projeto, copiada do próprio repositório para `public/logos/`. | — |
+
+| Sprint | Entrega | Testes | Status |
+|---|---|---|---|
+| S13 | Levantamento, prints reais, logos, `projetos.ts` refeito, filtro "Produtos", celular com um card por linha | CT-200, CT-201, CT-005 | concluída |
+
 #### Ideias soltas (ainda sem conversa)
 
 | Ideia | Informado por | Data |
@@ -220,8 +236,8 @@ O Daniel achou a seção de projetos feia e os certificados "com cara de IA", e 
 | RF-59 | Números reais com contagem animada ao aparecer: 1.536 commits em 3 meses, 135 mil linhas de Go, 6 empresas atendidas por IA, 12 artigos em 14 min | Alta | `src/components/sections/AgentesEmAcao/index.tsx` (`NUMEROS`) | Implementado |
 | RF-60 | Animação do Zap CRUD: conversa de WhatsApp com as ferramentas da IA aparecendo e o pedido entrando no painel, em loop | Alta | `src/components/sections/AgentesEmAcao/index.tsx` (`ZAP`) | Implementado |
 | RF-61 | Animação do funcionário Claude: tarefa da fila para "Fazendo" e "Feito", barra de progresso e registro com os 12 artigos publicados | Alta | `src/components/sections/AgentesEmAcao/index.tsx` (`ARTIGOS`) | Implementado |
-| RF-100 | Vitrine: Zap CRUD, GV5 Insight, Torda e Leads grandes, alternando lado, com print em moldura de navegador, números, stack e os botões "Ver como funciona" e "Ver no ar" | Alta | `src/components/sections/Projetos/index.tsx`, `src/conteudo/projetos.ts` (`principal: true`) | Implementado |
-| RF-101 | "Mais projetos": grade com filtro Todos / Sistemas / Sites; o card inteiro leva à página do projeto | Alta | `src/components/sections/Projetos/index.tsx` (`FILTROS`) | Implementado |
+| RF-100 | Vitrine: Zap CRUD, GV5 Insight, Direcionado e Torda grandes, alternando lado, com print real em moldura de navegador, logo, números, stack e os botões "Ver como funciona" e "Ver no ar" | Alta | `src/components/sections/Projetos/index.tsx`, `src/conteudo/projetos.ts` (`principal: true`) | Implementado |
+| RF-101 | "Mais projetos": grade com filtro Todos / Produtos / Sistemas / Sites (1 coluna até 900 px, 2 até 1200 px, depois 3); o card inteiro leva à página do projeto | Alta | `src/components/sections/Projetos/index.tsx` (`FILTROS`) | Implementado |
 | RF-102 | Página própria de cada projeto em `/projetos/[slug]`: selo, nome, resumo, print, números, problema, o que foi construído, como funciona, animação (Zap CRUD e GV5 Insight), stack, chamada para o WhatsApp com mensagem citando o projeto e 3 outros projetos. Título, descrição e Open Graph próprios | Alta | `src/app/projetos/[slug]/page.tsx` | Implementado |
 | RF-103 | Botões "Ver no ar" e "Código" só quando o link existe; "Copiar link" usa o menu de compartilhar do celular ou copia o endereço | Alta | `src/app/projetos/[slug]/page.tsx`, `BotaoCompartilhar.tsx` | Implementado |
 | RF-104 | `/na-pratica`: a seção "Agentes em ação" sozinha, com título e Open Graph próprios, para mandar por link | Média | `src/app/na-pratica/page.tsx` | Implementado |
@@ -262,7 +278,7 @@ Nenhum. O site é só front-end estático.
 | Rota | Tela |
 |---|---|
 | `/` | Página única com as seções Início, Sobre, Experiência, Agentes em ação, Tecnologias, Projetos, Certificados e Contato |
-| `/projetos/[slug]` | Página de um projeto (16, geradas no build a partir de `src/conteudo/projetos.ts`) |
+| `/projetos/[slug]` | Página de um projeto (17, geradas no build a partir de `src/conteudo/projetos.ts`) |
 | `/na-pratica` | Só a seção "Agentes em ação" |
 | `/sitemap.xml`, `/robots.txt` | Para o Google |
 
@@ -390,12 +406,12 @@ Sem banco. Os dados são as constantes listadas na 6.1.
 | CT-110 | RF-58 | Experiência | Rolar até a seção | GV5, Zap CRUD e FATEC na linha do tempo; ponto aceso nos atuais |
 | CT-120 | RF-55 | Tecnologias | Rolar até a seção | 4 prateleiras: IA & Agentes, Front-End & Desktop, Back-End & Dados, Cloud & DevOps |
 | CT-121 | RF-62 | Certificados | Rolar até a seção; clicar em "Verificar" | 8 linhas do mais novo ao mais antigo; "Verificar" abre o Credly |
-| CT-200 | RF-100, RF-101 | Vitrine | Rolar até Projetos; trocar o filtro | 4 projetos grandes; a grade mostra só sistemas ou só sites conforme o filtro |
+| CT-200 | RF-100, RF-101 | Vitrine | Rolar até Projetos; trocar o filtro | 4 projetos grandes com logo; a grade mostra só produtos, sistemas ou sites conforme o filtro; no celular, um card por linha; nenhuma imagem gerada por IA |
 | CT-201 | RF-102 | Página do projeto | Abrir `/projetos/zap-crud` direto pelo link | Página completa com a animação rodando; título "Zap CRUD \| Daniel Gomes" |
 | CT-202 | RF-103 | Projeto sem link | Abrir `/projetos/torda` | Sem "Ver no ar" nem "Código"; "Copiar link" funciona |
 | CT-203 | RF-102 | Slug errado | Abrir `/projetos/nao-existe` | 404 |
 | CT-204 | RF-104 | Na prática | Abrir `/na-pratica` | Números e as duas animações; menu leva de volta às seções da home |
-| CT-005 | RF-10 | Sitemap | Abrir `/sitemap.xml` | Home, `/na-pratica` e as 16 páginas de projeto |
+| CT-005 | RF-10 | Sitemap | Abrir `/sitemap.xml` | Home, `/na-pratica` e as 17 páginas de projeto |
 | CT-210 | RF-59 | Números | Rolar até "Agentes em ação" | Os 4 números sobem do zero até o valor |
 | CT-211 | RF-60 | Zap CRUD | Esperar a conversa terminar | O pedido #128 entra na coluna "Novos" e o ciclo recomeça |
 | CT-212 | RF-61 | Funcionário Claude | Observar o quadro | A tarefa vai de Fila para Fazendo, a barra enche até 12/12 e a tarefa vai para Feito |
@@ -471,6 +487,8 @@ Sem banco. Os dados são as constantes listadas na 6.1.
 |---|---|
 | A-02 | Tailwind 4 está instalado e ligado no PostCSS (`postcss.config.mjs:3`), mas os estilos são CSS Modules. |
 | A-04 | `README.md` é o padrão do `create-next-app`. |
+| A-06 | Fora deste projeto: o `remote` do git em `SaaS/04Sorteio` tem um token do GitHub escrito na URL. Trocar o token e tirar da URL (`git remote set-url`). |
+| A-07 | `bg-lab.vercel.app` (antigo link do Burger Lab) hoje é um site de outra pessoa. |
 
 ### 10.5 Como este documento foi levantado
 

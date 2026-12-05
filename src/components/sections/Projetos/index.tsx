@@ -11,6 +11,7 @@ import styles from "./style.module.css";
 
 const FILTROS: { id: "todos" | Categoria; nome: string }[] = [
     { id: "todos", nome: "Todos" },
+    { id: "produto", nome: "Produtos" },
     { id: "sistema", nome: "Sistemas" },
     { id: "site", nome: "Sites" },
 ];
@@ -53,7 +54,10 @@ const Projetos = () => {
 
                             <div className={styles.destaqueTexto}>
                                 <span className={styles.selo}>{p.selo}</span>
-                                <h3 className={styles.destaqueNome}>{p.nome}</h3>
+                                <h3 className={styles.destaqueNome}>
+                                    {p.logo && <Image src={p.logo} alt="" width={40} height={40} className={styles.logo} />}
+                                    {p.nome}
+                                </h3>
                                 <p className={styles.destaqueResumo}>{p.resumo}</p>
 
                                 {p.numeros && (
@@ -110,7 +114,10 @@ const Projetos = () => {
                                 </div>
                                 <div className={styles.cardTexto}>
                                     <span className={styles.selo}>{p.selo}</span>
-                                    <strong>{p.nome}</strong>
+                                    <strong>
+                                        {p.logo && <Image src={p.logo} alt="" width={22} height={22} className={styles.logoPequena} />}
+                                        {p.nome}
+                                    </strong>
                                     <p>{p.resumo}</p>
                                     <small>{p.stack.slice(0, 4).join(" · ")}</small>
                                 </div>
