@@ -39,8 +39,8 @@ const ITENS: Item[] = [
         lugar: "Zap CRUD",
         resumo: "Plataforma SaaS de atendimento com agentes de IA no WhatsApp, para várias empresas ao mesmo tempo.",
         feitos: [
-            "Motor de atendimento em Go: uma equipe de agentes (Claude ou OpenAI) com cerca de 38 ferramentas que monta o pedido, calcula frete por CEP, aplica cupom, agenda horário, faz orçamento e passa para um humano quando precisa.",
-            "Travas para a IA não inventar preço, taxa ou contato, e bateria de testes com IA de verdade antes de cada publicação.",
+            "Motor de atendimento em Go para várias empresas ao mesmo tempo: a IA (Claude ou OpenAI) só entende o cliente e preenche a ficha do pedido; o código confere o cardápio e calcula frete, cupom e total, agenda horário e passa para um humano quando precisa.",
+            "Pedido que não duplica (resumo assinado e gravação em transação) e 112 conversas reais virando roteiros de teste, do \"oi\" ao pedido fechado.",
             "Painel em Next.js com pedidos em tempo real, Modo TV, impressão, conversas, revenda com marca própria para agências, API pública e webhooks assinados.",
         ],
         numeros: [

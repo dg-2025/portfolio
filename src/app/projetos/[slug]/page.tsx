@@ -6,7 +6,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PROJETOS, buscarProjeto } from "@/conteudo/projetos";
 import MolduraNavegador from "@/components/ui/MolduraNavegador";
-import { DemoZap, DemoClaude, DemoLdr } from "@/components/sections/AgentesEmAcao/Demos";
+import { DemoClaude } from "@/components/sections/AgentesEmAcao/Demos";
 import VideoCelular from "@/components/ui/VideoCelular";
 import BotaoCompartilhar from "./BotaoCompartilhar";
 import styles from "./style.module.css";
@@ -115,7 +115,7 @@ export default async function PaginaProjeto({ params }: Props) {
 
                 {projeto.videos && (
                     <section className={styles.demo}>
-                        <h2>Gravado no ar</h2>
+                        <h2>Funcionando</h2>
                         <div className={styles.videos}>
                             {projeto.videos.map((v) => <VideoCelular key={v.src} {...v} />)}
                         </div>
@@ -126,9 +126,7 @@ export default async function PaginaProjeto({ params }: Props) {
                     <section className={styles.demo}>
                         <h2>Rodando</h2>
                         <div className={styles.demos}>
-                            {projeto.demos.map((d) =>
-                                d === "zap" ? <DemoZap key={d} /> : d === "ldr" ? <DemoLdr key={d} /> : <DemoClaude key={d} />
-                            )}
+                            {projeto.demos.map((d) => <DemoClaude key={d} />)}
                         </div>
                     </section>
                 )}

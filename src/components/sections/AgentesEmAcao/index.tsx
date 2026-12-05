@@ -1,11 +1,14 @@
 "use client";
 
-// Agentes em ação (E-01/S05 e S06): números reais e duas animações que mostram o que o Daniel faz.
-// As animações moram em Demos.tsx para aparecer também em /projetos/zap-crud e /projetos/gv5-insight (E-02/S11).
+// Agentes em ação (E-01/S05 e S06): números reais e, desde a E-05, os 4 vídeos do Zap CRUD e do
+// funcionário Claude (telas recriadas com dados fictícios). Os vídeos só baixam quando aparecem na tela.
 // A seção inteira também tem página própria, /na-pratica, para mandar por link.
 import React, { memo, useEffect, useRef, useState } from "react";
-import { DemoZap, DemoClaude, DemoLdr } from "./Demos";
+import VideoCelular from "@/components/ui/VideoCelular";
+import { buscarProjeto } from "@/conteudo/projetos";
 import styles from "./style.module.css";
+
+const VIDEOS = [...(buscarProjeto("gv5-insight")?.videos ?? []), ...(buscarProjeto("zap-crud")?.videos ?? [])];
 
 /* ---------- Números (git e registros dos projetos, 04/12/2026) ---------- */
 
@@ -57,7 +60,7 @@ const AgentesEmAcao = () => {
                 </h2>
                 <div className={styles.barra} />
                 <p className={styles.subtitulo}>
-                    O caminho que os sistemas fazem hoje, com nomes fictícios.
+                    O Claude trabalhando sozinho na GV5 e o Zap CRUD fechando pedido. Telas dos sistemas, com dados fictícios.
                 </p>
 
                 <div className={styles.numeros}>
@@ -70,10 +73,8 @@ const AgentesEmAcao = () => {
                     ))}
                 </div>
 
-                <div className={styles.demos}>
-                    <DemoZap />
-                    <DemoClaude />
-                    <div className={styles.demoLarga}><DemoLdr /></div>
+                <div className={styles.videos}>
+                    {VIDEOS.map((v) => <VideoCelular key={v.src} {...v} />)}
                 </div>
             </div>
         </section>

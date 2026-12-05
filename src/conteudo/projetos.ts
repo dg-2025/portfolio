@@ -24,8 +24,8 @@ export interface Projeto {
     construi: string[];
     comoFunciona?: string[];
     /** Animações que mostram o projeto rodando (dados fictícios, identificadas como demonstração). */
-    demos?: ("zap" | "claude" | "ldr")[];
-    /** Vídeos gravados do sistema no ar, em formato de celular (E-05). */
+    demos?: "claude"[];
+    /** Vídeos em formato de celular (E-05): gravados no ar, ou telas recriadas com dados fictícios quando o sistema tem dado de cliente. */
     videos?: { src: string; capa: string; titulo: string; legenda: string }[];
     /** Os principais aparecem grandes na vitrine. */
     principal?: boolean;
@@ -65,7 +65,20 @@ export const PROJETOS: Projeto[] = [
             "O código calcula a taxa do bairro, a promoção e o total, e mostra o resumo oficial.",
             "Com o \"sim\", o pedido entra no Kanban do painel na hora. Ao mudar o status, o cliente recebe o aviso no WhatsApp.",
         ],
-        demos: ["zap"],
+        videos: [
+            {
+                src: "/videos/zap-pedido.mp4",
+                capa: "/videos/zap-pedido.jpg",
+                titulo: "Do oi ao pedido",
+                legenda: "Três mensagens viram um pedido: a IA só preenche a ficha; o código confere o cardápio, soma a taxa do bairro e fecha o total.",
+            },
+            {
+                src: "/videos/zap-painel.mp4",
+                capa: "/videos/zap-painel.jpg",
+                titulo: "Caiu no painel",
+                legenda: "O pedido entra no Kanban ao vivo e, a cada mudança de status, a cliente recebe o aviso no WhatsApp.",
+            },
+        ],
         principal: true,
     },
     {
@@ -100,7 +113,21 @@ export const PROJETOS: Projeto[] = [
             "Se cair, ele retoma de onde parou; se bater o limite de uso, espera e volta sozinho; se precisar de gente (SMS, captcha), trava a tarefa e pede no chat.",
             "No fim, conclui a tarefa, avisa no chat e anota no caderno o caminho que descobriu.",
         ],
-        demos: ["ldr", "claude"],
+        videos: [
+            {
+                src: "/videos/gv5-ldr.mp4",
+                capa: "/videos/gv5-ldr.jpg",
+                titulo: "Claude prospectando",
+                legenda: "Pesquisa cada restaurante no Maps, site, Instagram e deliveries, descarta quem fechou e entrega o lead com prioridade e ganchos.",
+            },
+            {
+                src: "/videos/gv5-blog.mp4",
+                capa: "/videos/gv5-blog.jpg",
+                titulo: "Claude no blog",
+                legenda: "Um pedido no chat vira tarefa: lê os posts anteriores, escreve, desenha a capa, publica e responde com o endereço.",
+            },
+        ],
+        demos: ["claude"],
         principal: true,
     },
     {
