@@ -75,7 +75,7 @@
     z-index: 40;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 1024px) {
     .containerNavegacao {
         display: flex;
     }
@@ -93,7 +93,13 @@
     gap: 2rem;
 }
 
+/* Entre 1024 e 1280 px os 6 links apertam: menos respiro */
+@media (max-width: 1279px) {
+    .navLinks { padding: 0.75rem 1.5rem; gap: 1.25rem; }
+}
+
 .linkNav {
+    white-space: nowrap;
     cursor: pointer;
     color: #e5e7eb; /* text-gray-200 */
     font-weight: 500;
@@ -139,7 +145,7 @@
     justify-content: flex-end;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 1024px) {
     .areaDireita {
         display: flex;
     }
@@ -167,7 +173,7 @@
     justify-content: flex-end;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 1024px) {
     .containerBotaoMobile {
         display: none;
     }

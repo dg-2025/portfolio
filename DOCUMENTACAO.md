@@ -21,6 +21,7 @@
 | 1.6 | 05/12/2026 | Claude Code | E-01/S04: Projetos com 4 cards novos no topo da primeira categoria, agora "Produtos, sistemas e agentes de IA": Zap CRUD (print do site público), GV5 Insight (print do blog público, escrito pelo agente), Torda e Leads Receita + Maps (capas geradas no Gemini); link do card do portfólio corrigido para `daniel-gomes.vercel.app` (resolve o A-05); botões "Ver no ar" e "Código". Todos os projetos antigos ficaram (P-03). Nenhum print do painel interno (D-04: dados da GV5 e de clientes não saem). Testado: tsc, CT-200 a CT-202 a 1440 px e 390 px. SQL: nenhum. |
 | 1.7 | 05/12/2026 | Claude Code | E-01/S05 e S06: seção nova "Agentes em ação" (`#na-pratica`, link "Na prática" no menu; "Início" saiu do menu porque o logo já leva ao topo). Números que contam ao aparecer (RF-59) e duas animações em React/CSS, sem biblioteca nova (P-02): atendimento do Zap CRUD com as ferramentas da IA e o pedido caindo no painel (RF-60), e o funcionário Claude movendo a tarefa no quadro e publicando os 12 artigos, com a conversa real de 02/12/2026 resumida (RF-61). Números vêm do git e dos registros (P-01: o CLI do Supabase não tem acesso ao banco do Zap CRUD, então não há contagem de pedidos). Testado: tsc, CT-210 a CT-212 a 1440 px e 390 px. SQL: nenhum. |
 | 1.8 | 05/12/2026 | Claude Code | E-01/S07: Tecnologias em 4 prateleiras (IA & Agentes; Front-End & Desktop; Back-End & Dados; Cloud & DevOps), com Claude, OpenAI, Gemini, MCP, WhatsApp/Meta API, Python, Electron, Go, Supabase, Fly.io e Google Cloud; saíram Burp Suite, Postman, Excel e JavaScript (RF-55). Seção nova Certificados (`#certificados`, entre Projetos e Contato) com 8 certificados: SENAI (Back-end, Front-end, Google Cloud, AWS, Power BI), AWS Academy (com link do Credly) e Cisco (RF-62, D-05). Corrigidas linhas trocadas nas tabelas de testes e na matriz. E-01 concluída. Testado: tsc, build, CT-120, CT-121 a 1440 px e 390 px. SQL: nenhum. |
+| 1.9 | 05/12/2026 | Claude Code | Revisão final da E-01: entre 768 e 1024 px o menu de 6 links quebrava "Na prática" em duas linhas e encostava no logo. O hambúrguer passa a valer até 1024 px; entre 1024 e 1280 px o menu fica mais compacto e os links não quebram (RF-04). Testado: tsc, build, CT-002 a 800 px e 1024 px. SQL: nenhum. |
 
 ---
 
@@ -181,7 +182,7 @@ Todas as sprints (S01 a S09) concluídas em 05/12/2026; o registro de cada uma e
 | RF-01 | Layout raiz com fundo estelar 3D, transições e cabeçalho fixos | Média | `src/app/layout.tsx:26-36` | Implementado |
 | RF-02 | Página única com as 8 seções em ordem (Hero, Sobre, Experiência, Agentes em ação, Tecnologias, Projetos, Certificados, Contato) | Alta | `src/app/page.tsx` | Implementado |
 | RF-03 | Cabeçalho com links de seção e redes, escondendo ao rolar para baixo | Alta | `src/components/layout/Cabecalho/index.tsx:9-29` | Implementado |
-| RF-04 | Menu hambúrguer no celular, fecha ao escolher a seção | Alta | `src/components/layout/Cabecalho/index.tsx:133-160` | Implementado |
+| RF-04 | Menu hambúrguer abaixo de 1024 px (celular e tablet; os 6 links não cabem antes disso), fecha ao escolher a seção | Alta | `src/components/layout/Cabecalho/index.tsx:133-160` | Implementado |
 | RF-05 | Rolagem com encaixe no início de cada seção | Média | `src/app/global.css:26`, `:60-61` | Implementado |
 | RF-08 | Menu do computador numa moldura de vidro líquido (lente e ondas ao passar o mouse) | Média | `src/components/layout/Cabecalho/index.tsx`, `src/components/ui/VidroLiquido` | Implementado |
 | RF-06 | Estrelas cadentes entram girando em espiral e encolhem no buraco negro | Média | `src/components/effects/EstrelasCadentes/style.module.css` (`@keyframes sukuna`) | Implementado |
@@ -347,7 +348,7 @@ Sem banco. Os dados são as constantes listadas na 6.1.
 | ID | Ref. | Cenário | Passos | Resultado Esperado |
 |---|---|---|---|---|
 | CT-001 | RF-03 | Navegar pelo cabeçalho | Clicar em cada link | Vai para a seção certa |
-| CT-002 | RF-04 | Menu no celular | Largura < 768 px, abrir menu, escolher seção | Menu fecha e a página vai à seção |
+| CT-002 | RF-04 | Menu no celular e tablet | Largura < 1024 px, abrir menu, escolher seção | Menu fecha e a página vai à seção |
 | CT-003 | RF-06, RF-07 | Estrelas puxadas | Abrir `/` e observar 10 s | Riscos curvam em direção ao buraco negro; pontos do fundo escorrem para o alto |
 | CT-004 | RF-08 | Menu de vidro | Passar o mouse sobre o menu no computador | Lente e ondas seguem o ponteiro; links continuam clicáveis |
 | CT-104 | RF-56 | Espiral | Abrir em tela >= 1024 px | Ícones descem pela espiral até o núcleo e renascem na borda |
